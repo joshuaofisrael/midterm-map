@@ -1,7 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { countiesForState, placeBySlug, placeStates, placesForState } from "../data/places/load.ts";
-import { cityIsIndexable, countIndexableCities, thinZeroRedirectTarget } from "./cityIndexable.ts";
+import {
+  cityHasUniqueLocalityValue,
+  cityIsIndexable,
+  cityIsServed,
+  countIndexableCities,
+  countServedCities,
+  thinZeroRedirectTarget,
+} from "./cityIndexable.ts";
 import { cityIsThin } from "./cityThin.ts";
 import { placeIsStandalone } from "./placeNames.ts";
 import {
@@ -68,27 +75,45 @@ test("every pruned URL is a real page that the sitemap lists today, and kept pag
   assert.equal(searchPlaceHref("NY", "new-york-city", "/cities/NY/new-york-city/"), "/cities/NY/new-york-city/");
 });
 
-test("thin places with impressions stay indexable and zero-impression templates redirect", () => {
+test("served pages without unique locality value are noindex, and zero impression templates redirect", () => {
   const nyc = placeBySlug("NY", "new-york-city");
   assert.ok(nyc);
+  assert.equal(cityIsServed("NY", nyc), true);
+  assert.equal(cityHasUniqueLocalityValue("NY", nyc), true);
   assert.equal(cityIsIndexable("NY", nyc), true);
   assert.equal(thinZeroRedirectTarget("/cities/NY/new-york-city/"), null);
-  const visitedThin = placeBySlug("FL", "university-cdp-73172");
-  assert.ok(visitedThin);
-  assert.equal(cityIsThin("FL", visitedThin), true);
-  assert.equal(cityIsIndexable("FL", visitedThin), true);
+
+  const valley = placeBySlug("AL", "valley-city");
+  assert.ok(valley);
+  assert.equal(cityIsServed("AL", valley), true);
+  assert.equal(cityHasUniqueLocalityValue("AL", valley), false);
+  assert.equal(cityIsIndexable("AL", valley), false);
+  assert.equal(thinZeroRedirectTarget("/cities/AL/valley-city/"), null);
+
+  const adamsville = placeBySlug("AL", "adamsville-city");
+  assert.ok(adamsville);
+  assert.equal(cityHasUniqueLocalityValue("AL", adamsville), true);
+  assert.equal(cityIsIndexable("AL", adamsville), true);
+
   let thinZero = 0;
+  let noindexServed = 0;
   for (const state of placeStates()) {
     for (const place of placesForState(state.code)) {
       if (!placeIsStandalone(place) || isPrunedCity(state.code, place.slug)) continue;
-      if (cityIsIndexable(state.code, place)) continue;
+      if (cityIsServed(state.code, place)) {
+        assert.equal(cityIsIndexable(state.code, place), cityHasUniqueLocalityValue(state.code, place));
+        if (!cityIsIndexable(state.code, place)) noindexServed += 1;
+        continue;
+      }
       assert.equal(cityIsThin(state.code, place), true);
+      assert.equal(cityIsIndexable(state.code, place), false);
       assert.equal(thinZeroRedirectTarget(`/cities/${state.code}/${place.slug}/`), `/cities/${state.code}/`);
       thinZero += 1;
-      if (thinZero > 3) break;
     }
-    if (thinZero > 3) break;
   }
   assert.ok(thinZero > 0);
-  assert.ok(countIndexableCities() > 16000);
+  assert.ok(noindexServed > 0);
+  assert.ok(countServedCities() > 16000);
+  assert.ok(countIndexableCities() > 0);
+  assert.ok(countIndexableCities() < countServedCities());
 });

@@ -59,9 +59,9 @@ export const houseOfficeExplainer =
 export function standardFaqs(office: string, officialLabel: string): { question: string; answer: string }[] {
   return [
     {
-      question: "When is Election Day?",
+      question: "When was Election Day?",
       answer:
-        "The 2026 U.S. midterm general election is Tuesday, November 3, 2026. Early voting and mail-ballot calendars differ by state.",
+        "The 2026 U.S. midterm general election was Tuesday, November 3, 2026. Early voting and mail ballot calendars for that election are an archive on the voting deadlines page. They are not instructions for a later election.",
     },
     {
       question: `Is this the official candidate list for ${office}?`,

@@ -16,7 +16,7 @@ export const SITE = {
   electionDayLong: "Election Day was Tuesday, November 3, 2026",
   /** Post-election notice (4 Nov 2026): shown in every page banner so no page reads as pre-election. */
   postElection:
-    "The 2026 general election was held on Tuesday, November 3, 2026. Registration, early-voting, and mail-ballot deadlines on this site have passed and are kept for reference. Results are unofficial until each state certifies them.",
+    "The 2026 general election was held on Tuesday, November 3, 2026. Registration, early voting, and mail ballot deadlines on this site are an archive of that election. They have passed. They are not instructions for a later election. Results are unofficial until each state certifies them. This site does not store a certification date for each state.",
   /** Shared with the banner, footer, and trust line. Matches the disclaimer. */
   notAffiliated: "Not affiliated with any government or election authority.",
   officialNotUs:
@@ -61,7 +61,7 @@ export const LEGAL_NAV = [
 
 export const PRIMARY_NAV = [
   { href: "/ballot", label: "Ballot" },
-  { href: "/voting-deadlines", label: "Deadlines" },
+  { href: "/voting-deadlines", label: "2026 dates" },
   { href: "/races", label: "Races" },
   { href: "/representatives", label: "Representatives" },
   { href: "/calendar", label: "Calendar" },

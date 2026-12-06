@@ -1,7 +1,9 @@
+import { VotingArchiveNotice } from "@/components/VotingArchiveNotice";
 import { electionDatesFor, votingDeadlinesStateHref } from "@/data/electionDates";
 import { pollCloseFor } from "@/data/pollClose";
 import { isStateCode } from "@/data/states";
 import type { StateCode } from "@/data/types";
+import { deadlineReadsAsClosed, VOTING_ARCHIVE_LEAD } from "@/data/votingArchive";
 
 /** Statewide dates and the stored poll-closing time. Opening times are not invented. */
 export function CityVoting({ code, stateName }: { code: string; stateName: string }) {
@@ -11,8 +13,9 @@ export function CityVoting({ code, stateName }: { code: string; stateName: strin
 
   return (
     <section>
-      <h2>Key dates and poll closing time</h2>
-      <p>Election Day is Tuesday, November 3, 2026. This page does not project a winner.</p>
+      <h2>Archive of key dates and the poll closing time</h2>
+      <VotingArchiveNotice checkedOn={dates?.checkedOn} />
+      <p>Election Day was Tuesday, November 3, 2026. This page does not project a winner.</p>
       {close ? (
         <>
           <h3>Poll closing time</h3>
@@ -34,6 +37,7 @@ export function CityVoting({ code, stateName }: { code: string; stateName: strin
           <ul>
             {dates.facts.map((fact) => (
               <li key={fact.id}>
+                {deadlineReadsAsClosed(fact) ? <strong>Passed. </strong> : null}
                 <strong>{fact.label}.</strong> {fact.text}{" "}
                 {fact.sources.map((source, index) => (
                   <span key={source.href}>
@@ -52,7 +56,7 @@ export function CityVoting({ code, stateName }: { code: string; stateName: strin
         </>
       ) : dates ? (
         <p>
-          {dates.faqAnswer}{" "}
+          {VOTING_ARCHIVE_LEAD} {dates.faqAnswer}{" "}
           <a href={stateCode ? votingDeadlinesStateHref(stateCode) : "/voting-deadlines"}>Date table for {stateName}</a>
         </p>
       ) : (

@@ -7,8 +7,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { countiesForState, placeStates, placesForState } from "../src/data/places/load.ts";
 import { SITE, absoluteUrl } from "../src/data/site.ts";
-import { cityIsIndexable, thinZeroRedirectTarget } from "../src/lib/cityIndexable.ts";
-import { cityIsThin } from "../src/lib/cityThin.ts";
+import { cityIsIndexable, cityIsServed, thinZeroRedirectTarget } from "../src/lib/cityIndexable.ts";
 import { cycleRedirectPaths } from "../src/lib/cycleRedirects.ts";
 import { placeIsStandalone } from "../src/lib/placeNames.ts";
 import {
@@ -82,31 +81,25 @@ if (prunedPaths.size !== PRUNED_PAGE_COUNT) {
   errors.push(`prune path set is ${prunedPaths.size}, list is ${PRUNED_PAGE_COUNT}`);
 }
 
-let oldStateUrls = 0;
 let newStateUrls = 0;
-let addedThin = 0;
+let servedNoindex = 0;
 const expectedByFile = new Map<string, Set<string>>();
 const cyclePaths = cycleRedirectPaths();
 for (const state of placeStates()) {
   const expected = new Set<string>();
   expected.add(absoluteUrl(`/cities/${state.code}`));
-  oldStateUrls += 1;
   newStateUrls += 1;
   for (const county of countiesForState(state.code)) {
-    oldStateUrls += 1;
     if (isPrunedCounty(state.code, county.slug)) continue;
     newStateUrls += 1;
     expected.add(absoluteUrl(`/cities/${state.code}/county/${county.slug}`));
   }
   for (const place of placesForState(state.code)) {
     if (!placeIsStandalone(place)) continue;
-    if (!cityIsThin(state.code, place)) {
-      oldStateUrls += 1;
-      if (isPrunedCity(state.code, place.slug)) continue;
-    } else if (!cityIsIndexable(state.code, place)) {
+    if (!cityIsServed(state.code, place)) continue;
+    if (!cityIsIndexable(state.code, place)) {
+      servedNoindex += 1;
       continue;
-    } else {
-      addedThin += 1;
     }
     newStateUrls += 1;
     expected.add(absoluteUrl(`/cities/${state.code}/${place.slug}`));
@@ -150,11 +143,7 @@ for (const file of parsed.files) {
 }
 for (const rel of expectedByFile.keys()) errors.push(`sitemap file not written: ${rel}`);
 
-const removed = oldStateUrls - (newStateUrls - addedThin);
-if (removed !== PRUNED_PAGE_COUNT) errors.push(`removed ${removed} state URLs, expected ${PRUNED_PAGE_COUNT}`);
-if (newStateUrls !== oldStateUrls - removed + addedThin) {
-  errors.push("state sitemap is not the previous set minus pruned URLs plus impression cities");
-}
+if (servedNoindex < 1) errors.push("expected some served city pages to stay noindex");
 
 const seen = new Set<string>();
 for (const loc of pageLocs) {
@@ -301,5 +290,5 @@ if (errors.length) {
 }
 
 console.log(
-  `gsc prune: redirected ${stubs}; sitemap removed ${removed}; sitemap added ${addedThin}; sitemap URLs ${pageLocs.length} (core ${coreCount}, state ${newStateUrls}); indexable pages missing from sitemap ${indexableMissing}; external canonicals skipped ${externalCanonical}.`,
+  `gsc prune: redirected ${stubs}; served noindex cities ${servedNoindex}; sitemap URLs ${pageLocs.length} (core ${coreCount}, state ${newStateUrls}); indexable pages missing from sitemap ${indexableMissing}; external canonicals skipped ${externalCanonical}.`,
 );

@@ -74,7 +74,7 @@ export default function BallotIndexPage() {
         </p>
         <p className="mt-4 text-sm leading-6">
           <Link className="font-medium text-navy underline" href="/voting-deadlines">
-            Key 2026 registration, early-voting, and mail-ballot dates for the 50 states and the District of Columbia
+            Archive of 2026 registration, early voting, and mail ballot dates for the 50 states and the District of Columbia
           </Link>
           {" · "}
           <a className="font-medium text-navy underline" href={SITE.voteGovUrl} rel="noopener noreferrer">

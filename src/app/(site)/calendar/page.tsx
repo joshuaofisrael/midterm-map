@@ -26,7 +26,7 @@ export const metadata = pageMetadata({
 const RELATED = [
   { href: "/", label: "Home" },
   { href: "/races/#cycle-2026", label: "2026 calls" },
-  { href: "/voting-deadlines", label: "2026 voting deadlines" },
+  { href: "/voting-deadlines", label: "2026 date archive" },
   { href: "/learn", label: "Explainers" },
   { href: "/races", label: "Race guides" },
 ];

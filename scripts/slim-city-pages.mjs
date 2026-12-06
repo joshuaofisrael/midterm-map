@@ -13,7 +13,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { countIndexableCities } from "../src/lib/cityIndexable.ts";
+import { countServedCities } from "../src/lib/cityIndexable.ts";
 
 const manifest = JSON.parse(
   fs.readFileSync(new URL("../src/data/places/manifest.json", import.meta.url), "utf8"),
@@ -94,10 +94,10 @@ for (const state of fs.readdirSync(citiesDir)) {
   }
 }
 
-const expectedPages = countIndexableCities();
+const expectedPages = countServedCities();
 if (pages !== expectedPages) {
   throw new Error(
-    `Slimmed ${pages} city pages; expected ${expectedPages} indexable place pages (${manifest.placeCount} Census places total).`,
+    `Slimmed ${pages} city pages; expected ${expectedPages} served place pages (${manifest.placeCount} Census places total).`,
   );
 }
 

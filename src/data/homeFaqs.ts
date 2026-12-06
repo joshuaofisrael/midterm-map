@@ -11,8 +11,8 @@ export type HomeFaq = {
  */
 export const HOME_FAQS: HomeFaq[] = [
   {
-    question: "When is Election Day 2026?",
-    answer: `The 2026 U.S. midterm general election is ${SITE.electionDayLabel}. Early in-person voting and mail-ballot request and return calendars vary by state. Dates for ${ELECTION_DATES.length} states are on this site’s voting-deadlines page, each with an official source.`,
+    question: "When was Election Day in 2026?",
+    answer: `The 2026 U.S. midterm general election was ${SITE.electionDayLabel}. Registration, early voting, and mail ballot dates for that election have passed. The voting deadlines page keeps them as an archive for ${ELECTION_DATES.length} states, each with an official source and the day it was checked. Those dates are not instructions for a later election.`,
   },
   {
     question: "Is Map the Midterms an official election website?",
@@ -30,7 +30,7 @@ export const HOME_FAQS: HomeFaq[] = [
   },
   {
     question: "When do results appear on this site?",
-    answer: `The results tracker stays in awaiting-returns mode until Election Day, ${SITE.electionDayLabel}. It links a results page for each starter state and for each race guide, plus the live results page. Unofficial returns, if shown, appear around Election Night and the days after. ${SITE.name} does not certify outcomes. Later totals remain unofficial until a state or county certifies the contest.`,
+    answer: `The 2026 general election was ${SITE.electionDayLabel}. Pages that show returns label them unofficial until a state or county certifies the contest. ${SITE.name} does not certify outcomes and does not store a certification date for each state.`,
   },
   {
     question: "Where are official election offices listed?",

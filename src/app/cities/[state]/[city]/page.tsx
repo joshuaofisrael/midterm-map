@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { cityIsIndexable } from "@/lib/cityIndexable";
+import { cityIsIndexable, cityIsServed } from "@/lib/cityIndexable";
 import { countyHrefByName } from "@/lib/prunedPlaces";
 import { InfoNote } from "@/components/InfoNote";
 import { CityCandidates } from "@/components/CityCandidates";
@@ -30,7 +30,7 @@ export function generateStaticParams() {
   const params: { state: string; city: string }[] = [];
   for (const state of placeStates()) {
     for (const place of placesForState(state.code)) {
-      if (!cityIsIndexable(state.code, place)) continue;
+      if (!cityIsServed(state.code, place)) continue;
       params.push({ state: state.code, city: place.slug });
     }
   }
