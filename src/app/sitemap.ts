@@ -302,8 +302,9 @@ function coreSitemap(): MetadataRoute.Sitemap {
 
 function stateSitemap(code: string): MetadataRoute.Sitemap {
   // Pruned zero-impression pages redirect and stay out of the sitemap.
-  // Thin place pages stay noindex and out of the sitemap. /live/ is a redirect
-  // stub whose canonical is on another site, so it is not listed either.
+  // Served place pages without their own election, district, office, or lookup
+  // value stay noindex and out of the sitemap. State and county hubs stay in.
+  // /live/ is a redirect stub whose canonical is on another site, so it is not listed either.
   const places = placesForState(code).filter((place) => cityIsIndexable(code, place));
   const counties = countiesForState(code).filter((county) => !isPrunedCounty(code, county.slug));
   const entries = [

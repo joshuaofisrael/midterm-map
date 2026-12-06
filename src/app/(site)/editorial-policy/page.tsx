@@ -27,7 +27,7 @@ export default function EditorialPolicyPage() {
         lede="How pages are written and checked, and how to report an error."
       />
       <div className="prose-legal">
-        <p>Last updated: November 4, 2026.</p>
+        <p>Last updated: December 6, 2026.</p>
         <h2>Independence</h2>
         <p>
           {SITE.name} is an independent, nonpartisan reference site. It is not an official election
@@ -44,15 +44,11 @@ export default function EditorialPolicyPage() {
         </p>
         <h2>Results and the 2026 election</h2>
         <p>
-          The 2026 general election was held on {SITE.electionDayLabel}. Results shown here are
-          unofficial until each state certifies them. Official, certified totals come only from
-          state and county election offices. We do not call races or make forecasts of our own.
+          The 2026 general election was held on {SITE.electionDayLabel}. Registration, early voting, and mail ballot dates for that election are an archive on the voting deadlines page. They are not instructions for a later election. Results shown here are unofficial until each state certifies them. Official, certified totals come only from state and county election offices. We do not call races or make forecasts of our own.
         </p>
         <h2>Templated place pages</h2>
         <p>
-          Census place pages share a layout and pull facts from public data files. Pages without
-          enough place-specific information are marked noindex and left out of the sitemap so that
-          search engines and readers find the pages with real local content.
+          Census place pages share a layout and pull facts from public data files. A place page stays in the sitemap when it has its own contest, a House district that is not shared by every place in its county, or a note about that place&apos;s own election office. Pages that only repeat the state calendar, the state election office, or one countywide district are marked noindex and left out of the sitemap. State and county directories stay indexed.
         </p>
         <h2>Corrections</h2>
         <p>

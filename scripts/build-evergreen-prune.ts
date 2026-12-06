@@ -78,7 +78,7 @@ writeFileSync(impressionsPath, `${JSON.stringify(impressionCities, null, 2)}\n`)
 const { placeBySlug, placeStates, placesForState } = await import("../src/data/places/load.ts");
 const { placeIsStandalone } = await import("../src/lib/placeNames.ts");
 const { isPrunedCity, stateCitiesPath } = await import("../src/lib/prunedPlaces.ts");
-const { cityIsIndexable } = await import("../src/lib/cityIndexable.ts");
+const { cityIsServed } = await import("../src/lib/cityIndexable.ts");
 const { cycleRedirects } = await import("../src/lib/cycleRedirects.ts");
 const { RACES_2026 } = await import("../src/data/winners2026.ts");
 const { RACES } = await import("../src/data/races.ts");
@@ -129,7 +129,7 @@ const seenPlaces = new Set<string>();
 for (const state of placeStates()) {
   for (const place of placesForState(state.code)) {
     if (!placeIsStandalone(place) || isPrunedCity(state.code, place.slug)) continue;
-    if (cityIsIndexable(state.code, place)) continue;
+    if (cityIsServed(state.code, place)) continue;
     const pathname = `/cities/${state.code}/${place.slug}/`;
     if (seenPlaces.has(pathname)) continue;
     seenPlaces.add(pathname);

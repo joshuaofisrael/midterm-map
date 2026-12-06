@@ -9,12 +9,14 @@ import { VotingDeadlinesTable } from "@/components/ElectionDates";
 import { DEADLINE_ONLY_STATES, ELECTION_DATES, MARKER_NOTE, stateKeyDatesHref } from "@/data/electionDates";
 import { SITE } from "@/data/site";
 import { STARTER_STATES } from "@/data/states";
+import { VotingArchiveNotice } from "@/components/VotingArchiveNotice";
 import { contentUpdatedLabel } from "@/lib/contentDate";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "2026 voter registration, early voting and mail ballot deadlines by state",
-  description: `2026 voter registration, early voting, and mail-ballot deadlines by state and D.C., each tied to an official source. Not an official election website.`,
+  title: "Archive of 2026 voter registration, early voting and mail ballot deadlines by state",
+  description:
+    "Archive of 2026 voter registration, early voting, and mail ballot deadlines by state and D.C. Each date is tied to an official source. Not an official election website.",
   path: "/voting-deadlines",
 });
 
@@ -39,21 +41,23 @@ export default function VotingDeadlinesPage() {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Voting deadlines", path: "/voting-deadlines" },
+          { name: "2026 date archive", path: "/voting-deadlines" },
         ])}
       />
-      <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Voting deadlines" }]} />
+      <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "2026 date archive" }]} />
       <PageHeader
         eyebrow={SITE.electionDayLong}
-        title="2026 voter registration, early voting and mail ballot deadlines by state"
-        lede="Registration, early voting, and mail-ballot dates for the 50 states and the District of Columbia. Each date is paraphrased from a state election office page, a state statute, or Vote.gov, linked in the same cell. Items from a single county board are labeled as county-only."
+        title="Archive of 2026 voter registration, early voting and mail ballot deadlines by state"
+        lede="Registration, early voting, and mail ballot dates for the November 3, 2026 general election in the 50 states and the District of Columbia. Each date is paraphrased from a state election office page, a state statute, or Vote.gov, linked in the same cell. Items from a single county board are labeled as county only. These dates are an archive. They are not instructions for a later election."
       />
       <ContentTrust updated={contentUpdatedLabel("/voting-deadlines")} pagePath="/voting-deadlines" />
+      <VotingArchiveNotice />
       <OfficialNotice compact />
       <p className="max-w-3xl text-sm leading-6 text-ink-muted">
         The date under each state name is the day those lines were checked against the linked
-        official page or statute. A line that prints its own date was not rechecked with the
-        rest of that state. Dates can change. The linked official page is the current source.
+        official page or statute. A line that prints its own date was not checked again with the
+        rest of that state. These are archived 2026 dates. They are not the calendar for a later
+        election. The linked office publishes any later calendar.
         County voting hours vary, so this table stays with statewide dates or says when a
         figure comes from one county board. {MARKER_NOTE} A field this site could not verify
         names the official office and does not guess a date.

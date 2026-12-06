@@ -1,6 +1,7 @@
 import { MORE_BALLOT_CYCLES } from "./ballotCycleMore";
 import { electionDatesFor, type StateElectionDates } from "./electionDates";
 import type { OfficialSource, RaceGuide, StateCode, StateProfile } from "./types";
+import { VOTING_ARCHIVE_LEAD } from "./votingArchive";
 
 /**
  * Offices and statewide measures for the November 3, 2026 ballot.
@@ -972,16 +973,16 @@ export function ballotCycleFaqs(state: StateProfile, races: RaceGuide[]): Ballot
       answer: `${measureList} ${cycle.measureNote}`,
     },
     {
-      question: `What voter-registration deadline does the official calendar list for ${state.name}?`,
-      answer: categorySentences(dates, ["registration"]),
+      question: `What voter registration deadline does the archived 2026 calendar list for ${state.name}?`,
+      answer: `${VOTING_ARCHIVE_LEAD} ${categorySentences(dates, ["registration"])}`,
     },
     {
-      question: `What early-voting dates does the official calendar list for ${state.name}?`,
-      answer: categorySentences(dates, ["early"]),
+      question: `What early voting dates does the archived 2026 calendar list for ${state.name}?`,
+      answer: `${VOTING_ARCHIVE_LEAD} ${categorySentences(dates, ["early"])}`,
     },
     {
-      question: `What mail-ballot deadline does the official calendar list for ${state.name}?`,
-      answer: categorySentences(dates, ["mail-request", "mail-return"]),
+      question: `What mail ballot deadline does the archived 2026 calendar list for ${state.name}?`,
+      answer: `${VOTING_ARCHIVE_LEAD} ${categorySentences(dates, ["mail-request", "mail-return"])}`,
     },
     {
       question: `Where does this site list ${state.name} results?`,

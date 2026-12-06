@@ -5,15 +5,10 @@ import { useEffect, useState } from "react";
 import { DEADLINE_CATEGORY_LABEL, MARKER_NOTE, votingDeadlinesStateHref } from "@/data/deadlineLabels";
 import type { DeadlineFact, OmittedDeadline, StateElectionDates } from "@/data/electionDates";
 import type { StateCode } from "@/data/types";
+import { deadlineReadsAsClosed, isoToday } from "@/data/votingArchive";
+import { VotingArchiveNotice } from "@/components/VotingArchiveNotice";
 
 type Timing = "upcoming" | "today" | "in-progress" | "passed";
-
-function localISODate(date = new Date()): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
 
 function timingFor(fact: Pick<DeadlineFact, "startsOn" | "endsOn">, today: string): Timing | null {
   const { startsOn, endsOn } = fact;
@@ -41,11 +36,16 @@ function timingClass(timing: Timing): string {
   return "bg-navy-soft text-navy-deep";
 }
 
+function displayTiming(fact: DeadlineFact, today: string): Timing | null {
+  if (deadlineReadsAsClosed(fact, today)) return "passed";
+  return timingFor(fact, today);
+}
+
 function DateStatus({ fact }: { fact: DeadlineFact }) {
-  const [timing, setTiming] = useState<Timing | null>(null);
+  const [timing, setTiming] = useState<Timing | null>(() => displayTiming(fact, isoToday()));
 
   useEffect(() => {
-    setTiming(timingFor(fact, localISODate()));
+    setTiming(displayTiming(fact, isoToday()));
   }, [fact]);
 
   if (!timing) return null;
@@ -73,10 +73,11 @@ function SourceLinks({ fact }: { fact: DeadlineFact }) {
 }
 
 function FactBlock({ fact }: { fact: DeadlineFact }) {
-  const [passed, setPassed] = useState(false);
+  const [passed, setPassed] = useState(() => deadlineReadsAsClosed(fact, isoToday()));
 
   useEffect(() => {
-    setPassed(timingFor(fact, localISODate()) === "passed");
+    const today = isoToday();
+    setPassed(deadlineReadsAsClosed(fact, today) || displayTiming(fact, today) === "passed");
   }, [fact]);
 
   return (
@@ -110,15 +111,17 @@ export function KeyDatesSection({
 }) {
   return (
     <section id="key-dates" className="scroll-mt-24 rounded-xl border border-line bg-paper-card p-5">
-      <h2 className="font-serif text-2xl font-semibold">Key 2026 general election dates</h2>
+      <h2 className="font-serif text-2xl font-semibold">Archive of November 3, 2026 key dates</h2>
+      <div className="mt-3">
+        <VotingArchiveNotice checkedOn={dates.checkedOn} />
+      </div>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-ink-muted">
-        Dates below are paraphrased from the official pages linked on each line and were
-        last checked against those pages on {dates.checkedOn}. They can change.
+        Dates below are paraphrased from the official pages linked on each line.
+        They were checked on {dates.checkedOn}.
         {dates.facts.some((fact) => fact.checkedOn) ? (
-          <> A line that prints its own check date was not re-read on {dates.checkedOn}. </>
+          <> A line that prints its own check date was not read again on {dates.checkedOn}. </>
         ) : null}{" "}
-        {officeLabel} publishes the current calendar. County voting hours
-        vary. {MARKER_NOTE}
+        {officeLabel} publishes later calendars. County voting hours vary. {MARKER_NOTE}
       </p>
       <div className="mt-5 space-y-5">
         {dates.facts.map((fact) => (
@@ -187,7 +190,7 @@ export function VotingDeadlinesTable({
     <div className="overflow-x-auto rounded-xl border border-line">
       <table className="min-w-[960px] w-full border-collapse text-left">
         <caption className="sr-only">
-          2026 general election registration, early voting, and mail-ballot dates for {rows.length}{" "}
+          Archive of November 3, 2026 registration, early voting, and mail ballot dates for {rows.length}{" "}
           states
         </caption>
         <thead className="bg-paper-tint">

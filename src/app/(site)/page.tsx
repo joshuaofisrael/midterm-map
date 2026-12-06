@@ -52,8 +52,8 @@ const CTAS = [
   },
   {
     href: "/voting-deadlines",
-    title: "Voting deadlines",
-    body: `Registration, early voting, and mail-ballot dates for ${ELECTION_DATES.length} states, each tied to an official election-office page.`,
+    title: "2026 date archive",
+    body: `Archive of registration, early voting, and mail ballot dates for the November 3, 2026 election in ${ELECTION_DATES.length} states. Those dates have passed.`,
   },
   {
     href: "/calendar",
@@ -252,7 +252,7 @@ export default function HomePage() {
         </dl>
         <p className="mt-5 text-sm">
           <Link className="font-medium text-navy hover:underline" href="/voting-deadlines">
-            Key 2026 dates for {ELECTION_DATES.length} states
+            Archive of 2026 dates for {ELECTION_DATES.length} states
           </Link>
           {" · "}
           <Link className="font-medium text-navy hover:underline" href="/calendar">

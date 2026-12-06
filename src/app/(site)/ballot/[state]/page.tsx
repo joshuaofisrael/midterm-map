@@ -14,6 +14,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { LivePanel } from "@/components/LivePanel";
 import { SourceLines, uniqueCitations } from "@/components/SourceLines";
 import { StatusChip } from "@/components/StatusChip";
+import { VotingArchiveNotice } from "@/components/VotingArchiveNotice";
 import { ballotCycleFor } from "@/data/ballotCycle";
 import { ballotStateFaqs } from "@/data/ballotFaqs";
 import { ballotSectionsForState } from "@/data/ballots";
@@ -178,9 +179,12 @@ function CycleBallot({ state, races }: { state: StateProfile; races: RaceGuide[]
       </section>
 
       <section className="rounded-xl border border-line bg-paper-card p-5">
-        <h2 className="font-serif text-2xl font-semibold">Key dates</h2>
+        <h2 className="font-serif text-2xl font-semibold">Archive of November 3, 2026 key dates</h2>
+        <div className="mt-3">
+          <VotingArchiveNotice checkedOn={dates.checkedOn} />
+        </div>
         <p className="mt-2 text-sm leading-6 text-ink-muted">
-          Dates below are the sentences stored from the official calendar. Checked {dates.checkedOn}.
+          Dates below are the sentences stored from the official calendar for that election. Checked {dates.checkedOn}. They are not instructions for a later election.
         </p>
         <div className="mt-4 space-y-5">
           {dateGroups.map((group) => (
@@ -283,7 +287,7 @@ function SketchBallot({ state, races }: { state: StateProfile; races: RaceGuide[
           </li>
           <li>
             <Link className="text-navy underline" href={votingDeadlinesStateHref(state.code)}>
-              Key 2026 dates for {state.name}
+              Archive of 2026 dates for {state.name}
             </Link>
           </li>
           <li>

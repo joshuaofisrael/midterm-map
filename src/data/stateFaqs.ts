@@ -1,3 +1,4 @@
+import { VOTING_ARCHIVE_LEAD } from "./votingArchive";
 import { ballotCycleFor } from "./ballotCycle";
 import { electionDatesFor } from "./electionDates";
 import { SITE } from "./site";
@@ -64,8 +65,8 @@ export function stateHubFaqs(state: StateProfile, races: RaceGuide[]): StateFaq[
       answer: guides,
     },
     {
-      question: `When is Election Day 2026 in ${state.name}?`,
-      answer: `${electionDatesFor(state.code).faqAnswer} ${state.timezoneNote}`,
+      question: `When was Election Day in ${state.name} in 2026?`,
+      answer: `${VOTING_ARCHIVE_LEAD} ${electionDatesFor(state.code).faqAnswer} ${state.timezoneNote}`,
     },
     {
       question: `Is Map the Midterms an official ${state.name} election website?`,
