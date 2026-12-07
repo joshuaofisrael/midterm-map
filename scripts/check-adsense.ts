@@ -9,7 +9,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { htmlHead, isRedirectStub } from "../src/lib/htmlDocument.ts";
 import { isBallotHtml } from "../src/lib/ballotZip.ts";
-import { consentHeadProblems } from "../src/lib/consentHead.ts";
+import { consentHeadProblems, GTAG_JS_SRC } from "../src/lib/consentHead.ts";
 
 const OUT = path.join(process.cwd(), "out");
 const GIGABYTE = 1024 * 1024 * 1024;
@@ -61,15 +61,18 @@ function walk(dir: string) {
     for (const problem of consentHeadProblems(head, html, isBallotHtml(relPosix))) {
       errors.push(`${rel}: ${problem}`);
     }
+    const hasGtag = html.includes(GTAG_JS_SRC);
     if (isRedirectStub(html)) {
       redirects++;
+      if (hasGtag) errors.push(`${rel}: redirect stub loads gtag.js`);
       continue;
     }
     const hasGa = html.includes(GA_ID) && html.includes("/consent.js");
     const hasBeacon = html.includes(BEACON) && html.includes(BEACON_TOKEN);
     if (!hasGa) errors.push(`${rel}: missing Google Analytics ${GA_ID} or /consent.js`);
+    if (!hasGtag) errors.push(`${rel}: missing unconditional gtag.js`);
     if (!hasBeacon) errors.push(`${rel}: missing Cloudflare Web Analytics beacon`);
-    if (hasGa && hasBeacon) withAnalytics++;
+    if (hasGa && hasBeacon && hasGtag) withAnalytics++;
   }
 }
 
@@ -95,11 +98,18 @@ if (!existsSync(consentDefaultPath)) {
   errors.push("consent-default.js is missing from out/");
 } else {
   const consentDefault = readFileSync(consentDefaultPath, "utf8");
-  if (!consentDefault.includes('consent", "default"') || !consentDefault.includes("analytics_storage")) {
-    errors.push("consent-default.js does not set a Consent Mode default");
+  const deniedAt = consentDefault.indexOf('analytics_storage: "denied"');
+  const grantedAt = consentDefault.indexOf('analytics_storage: "granted"');
+  if (!consentDefault.includes('consent", "default"') || deniedAt < 0 || grantedAt < 0 || deniedAt > grantedAt) {
+    errors.push("consent-default.js does not set the regional deny before the granted default");
   }
-  if (/ad_storage"\s*:\s*"granted"/.test(consentDefault)) {
+  if (/ad_storage:\s*"granted"/.test(consentDefault)) {
     errors.push("consent-default.js grants advertising storage");
+  }
+  const updateAt = consentDefault.indexOf('consent", "update"');
+  const configAt = consentDefault.indexOf('gtag("config"');
+  if (updateAt < 0 || configAt < 0 || updateAt > configAt) {
+    errors.push("consent-default.js does not apply a stored choice before config");
   }
 }
 
@@ -108,8 +118,11 @@ if (!existsSync(consentPath)) {
   errors.push("consent.js is missing from out/");
 } else {
   const consent = readFileSync(consentPath, "utf8");
-  if (!consent.includes("googletagmanager.com") || !consent.includes("analytics_storage")) {
-    errors.push("consent.js no longer loads Google Analytics after a grant");
+  if (!consent.includes('consent", "update"') || !consent.includes("analytics_storage")) {
+    errors.push("consent.js does not update analytics_storage");
+  }
+  if (consent.includes("googletagmanager.com") || consent.includes("ga-disable-") || consent.includes("text/plain")) {
+    errors.push("consent.js still gates or injects gtag.js");
   }
   for (const marker of FORBIDDEN) {
     if (consent.toLowerCase().includes(marker.toLowerCase())) {

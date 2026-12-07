@@ -41,14 +41,36 @@ for (const file of ["src/components/LiveResults.tsx", "src/components/LiveNeedle
   }
 }
 
-const layout = read("src/components/GoogleAnalytics.tsx");
-if (layout.includes("googletagmanager.com")) {
-  errors.push("GoogleAnalytics.tsx must not embed gtag.js; consent.js loads it after Accept");
+const gaComponent = read("src/components/GoogleAnalytics.tsx");
+if (gaComponent.includes("googletagmanager.com")) {
+  errors.push("GoogleAnalytics.tsx must not embed gtag.js; the head stamp loads it");
 }
 
 const consent = read("public/consent.js");
-if (!consent.includes("loadGa") || !consent.includes("googletagmanager.com")) {
-  errors.push("consent.js must be able to load Google Analytics after Accept");
+if (consent.includes("googletagmanager.com") || consent.includes("ga-disable-") || consent.includes("text/plain")) {
+  errors.push("consent.js must not inject gtag.js, set ga-disable, or use a text/plain loader");
+}
+if (!consent.includes('consent", "update"') || !consent.includes("analytics_storage")) {
+  errors.push("consent.js must update analytics_storage when the visitor chooses");
+}
+
+const consentDefault = read("public/consent-default.js");
+const deniedAt = consentDefault.indexOf('analytics_storage: "denied"');
+const grantedAt = consentDefault.indexOf('analytics_storage: "granted"');
+if (deniedAt < 0 || grantedAt < 0 || deniedAt > grantedAt) {
+  errors.push("consent-default.js must deny regional analytics before the granted default");
+}
+if (!consentDefault.includes('ad_storage: "denied"') || /ad_storage:\s*"granted"/.test(consentDefault)) {
+  errors.push("consent-default.js must keep advertising storage denied");
+}
+const updateAt = consentDefault.indexOf('consent", "update"');
+const configAt = consentDefault.indexOf('gtag("config"');
+if (updateAt < 0 || configAt < 0 || updateAt > configAt) {
+  errors.push("a stored consent update must run before gtag config");
+}
+const headLib = read("src/lib/consentHead.ts");
+if (!headLib.includes("https://www.googletagmanager.com/gtag/js?id=G-Q9FB3RS751")) {
+  errors.push("consent head must load gtag.js for G-Q9FB3RS751");
 }
 
 const beacon = read("src/components/CloudflareAnalytics.tsx");

@@ -28,7 +28,7 @@ export const SITE = {
   legalLastUpdated: "November 20, 2026",
   /** Last substantive change to /terms and /copyright. Change only when those pages change. */
   policyLastUpdated: "November 20, 2026",
-  privacyLastUpdated: "November 20, 2026",
+  privacyLastUpdated: "December 7, 2026",
   /** Last substantive change to /advertising. Change only when that page changes. */
   advertisingLastUpdated: "November 20, 2026",
   voteGovUrl: "https://www.vote.gov/",
