@@ -162,6 +162,14 @@ for (const loc of pageLocs) {
   seen.add(loc);
   const pathname = pathOf(loc);
   if (!loc.endsWith("/")) errors.push(`sitemap URL has no trailing slash: ${loc}`);
+  if (/\.html(?:$|[?#])/i.test(loc)) errors.push(`sitemap lists an html URL: ${loc}`);
+  for (const prefix of ["/cities/", "/representatives/", "/states/", "/ballot/", "/results/state/"]) {
+    if (!pathname.startsWith(prefix)) continue;
+    const code = pathname.slice(prefix.length).split("/")[0] ?? "";
+    if (/^[A-Za-z]{2}$/.test(code) && code !== code.toUpperCase()) {
+      errors.push(`sitemap state code is not uppercase: ${loc}`);
+    }
+  }
   if (prunedPaths.has(pathname)) errors.push(`pruned URL still in sitemap: ${loc}`);
   if (cyclePaths.has(pathname)) errors.push(`cycle redirect still in sitemap: ${loc}`);
   if (thinZeroRedirectTarget(pathname)) errors.push(`thin redirect still in sitemap: ${loc}`);
