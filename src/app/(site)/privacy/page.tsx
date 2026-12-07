@@ -13,7 +13,7 @@ import { CookieChoicesButton, GA_MEASUREMENT_ID } from "@/components/GoogleAnaly
 export const metadata = pageMetadata({
   title: "Privacy Policy",
   description:
-    `Privacy for ${SITE.name}: no accounts, no ads, and no advertising cookies. Cookieless Cloudflare Web Analytics. Google Analytics only with consent.`,
+    `Privacy for ${SITE.name}: no accounts, no ads, and no advertising cookies. Cookieless Cloudflare Web Analytics. Google Analytics loads on every visit.`,
   path: "/privacy",
 });
 
@@ -92,8 +92,9 @@ export default function PrivacyPage() {
             Analytics: aggregate, cookieless page statistics from Cloudflare Web Analytics.
           </li>
           <li>
-            Analytics, only if you click Accept: Google Analytics cookies and usage data, as
-            described below.
+            Analytics: Google Analytics loads on every visit. In the EEA, the UK, and Switzerland,
+            analytics cookies are set only after Accept, and before that only cookieless pings are
+            sent. Elsewhere, analytics is on by default.
           </li>
           <li>
             Advertising: the site does not show ads and does not use advertising cookies.
@@ -134,9 +135,10 @@ export default function PrivacyPage() {
             cookies. We do not use information we collect ourselves for targeted advertising.
           </li>
           <li>
-            We also use Google Analytics, but only after a grant: when you click Accept. The Google
-            script is not loaded, and its cookies are not set, if you click Reject or make no choice.
-            If you later withdraw consent, the script stops and its cookies are cleared.
+            Google Analytics loads on every visit. In the EEA, the UK, and Switzerland, analytics
+            cookies are set only after Accept, and before that only cookieless pings are sent.
+            Elsewhere, analytics is on by default, and you can turn it off with Reject or Cookie
+            choices, or with the Google Analytics opt-out add-on.
           </li>
           {tips && (
             <li>
@@ -235,29 +237,33 @@ export default function PrivacyPage() {
           script in your browser, the site still works.
         </p>
 
-        <h2 id="google-analytics">Analytics: Google Analytics (only with your consent)</h2>
+        <h2 id="google-analytics">Analytics: Google Analytics</h2>
         <p>
           The site also uses Google Analytics 4 (measurement ID {GA_MEASUREMENT_ID}), a service of
-          Google LLC, to count visits and understand which pages are useful. Analytics storage for
-          that tag starts denied. The Google Analytics script is not on the page until there is a
-          grant. That grant is this site’s consent script: when you first visit, a banner asks
-          whether you accept analytics cookies, and the script loads only if you click Accept.
-          The site does not show ads and does not use advertising cookies.
+          Google LLC, to count visits and understand which pages are useful. Google Analytics loads
+          on every visit. In the EEA, the UK, and Switzerland, analytics cookies are set only after
+          Accept, and before that only cookieless pings are sent. Elsewhere, analytics is on by
+          default, and you can turn it off with Reject or Cookie choices, or with the Google
+          Analytics opt-out add-on. Advertising storage stays denied. The site does not show ads
+          and does not use advertising cookies.
         </p>
         <ul>
           <li>
-            If you click <strong>Accept</strong>, the site loads the Google tag and Google Analytics
-            may set first-party cookies named <code>_ga</code> and <code>_ga_*</code> (Google says
-            these last up to two years) to recognize your browser across visits to this site. See{" "}
+            If you click <strong>Accept</strong>, Google Analytics may set first-party cookies named{" "}
+            <code>_ga</code> and <code>_ga_*</code> (Google says these last up to two years) to
+            recognize your browser across visits to this site. See{" "}
             <a href={GOOGLE_ANALYTICS_COOKIES} rel="noopener noreferrer">
               Google’s description of these cookies
             </a>
             .
           </li>
           <li>
-            If you click <strong>Reject</strong>, or make no choice, the Google script is not
-            loaded and Google Analytics cookies are not set. We do not send Google a cookieless
-            pageview in that case.
+            If you click <strong>Reject</strong>, analytics storage is denied. Analytics cookies are
+            not set, and any <code>_ga</code> cookies already on this site are removed. Cookieless
+            pings can still be sent. A stored Reject is applied on later visits before Google
+            Analytics is configured. In the EEA, the UK, and Switzerland, if you make no choice,
+            analytics cookies are not set and only cookieless pings are sent. Elsewhere, if you make
+            no choice, analytics stays on.
           </li>
           <li>
             When enabled, Google Analytics collects information such as the pages you view, how
@@ -291,8 +297,9 @@ export default function PrivacyPage() {
         </p>
         <p>
           <strong>How to opt out.</strong> You can change your choice at any time with the{" "}
-          <CookieChoicesButton /> link in the footer of every page. Choosing Reject stops Google Analytics cookies and removes any <code>_ga</code>{" "}
-          cookies set on this site. Your choice is remembered in your browser’s local storage (key{" "}
+          <CookieChoicesButton /> link in the footer of every page. Choosing Reject denies analytics
+          storage and removes any <code>_ga</code> cookies set on this site. Cookieless pings can
+          still be sent. Your choice is remembered in your browser’s local storage (key{" "}
           <code>mtm-analytics-consent</code>), not in a cookie. You can also install the{" "}
           <a href={GOOGLE_OPTOUT} rel="noopener noreferrer">
             Google Analytics Opt-out Browser Add-on
@@ -364,8 +371,8 @@ export default function PrivacyPage() {
         <p>
           Advertising storage in the consent default stays denied for every visitor, including
           visitors in the European Economic Area, the United Kingdom, and Switzerland. That is
-          separate from the analytics choice: Google Analytics still loads only with a grant, as
-          described under <Link href="#google-analytics">Google Analytics</Link>. The footer{" "}
+          separate from analytics. Google Analytics loads on every visit, as described under{" "}
+          <Link href="#google-analytics">Google Analytics</Link>. The footer{" "}
           <CookieChoicesButton /> link reopens that analytics choice. It does not turn on ads.
         </p>
 
@@ -415,7 +422,7 @@ export default function PrivacyPage() {
         <ul>
           <li>To operate, secure, and fix the website</li>
           <li>To understand aggregate use of pages through Cloudflare Web Analytics</li>
-          <li>To measure visits and page use through Google Analytics, if you accept analytics cookies</li>
+          <li>To measure visits and page use through Google Analytics, which loads on every visit</li>
           <li>To respond to messages you send</li>
           {tips && <li>To process, record, and if needed refund tips, and to keep required tax and accounting records</li>}
           <li>To send election updates to an email address you submitted for that purpose</li>
@@ -447,10 +454,12 @@ export default function PrivacyPage() {
           Data Protection Regulation applies to you, {LEGAL.legalName} is the controller for any
           personal information we process. Our legal basis is our legitimate interest in operating,
           securing, and improving a free public information website and in answering messages you
-          choose to send. For Google Analytics, the legal basis is your consent. You give it by
-          clicking Accept, and you can withdraw it at any time through the Cookie choices link. The
-          site does not show ads and does not use advertising cookies, so there is no separate
-          consent for advertising cookies. Advertising storage stays denied.
+          choose to send. For Google Analytics cookies in the EEA, the UK, and Switzerland, the legal
+          basis is your consent. You give it by clicking Accept, and you can withdraw it at any time
+          through the Cookie choices link. Before you choose, only cookieless pings are sent.
+          Elsewhere, analytics is on by default, and you can turn it off with Reject or Cookie
+          choices. The site does not show ads and does not use advertising cookies, so there is no
+          separate consent for advertising cookies. Advertising storage stays denied.
           {tips ? " For tips, the legal basis is processing needed to take your payment and to meet tax and accounting obligations." : ""}
           {" "}
           For election-night updates, the legal basis is your consent, which you can withdraw by

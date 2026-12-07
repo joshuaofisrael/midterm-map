@@ -1,10 +1,7 @@
 /* Map the Midterms cookie choice for Google Analytics (Consent Mode v2).
-   Approach: one prompt.
-   - The stamped head (/consent-default.js) sets a Consent Mode default:
-     analytics_storage denied, and advertising storage denied. This site
-     does not show ads and does not use advertising cookies.
-   - This banner is the analytics prompt. Accept loads gtag.js. Reject
-     and no choice do not. The choice is kept in localStorage. */
+   gtag.js is already in the head. This banner only stores the choice and
+   updates analytics_storage. Advertising storage stays denied. A stored
+   Reject is applied in /consent-default.js before config. */
 (function () {
   var KEY = "mtm-analytics-consent";
   function read() {
@@ -13,50 +10,10 @@
   function save(v) {
     try { localStorage.setItem(KEY, v); } catch (e) {}
   }
-  function gtagSafe() {
-    if (typeof window.gtag === "function") window.gtag.apply(null, arguments);
-  }
-  function ensureDefault() {
-    if (window.__mtmConsentDefault) return;
+  function gtagUpdate(value) {
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
-    window.gtag("consent", "default", {
-      ad_storage: "denied",
-      ad_user_data: "denied",
-      ad_personalization: "denied",
-      analytics_storage: "denied",
-      functionality_storage: "denied",
-      personalization_storage: "denied",
-      security_storage: "granted",
-      wait_for_update: 500
-    });
-    window.gtag("set", "ads_data_redaction", true);
-    window.gtag("set", "url_passthrough", false);
-    window.__mtmConsentDefault = 1;
-  }
-  function loadGaScript() {
-    if (window.__mtmGaLoaded) return;
-    var id = window.__mtmGaId;
-    if (!id) return;
-    ensureDefault();
-    window.__mtmGaLoaded = true;
-    window.gtag("set", "url_passthrough", false);
-    window.gtag("js", new Date());
-    window.gtag("config", id, {
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false
-    });
-    var s = document.createElement("script");
-    s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
-    document.head.appendChild(s);
-  }
-  function loadGa() {
-    if (window.__mtmGaId) window["ga-disable-" + window.__mtmGaId] = false;
-    ensureDefault();
-    window.gtag("consent", "update", { analytics_storage: "granted" });
-    window.gtag("set", "url_passthrough", false);
-    loadGaScript();
+    window.gtag("consent", "update", { analytics_storage: value });
   }
   function clearGaCookies() {
     var host = location.hostname.replace(/^www\./, "");
@@ -90,12 +47,9 @@
   }
   function choose(v) {
     save(v);
-    if (v === "granted") loadGa();
+    if (v === "granted") gtagUpdate("granted");
     else {
-      // Withdrawal: disable the loaded tag BEFORE the consent update, so the
-      // update itself and any page-exit hit send nothing to Google.
-      if (window.__mtmGaId) window["ga-disable-" + window.__mtmGaId] = true;
-      gtagSafe("consent", "update", { analytics_storage: "denied" });
+      gtagUpdate("denied");
       clearGaCookies();
     }
     close();
@@ -108,8 +62,10 @@
     box.setAttribute("role", "region");
     box.setAttribute("aria-label", "Cookie choices");
     box.innerHTML =
-      '<div class="in"><p>We use Google Analytics cookies to count visits, only if you accept. ' +
-      'The Google script loads only after Accept. Cloudflare Web Analytics (cookieless) runs either way. ' +
+      '<div class="in"><p>We use Google Analytics to count visits. The Google script loads on every visit. ' +
+      'In the EEA, the UK, and Switzerland, analytics cookies are set only after you click Accept. Before that, only cookieless pings are sent. ' +
+      'Elsewhere, analytics is on unless you click Reject. ' +
+      'Cloudflare Web Analytics (cookieless) runs either way. ' +
       'This site does not show ads and does not use advertising cookies. ' +
       '<a href="/privacy/#google-analytics">Privacy Policy</a></p>' +
       '<div class="b"><button type="button" class="acc">Accept</button>' +
@@ -125,18 +81,10 @@
     e.preventDefault();
     show(true);
   });
-  var ourReady = false;
-  function ourRegionInit() {
-    if (ourReady) return;
-    ourReady = true;
+  function init() {
     ensureStyle();
     var v = read();
-    if (v === "granted") loadGa();
-    else if (v !== "denied") show(false);
-  }
-  function init() {
-    ensureDefault();
-    ourRegionInit();
+    if (v !== "granted" && v !== "denied") show(false);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

@@ -4,6 +4,7 @@
  */
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { isRedirectStub } from "../src/lib/htmlDocument.ts";
 import { insertConsentHead } from "../src/lib/consentHead.ts";
 
 const OUT = path.join(process.cwd(), "out");
@@ -28,7 +29,7 @@ function walk(dir: string) {
     scanned++;
     const before = readFileSync(full, "utf8");
     const rel = path.relative(OUT, full).split(path.sep).join("/");
-    const after = insertConsentHead(before, rel);
+    const after = insertConsentHead(before, rel, !isRedirectStub(before));
     if (after === before) {
       skipped++;
       continue;

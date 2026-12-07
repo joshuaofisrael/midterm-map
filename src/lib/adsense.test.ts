@@ -110,10 +110,14 @@ test("analytics consent stays, and the layout still loads GA4 and the beacon", (
   assert.match(beacon, /acf65aa20fc5402db5459b56440920fe/);
   assert.match(layout, /<GoogleAnalyticsHead/);
   assert.match(layout, /<CloudflareAnalytics/);
-  assert.match(consent, /googletagmanager\.com/);
   assert.match(consent, /analytics_storage/);
+  assert.match(consent, /consent", "update"/);
+  assert.doesNotMatch(consent, /googletagmanager\.com|ga-disable-|text\/plain/);
   assert.doesNotMatch(consent, /__tcfapi|ezCMP|Gatekeeper/);
-  assert.doesNotMatch(consentDefault, /ad_storage"\s*:\s*"granted"/);
+  assert.doesNotMatch(consentDefault, /ad_storage:\s*"granted"/);
   assert.match(consentDefault, /analytics_storage: "denied"/);
+  assert.match(consentDefault, /analytics_storage: "granted"/);
   assert.match(consentDefault, /ad_storage: "denied"/);
+  const head = read("src/lib/consentHead.ts");
+  assert.match(head, /https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-Q9FB3RS751/);
 });
