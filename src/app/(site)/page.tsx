@@ -36,29 +36,29 @@ export const metadata = pageMetadata({
 
 const CTAS = [
   {
-    href: "/ballot",
-    title: "Ballot lookup",
-    body: "Enter a ZIP or starter state for a structured sample-ballot sketch, with links to each state’s official election office.",
+    href: "/calendar",
+    title: "2027-2028 calendar",
+    body: "November 2, 2027 off-year elections and the November 7, 2028 federal general election, each tied to a state office or a statute.",
   },
   {
-    href: "/races",
-    title: "Race guides",
-    body: "Senate, governor, and House pages with sourced candidate names, short bios, and outbound citations.",
+    href: "/representatives",
+    title: "Find your representatives",
+    body: "Look up U.S. senators and House members by state, with the 2026 Associated Press call stored for each seat that was on the ballot.",
+  },
+  {
+    href: "/ballot",
+    title: "Ballot lookup",
+    body: "Enter a ZIP or starter state for a structured sample-ballot sketch, with links to each state's official election office.",
+  },
+  {
+    href: "/learn",
+    title: "Voter guides",
+    body: "Explainers on House and Senate majorities, Senate classes, recounts, runoffs, and certification.",
   },
   {
     href: "/races/#cycle-2026",
-    title: "How 2026 was called",
-    body: "Associated Press calls for every 2026 Senate, House and governor race, with vote counts on the state pages that already printed them. Unofficial until each state certifies.",
-  },
-  {
-    href: "/voting-deadlines",
-    title: "Voting deadlines",
-    body: `Registration, early voting, and mail-ballot dates for ${ELECTION_DATES.length} states, each tied to an official election-office page.`,
-  },
-  {
-    href: "/calendar",
-    title: "2027–2028 calendar",
-    body: "Dated specials and off-year elections, each tied to a state election office, a statute, or the FEC.",
+    title: "2026 results",
+    body: "Associated Press calls for 2026 Senate, House, and governor races, with official state links. Unofficial until each state certifies.",
   },
 ];
 
@@ -80,12 +80,13 @@ export default function HomePage() {
               {SITE.electionDayLong}
             </p>
             <h1 className="mt-3 max-w-xl font-serif text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
-              One calm map for ballots, races, and voting rules.
+              2026 results, representative lookups, and the next election dates.
             </h1>
             <p className="mt-4 max-w-xl text-lg leading-8 text-white/85">
-              {SITE.name} is a neutral voter information utility for the 2026 U.S.
-              midterms. It is not a government site, not a campaign, and does not
-              accept political contributions.
+              {SITE.name} keeps the certified and called 2026 results, a lookup for
+              senators and House members, and the 2027 and 2028 election calendar.
+              It is not a government site, not a campaign, and does not accept
+              political contributions.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               {CTAS.map((cta) => (
@@ -164,7 +165,7 @@ export default function HomePage() {
       <section>
         <h2 className="font-serif text-2xl font-semibold">State hubs</h2>
         <p className="mt-2 max-w-2xl text-sm text-ink-muted">
-          All 50 states and the District of Columbia. Each card links to that state’s election office and November 3, 2026 ballot facts.
+          All 50 states and the District of Columbia. Each card links to that state&apos;s election office, the 2026 ballot record, and the current representative lookup.
         </p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {STARTER_STATES.map((state) => (
@@ -191,8 +192,8 @@ export default function HomePage() {
           </Link>
           <span className="text-ink-muted">
             {" "}
-            — incorporated places and census-designated places from the U.S. Census Bureau 2026
-            Gazetteer Files, with a page for each place.
+            from the U.S. Census Bureau 2026 Gazetteer Files. State and county hubs stay indexed.
+            City pages stay indexed when they have local contest data or recorded search clicks.
           </span>
         </p>
       </section>
@@ -252,7 +253,7 @@ export default function HomePage() {
         </dl>
         <p className="mt-5 text-sm">
           <Link className="font-medium text-navy hover:underline" href="/voting-deadlines">
-            Key 2026 dates for {ELECTION_DATES.length} states
+            Archived 2026 dates for {ELECTION_DATES.length} states
           </Link>
           {" · "}
           <Link className="font-medium text-navy hover:underline" href="/calendar">

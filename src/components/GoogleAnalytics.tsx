@@ -5,11 +5,11 @@ export const GA_MEASUREMENT_ID = "G-Q9FB3RS751";
 export const CONSENT_STORAGE_KEY = "mtm-analytics-consent";
 
 /**
- * Sitewide head tags for the cookie banner. gtag.js is not in the page.
- * public/consent.js loads it only after Accept. data-keep tells scripts/slim-city-pages.mjs
- * to leave these tags on Census place pages. The measurement id string has to
- * stay in the HTML for that check. The Consent Mode
- * default is stamped into exported HTML; they are not part of this component.
+ * Sitewide head tags for the cookie banner. gtag.js is stamped into exported
+ * HTML after the Consent Mode default; this component does not load it.
+ * public/consent.js stores Accept or Reject and updates analytics_storage.
+ * data-keep tells scripts/slim-city-pages.mjs to leave these tags on Census
+ * place pages. The measurement id string has to stay in the HTML for that check.
  */
 export function GoogleAnalyticsHead() {
   return (

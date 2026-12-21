@@ -60,7 +60,7 @@ export const websiteJsonLd = {
   copyrightYear: 2026,
   about: {
     "@type": "Thing",
-    name: "United States 2026 midterm elections",
-    description: `U.S. congressional and many state elections on Tuesday, November 3, 2026. ${SITE.name} is not an official election website.`,
+    name: "United States elections, 2026 results and 2027-2028 dates",
+    description: `Certified and called results from the November 3, 2026 midterms, plus 2027 off-year dates and the November 7, 2028 federal election. ${SITE.name} is not an official election website.`,
   },
 };

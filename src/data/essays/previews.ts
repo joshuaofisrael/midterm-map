@@ -236,11 +236,11 @@ export function statePreview(state: StateProfile): Essay {
 }
 
 const HOME_PARAGRAPHS = [
-  `Election Day for the 2026 U.S. midterms is Tuesday, November 3, 2026. Voters are choosing every voting seat in the U.S. House, because those terms are two years, and about one-third of the Senate, Class 2, because those terms are six years and expire in January 2027. They are not choosing a president. There is no national popular vote for “the midterms.” There are thousands of contests, each certified by a state or a county. A single color on a national map is a summary someone else drew. It is not the ballot.`,
-  `What is at stake in Washington is organizational. If every House seat is filled, 218 is a majority of 435. Vacancies change the arithmetic of members sworn. In the Senate, 51 is a majority of 100 when every seat is filled, and the Vice President votes when the Senate is tied. Ending debate is a separate practice under Senate rules, often discussed as 60 votes. That figure is not in the Constitution. None of these counts is a forecast. They are the rules the next Congress will use if the rules are still the rules. This site does not predict which party will organize either chamber.`,
-  `States put their own offices on the same day or they do not. Many elect governors. Some do not. Many ask voters to decide constitutional amendments, statutes, or bonds. A measure is not a candidate, and a yes vote is not a party endorsement unless the official ballot says so, which it almost never does. The state hubs on this site list the statewide offices taken from each election office’s own pages. A hub that does not list a Senate race is reporting that list, not forgetting the Senate.`,
-  `Ratings and polls are other people’s work, and this site treats them that way. A Cook Political Report label, or a label from Inside Elections, Sabato’s Crystal Ball, or Decision Desk HQ, appears on a race guide only with the outlet’s name and date. A poll row appears only with a pollster, dates, a sample, and a link. One survey is not a forecast. An empty poll table is not a hint. Readers who want a model should open the outlet that builds one and read its methods. Readers who want the candidates’ own words should use the candidates’ sites. A bio on a race guide restates an election-office listing. It is not a speech, and this page will not invent one.`,
-  `Past margins are canvasses. The Federal Election Commission compiles certified federal results after the states report them. A 2020 Senate margin or a 2024 presidential margin describes those ballots. It does not decide 2026, because the people who vote are not a fixed list. Turnout percentages also depend on the denominator. The Census Bureau asks a sample whether they voted. A state counts ballots. Those charts can both be honest and still disagree. On election night the first percentages are unofficial. Mail ballots, provisional ballots, ranked-choice rounds, and runoff calendars move totals for reasons that are statutory, not suspicious by default. The live page copies state files after polls close. It does not call a winner unless that file does.`,
+  `The 2026 U.S. midterm general election was held on Tuesday, November 3, 2026. Voters chose every voting seat in the U.S. House, about one-third of the Senate, and governors and other state offices where those contests were on the ballot. They did not choose a president. There is no national popular vote for the midterms. Each contest is certified by a state or a county. A color on a national map is a summary. It is not the certificate.`,
+  `Chamber math did not change after Election Day. If every House seat is filled, 218 is a majority of 435. Vacancies change the number of votes needed among members who have been sworn. In the Senate, 51 is a majority of 100 when every seat is filled, and the Vice President votes when the Senate is tied. Ending debate is a separate practice under Senate rules, often discussed as 60 votes. That figure is not in the Constitution. The House and Senate majority explainers walk through the counts. This site does not treat an Associated Press call as a certificate.`,
+  `The next dated elections are already on official calendars. November 2, 2027 is the November election day printed for Kentucky, Mississippi, Virginia, and New Jersey. Louisiana lists its gubernatorial general election on November 20, 2027. The next regular federal general election is Tuesday, November 7, 2028, under 2 U.S.C. section 7. The calendar page cites the office or statute for each date.`,
+  `Representative lookups on this site name the senators and House members tied to the 2026 contests, with the Associated Press call where one is stored. A ballot sketch is still a structure, not the official sample ballot for an address. Confirm districts, registration, and voting rules with the state or county election office or Vote.gov.`,
+  `Past margins remain canvasses. The Federal Election Commission compiles certified federal results after the states report them. A 2022 or 2024 margin describes those ballots. It does not decide 2028. Certification, recounts, and runoffs are separate steps, and each has its own explainer. This site copies figures from named sources. It does not certify a winner.`,
 ];
 
 const LIVE_PARAGRAPHS = [
@@ -272,19 +272,22 @@ function hubEssay(path: string, kicker: string, title: string, paragraphs: strin
 }
 
 export function homePreview(): Essay {
-  return hubEssay(
-    "/",
-    "Midterm briefing",
-    "What the 2026 midterms decide, and what they do not",
-    HOME_PARAGRAPHS,
-    [
-      learn("what-is-a-midterm", "What a midterm is"),
-      learn("house-majority", "House majority"),
-      learn("senate-classes", "Senate classes"),
-      learn("reading-polls", "How to read a poll"),
-      learn("turnout", "Turnout and margins"),
-    ],
-  );
+  return {
+    ...hubEssay(
+      "/",
+      "After the 2026 midterms",
+      "What the 2026 results settled, and what comes next",
+      HOME_PARAGRAPHS,
+      [
+        learn("house-majority", "House majority"),
+        learn("senate-majority", "Senate majority"),
+        learn("senate-classes", "Senate classes"),
+        learn("certification", "Canvass and certification"),
+        learn("recounts", "Recounts"),
+      ],
+    ),
+    updated: "December 21, 2026",
+  };
 }
 
 export function livePreview(): Essay {

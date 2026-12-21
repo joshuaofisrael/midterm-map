@@ -1,13 +1,19 @@
 /**
- * Fails the build when any exported HTML file contains an AdSense marker,
- * or when ads.txt exists anywhere in out/.
- * Also requires the Consent Mode default, rejects Ezoic and Adsterra,
- * requires Google Analytics 4 and the Cloudflare Web Analytics beacon on
- * every non-redirect page, and keeps the export under 1 GB.
+ * Fails the build when ads.txt is missing or different, when an indexable HTML
+ * page lacks the AdSense account tag or loader, when a noindex or redirect page
+ * still loads adsbygoogle.js, when the Consent Mode default is missing, or when
+ * Google Analytics 4 or the Cloudflare beacon is missing from a real page.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
-import { htmlHead, isRedirectStub } from "../src/lib/htmlDocument.ts";
+import {
+  ADS_TXT_LINE,
+  ADSENSE_LOADER_TAG,
+  ADSENSE_META_TAG,
+  htmlHead,
+  htmlIsNoindex,
+  isRedirectStub,
+} from "../src/lib/adsense.ts";
 import { isBallotHtml } from "../src/lib/ballotZip.ts";
 import { consentHeadProblems } from "../src/lib/consentHead.ts";
 
@@ -16,16 +22,13 @@ const GIGABYTE = 1024 * 1024 * 1024;
 const GA_ID = "G-Q9FB3RS751";
 const BEACON = "static.cloudflareinsights.com/beacon.min.js";
 const BEACON_TOKEN = "acf65aa20fc5402db5459b56440920fe";
-const FORBIDDEN = [
-  "adsbygoogle",
-  "pagead2.googlesyndication.com",
-  "ca-pub-5681559774142917",
-  "google-adsense-account",
-];
+const ADSENSE_BOTS = ["Mediapartners-Google", "AdsBot-Google", "AdsBot-Google-Mobile"];
 
 const errors: string[] = [];
 let htmlFiles = 0;
 let redirects = 0;
+let noindexPages = 0;
+let adPages = 0;
 let withAnalytics = 0;
 let nonDocuments = 0;
 let bytes = 0;
@@ -40,18 +43,10 @@ function walk(dir: string) {
       continue;
     }
     bytes += info.size;
-    if (name === "ads.txt") {
-      errors.push(`${path.relative(OUT, full)} exists in the output`);
-      continue;
-    }
     if (!name.endsWith(".html")) continue;
     htmlFiles++;
     const html = readFileSync(full, "utf8");
     const rel = path.relative(OUT, full);
-    const lower = html.toLowerCase();
-    for (const marker of FORBIDDEN) {
-      if (lower.includes(marker.toLowerCase())) errors.push(`${rel}: contains ${marker}`);
-    }
     const head = htmlHead(html);
     if (head === null) {
       nonDocuments++;
@@ -61,9 +56,24 @@ function walk(dir: string) {
     for (const problem of consentHeadProblems(head, html, isBallotHtml(relPosix))) {
       errors.push(`${rel}: ${problem}`);
     }
+    if (!head.includes(ADSENSE_META_TAG)) {
+      errors.push(`${rel}: missing google-adsense-account`);
+    }
+    const hasLoader = html.includes("adsbygoogle.js");
     if (isRedirectStub(html)) {
       redirects++;
+      if (hasLoader) errors.push(`${rel}: redirect stub loads AdSense`);
       continue;
+    }
+    if (htmlIsNoindex(html) || relPosix === "404.html" || relPosix.endsWith("/404.html")) {
+      noindexPages++;
+      if (hasLoader) errors.push(`${rel}: noindex page loads AdSense`);
+    } else {
+      if (!head.includes(ADSENSE_LOADER_TAG) && !hasLoader) {
+        errors.push(`${rel}: indexable page missing AdSense loader`);
+      } else {
+        adPages++;
+      }
     }
     const hasGa = html.includes(GA_ID) && html.includes("/consent.js");
     const hasBeacon = html.includes(BEACON) && html.includes(BEACON_TOKEN);
@@ -84,11 +94,29 @@ function dirSize(dir: string): number {
 }
 
 if (!existsSync(OUT)) {
-  console.error("no-adsense: out/ is missing. Run next build first.");
+  console.error("adsense: out/ is missing. Run next build first.");
   process.exit(1);
 }
 
 walk(OUT);
+
+const adsTxtPath = path.join(OUT, "ads.txt");
+if (!existsSync(adsTxtPath)) {
+  errors.push("out/ads.txt is missing");
+} else {
+  const line = readFileSync(adsTxtPath, "utf8").replace(/\r\n/g, "\n").trim();
+  if (line !== ADS_TXT_LINE) errors.push(`out/ads.txt is not the approved line: ${line}`);
+}
+
+const robotsPath = path.join(OUT, "robots.txt");
+if (!existsSync(robotsPath)) {
+  errors.push("out/robots.txt is missing");
+} else {
+  const robots = readFileSync(robotsPath, "utf8");
+  for (const bot of ADSENSE_BOTS) {
+    if (!robots.includes(bot)) errors.push(`robots.txt does not name ${bot}`);
+  }
+}
 
 const consentDefaultPath = path.join(OUT, "consent-default.js");
 if (!existsSync(consentDefaultPath)) {
@@ -98,8 +126,8 @@ if (!existsSync(consentDefaultPath)) {
   if (!consentDefault.includes('consent", "default"') || !consentDefault.includes("analytics_storage")) {
     errors.push("consent-default.js does not set a Consent Mode default");
   }
-  if (/ad_storage"\s*:\s*"granted"/.test(consentDefault)) {
-    errors.push("consent-default.js grants advertising storage");
+  if (!consentDefault.includes('ad_storage: "granted"') || consentDefault.includes("ads_data_redaction")) {
+    errors.push("consent-default.js must grant non-EEA advertising consent and must not force global ads data redaction");
   }
 }
 
@@ -108,13 +136,8 @@ if (!existsSync(consentPath)) {
   errors.push("consent.js is missing from out/");
 } else {
   const consent = readFileSync(consentPath, "utf8");
-  if (!consent.includes("googletagmanager.com") || !consent.includes("analytics_storage")) {
-    errors.push("consent.js no longer loads Google Analytics after a grant");
-  }
-  for (const marker of FORBIDDEN) {
-    if (consent.toLowerCase().includes(marker.toLowerCase())) {
-      errors.push(`consent.js contains ${marker}`);
-    }
+  if (!consent.includes("mtm-analytics-consent") || !consent.includes("analytics_storage")) {
+    errors.push("consent.js no longer updates analytics consent");
   }
 }
 
@@ -123,12 +146,12 @@ if (bytes >= GIGABYTE) {
 }
 
 if (errors.length) {
-  console.error(`no-adsense: ${errors.length} problem(s)`);
+  console.error(`adsense: ${errors.length} problem(s)`);
   for (const line of errors.slice(0, 40)) console.error(`  - ${line}`);
   process.exit(1);
 }
 
 const mb = (bytes / (1024 * 1024)).toFixed(1);
 console.log(
-  `no-adsense: ${htmlFiles} HTML files checked, 0 AdSense references; ads.txt absent; GA4 ${GA_ID} and the Cloudflare beacon on ${withAnalytics} pages; ${redirects} redirect stubs have neither (unchanged); ${nonDocuments} non-documents skipped; out/ is ${mb} MB.`,
+  `adsense: ${htmlFiles} HTML files checked; ads.txt intact; loader on ${adPages} indexable pages; ${noindexPages} noindex pages without the loader; ${redirects} redirect stubs without the loader; GA4 and the Cloudflare beacon on ${withAnalytics} pages; ${nonDocuments} non-documents skipped; out/ is ${mb} MB.`,
 );

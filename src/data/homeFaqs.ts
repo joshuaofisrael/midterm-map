@@ -1,4 +1,3 @@
-import { ELECTION_DATES } from "./electionDates";
 import { SITE } from "./site";
 
 export type HomeFaq = {
@@ -11,8 +10,8 @@ export type HomeFaq = {
  */
 export const HOME_FAQS: HomeFaq[] = [
   {
-    question: "When is Election Day 2026?",
-    answer: `The 2026 U.S. midterm general election is ${SITE.electionDayLabel}. Early in-person voting and mail-ballot request and return calendars vary by state. Dates for ${ELECTION_DATES.length} states are on this site’s voting-deadlines page, each with an official source.`,
+    question: "When was Election Day 2026, and when is the next federal election?",
+    answer: `The 2026 U.S. midterm general election was held on ${SITE.electionDayLabel}. The next regular federal general election is Tuesday, November 7, 2028. Off-year state elections, including November 2, 2027 dates printed by Kentucky, Mississippi, Virginia, and New Jersey, are on the election calendar.`,
   },
   {
     question: "Is Map the Midterms an official election website?",
@@ -29,8 +28,8 @@ export const HOME_FAQS: HomeFaq[] = [
       "A race guide names a 2026 candidate only when an election-office candidate list, certified ballot, certified results page, or the Clerk of the House nominee list includes that name. The short bio restates that listing. Race ratings appear only when a named outlet — for example Cook Political Report, Inside Elections, or Sabato’s Crystal Ball — has published a rating this site can link. Those placements are attributions, not Map the Midterms endorsements or forecasts.",
   },
   {
-    question: "When do results appear on this site?",
-    answer: `The results tracker stays in awaiting-returns mode until Election Day, ${SITE.electionDayLabel}. It links a results page for each starter state and for each race guide, plus the live results page. Unofficial returns, if shown, appear around Election Night and the days after. ${SITE.name} does not certify outcomes. Later totals remain unofficial until a state or county certifies the contest.`,
+    question: "Where are the 2026 results?",
+    answer: `${SITE.name} lists Associated Press calls and links each state's official results. Totals stay unofficial until the state certifies the contest. Start at the race guides hub or a state hub. This site does not certify outcomes.`,
   },
   {
     question: "Where are official election offices listed?",

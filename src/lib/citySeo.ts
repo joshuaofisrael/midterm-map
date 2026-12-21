@@ -31,11 +31,11 @@ export function citySeoDescription(
   const display = placeDisplayName(place.name);
   const population =
     place.pop == null ? "" : ` 2020 Census population ${formatPopulation(place.pop)}.`;
-  const withPopulation = `${display}, ${stateName} (GEOID ${place.geoid}): 2026 midterm candidates and races.${population} Not an official election website.`;
+  const withPopulation = `${display}, ${stateName} (GEOID ${place.geoid}): 2026 results, districts, and election office links.${population} Not an official election website.`;
   if (withPopulation.length <= META_MAX) return withPopulation;
-  const coded = `${display}, ${stateCode} (GEOID ${place.geoid}): 2026 midterm candidates and races.${population} Not an official election website.`;
+  const coded = `${display}, ${stateCode} (GEOID ${place.geoid}): 2026 results, districts, and election office links.${population} Not an official election website.`;
   if (coded.length <= META_MAX) return coded;
-  const noPopulation = `${display}, ${stateCode} (GEOID ${place.geoid}): 2026 midterm candidates and races. Not an official election website.`;
+  const noPopulation = `${display}, ${stateCode} (GEOID ${place.geoid}): 2026 results and election office links. Not an official election website.`;
   if (noPopulation.length <= META_MAX) return noPopulation;
   const suffix = `, ${stateCode} (GEOID ${place.geoid}): 2026 midterm races. Not an official election website.`;
   const room = META_MAX - suffix.length;
@@ -138,7 +138,7 @@ export function cityStructuredData(input: {
       eventNode({
         name: `2026 Midterm Election in ${display}, ${input.stateCode}`,
         place: placeNode,
-        about: `Informational page for the November 3, 2026 general election in ${display}, ${input.stateCode}. Not a forecast and not an official election website.`,
+        about: `Informational page for ${display}, ${input.stateCode}, covering the November 3, 2026 election record and official election-office links. Not an official election website.`,
         stateCode: input.stateCode,
       }),
       {

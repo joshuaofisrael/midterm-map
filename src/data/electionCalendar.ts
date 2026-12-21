@@ -5,12 +5,12 @@
  * cited statute and is not an announced contest. No candidate ratings.
  */
 
-export const CALENDAR_CHECKED_ON = "November 18, 2026";
+export const CALENDAR_CHECKED_ON = "December 21, 2026";
 
-export const CALENDAR_TITLE = "US election calendar 2027 and 2028";
+export const CALENDAR_TITLE = "2027 Election Day is November 2: US election calendar 2027–2028";
 
 export const CALENDAR_DESCRIPTION =
-  "US election calendar for 2027 and 2028. Specials, off-year elections, and federal Election Day, each cited to an official source.";
+  "Election Day 2027 is November 2 in KY, MS, VA, and NJ. Louisiana votes November 20. The 2028 federal election is November 7.";
 
 if (CALENDAR_DESCRIPTION.length > 160) {
   throw new Error(`Calendar description is ${CALENDAR_DESCRIPTION.length} characters`);
@@ -112,6 +112,31 @@ const NJ_GOV: CalendarSource = {
   href: "https://nj.gov/nj/gov/",
 };
 
+const NJ_2027: CalendarSource = {
+  label: "New Jersey Division of Elections, 2027 general election timeline (PDF)",
+  href: "https://www.nj.gov/state/elections/assets/pdf/chrons/2027-chron-general-election.pdf",
+};
+
+const NJ_FAQ: CalendarSource = {
+  label: "New Jersey Division of Elections, voting FAQ",
+  href: "https://nj.gov/state/elections/vote-faq.shtml",
+};
+
+const WI_SPRING: CalendarSource = {
+  label: "Wisconsin Elections Commission, 2027 spring election",
+  href: "https://elections.wi.gov/event/2027-spring-election",
+};
+
+const WI_CALENDAR: CalendarSource = {
+  label: "Wisconsin Elections Commission, 2027 election events calendar (PDF)",
+  href: "https://elections.wi.gov/sites/default/files/documents/2027%20Wisconsin%20Elections%20Calendar%20Landscape.pdf",
+};
+
+const WI_NOTICE: CalendarSource = {
+  label: "Wisconsin Elections Commission, sample Type A notice for the April 6, 2027 spring election (PDF)",
+  href: "https://elections.wi.gov/sites/default/files/documents/Type%20A%20Notice_Spring%202027.pdf",
+};
+
 export const ELECTION_CALENDAR: CalendarEvent[] = [
   {
     id: "la-2026-12-12",
@@ -121,7 +146,7 @@ export const ELECTION_CALENDAR: CalendarEvent[] = [
     jurisdiction: "Louisiana",
     office: "Open U.S. House general, open general, and State Senate District 14 special primary",
     detail:
-      "The Secretary of State lists December 12, 2026 as the open U.S. Representative general, open general, and special primary for State Senate District 14 in East Baton Rouge Parish.",
+      "The Secretary of State listed December 12, 2026 as the open U.S. Representative general, open general, and special primary for State Senate District 14 in East Baton Rouge Parish. That date has passed.",
     basis: "official-calendar",
     sources: [LA_DATES],
   },
@@ -208,6 +233,30 @@ export const ELECTION_CALENDAR: CalendarEvent[] = [
       "The 2027 elections calendar lists May 29, 2027 as the BESE second party primary and municipal general. The calendar says its dates are subject to change by the legislature.",
     basis: "official-calendar",
     sources: [LA_2027, LA_DATES],
+  },
+  {
+    id: "wi-spring-primary-2027-02-16",
+    iso: "2027-02-16",
+    dateLabel: "Tuesday, February 16, 2027, if a primary is necessary",
+    year: "2027",
+    jurisdiction: "Wisconsin",
+    office: "Spring primary, including Supreme Court if more candidates file than seats",
+    detail:
+      "The Wisconsin Elections Commission calendar lists a spring primary on February 16, 2027, if necessary. The sample Type A notice for the April 6, 2027 spring election says one Supreme Court justice is to be elected, and that a primary will be held on February 16, 2027 if a primary is necessary.",
+    basis: "official-calendar",
+    sources: [WI_CALENDAR, WI_NOTICE, WI_SPRING],
+  },
+  {
+    id: "wi-spring-election-2027-04-06",
+    iso: "2027-04-06",
+    dateLabel: "Tuesday, April 6, 2027",
+    year: "2027",
+    jurisdiction: "Wisconsin",
+    office: "Spring election, including one Supreme Court justice",
+    detail:
+      "The Wisconsin Elections Commission lists the spring election on Tuesday, April 6, 2027, the first Tuesday in April under Wis. Stat. § 5.02(21). The sample Type A notice for that date says one Justice of the Supreme Court is to be elected for a ten-year term, succeeding the incumbent whose term expires July 31, 2027.",
+    basis: "official-calendar",
+    sources: [WI_SPRING, WI_CALENDAR, WI_NOTICE],
   },
   {
     id: "va-primary-2027-06-15",
@@ -400,15 +449,27 @@ export const ELECTION_CALENDAR: CalendarEvent[] = [
     sources: [FEC_DEADLINES],
   },
   {
+    id: "nj-general-2027-11-02",
+    iso: "2027-11-02",
+    dateLabel: "Tuesday, November 2, 2027",
+    year: "2027",
+    jurisdiction: "New Jersey",
+    office: "General election",
+    detail:
+      "The Division of Elections 2027 general election timeline, issued December 4, 2026, prints November 2, 2027, from 6:00 a.m. to 8:00 p.m., as the general election, citing N.J.S.A. 19:2-3 and N.J.S.A. 19:15-2. The Division FAQ, updated December 4, 2026, also prints November 2, 2027 as the general election. New Jersey elects the General Assembly in odd-numbered years. Confirm the offices on the county sample ballot. This is a state election day. It is not the next regular federal general election.",
+    basis: "official-calendar",
+    sources: [NJ_2027, NJ_FAQ, NJ_STATUTE],
+  },
+  {
     id: "nj-governor-2027",
-    dateLabel: "Not yet announced",
+    dateLabel: "Not a 2027 governor election",
     year: "Undated",
     jurisdiction: "New Jersey",
     office: "Governor",
     detail:
-      "N.J.S.A. 19:2-3 states that the general election is the Tuesday next after the first Monday in November. In 2027 that Tuesday is November 2. NJ.gov states that the governor is elected every four years to a four-year term. Those pages do not name a 2027 gubernatorial election. November 2, 2027 is the statutory weekday, not an announced New Jersey governor election.",
+      "NJ.gov states that the governor is elected every four years to a four-year term. New Jersey elected a governor in 2025. The 2027 Division of Elections timeline prints a general election on November 2, 2027. It does not list governor as a 2027 office on the pages read for this calendar.",
     basis: "not-announced",
-    sources: [NJ_STATUTE, NJ_GOV],
+    sources: [NJ_GOV, NJ_2027],
   },
 ];
 

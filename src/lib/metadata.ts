@@ -17,7 +17,7 @@ export function pageMetadata(input: {
 }): Metadata {
   const isHome = input.title === SITE.name;
   const socialTitle = isHome
-    ? `${SITE.name} · 2026 midterm election results & voter information`
+    ? `${SITE.name} · 2026 results, lookups, and 2027-2028 election dates`
     : `${input.title} · ${SITE.name}`;
   const url = absoluteUrl(input.path);
   const image = input.image

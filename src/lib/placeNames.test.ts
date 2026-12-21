@@ -25,14 +25,14 @@ const farmington = {
 
 test("Farmington Hills display name and heading", () => {
   assert.equal(placeDisplayName(farmington.name), "Farmington Hills");
-  assert.equal(citySeoHeading("MI", farmington, "unique"), "2026 Midterm Election Info for Farmington Hills, MI");
+  assert.equal(citySeoHeading("MI", farmington, "unique"), "Farmington Hills, MI: 2026 results and election lookup");
   assert.equal(
     citySeoHeading(
       "GA",
       { name: "Webster County unified government", counties: ["Webster County"] },
       "unique",
     ),
-    "2026 Midterm Election Info for Webster County unified government, Webster County, GA",
+    "Webster County unified government, Webster County, GA: 2026 results and election lookup",
   );
 });
 
@@ -81,7 +81,7 @@ test("hyphens, apostrophes, centre, and misspellings", () => {
 test("shared names and thin places", () => {
   assert.equal(
     citySeoHeading("WI", { name: "Pewaukee city", counties: ["Waukesha County"] }, "class"),
-    "2026 Midterm Election Info for Pewaukee city, Waukesha County, WI",
+    "Pewaukee city, Waukesha County, WI: 2026 results and election lookup",
   );
   const thin = {
     geoid: "1",

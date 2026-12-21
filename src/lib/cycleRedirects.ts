@@ -72,7 +72,6 @@ export function cycleRedirects(): CycleRedirect[] {
     { path: "/polls/", target: "/races/", label: "Polls and ratings" },
     { path: "/election-night-tv/", target: "/", label: "Election night" },
     { path: "/updates/thanks/", target: "/", label: "Election updates" },
-    { path: "/results/", target: "/races/#cycle-2026", label: "2026 results" },
     { path: "/results/2026/", target: "/races/#cycle-2026", label: "Who won in 2026" },
   ];
   for (const state of STARTER_STATES) {

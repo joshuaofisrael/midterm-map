@@ -175,7 +175,7 @@ export default function DisclaimerPage() {
           {affiliates
             ? `Some pages contain affiliate links. When a page shows them, ${LEGAL.legalName} may earn a commission if you buy through them, at no extra cost to you, and a disclosure appears directly above the links.`
             : `The site does not currently show affiliate links. If it does in the future, ${LEGAL.legalName} may earn a commission when you buy through them, at no extra cost to you, and a disclosure will appear directly above the links.`}{" "}
-          The site does not show ads and does not use advertising cookies. Tips and
+          The site loads Google AdSense on indexable pages. Tips and
           commissions never affect which races, candidates, polls, or facts we cover.
           We accept no money or advertising from candidates,
           campaigns, parties, or PACs.

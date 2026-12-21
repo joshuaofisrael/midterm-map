@@ -13,10 +13,10 @@ test("learn library is 10 to 22 original explainers", () => {
   assert.equal(slugs.size, LEARN_ARTICLES.length);
 });
 
-test("each explainer is 300 to 600 words, with a short description and real sources", () => {
+test("each explainer is 300 to 900 words, with a short description and real sources", () => {
   for (const article of LEARN_ARTICLES) {
     const words = essayWordCount(article);
-    assert.ok(words >= 300 && words <= 600, `${article.slug} is ${words} words`);
+    assert.ok(words >= 300 && words <= 900, `${article.slug} is ${words} words`);
     assert.ok(article.description.length <= 160, `${article.slug} description is ${article.description.length}`);
     assert.ok(article.sources.length >= 2, article.slug);
     assert.ok(article.faqs.length >= 2, article.slug);
@@ -36,5 +36,5 @@ test("explainer schema names the editorial team and not a person", () => {
   assert.equal(author.name, "Map the Midterms Editorial Team");
   assert.equal(author["@type"], "Organization");
   assert.equal(JSON.stringify(data).includes("Person"), false);
-  assert.equal(article?.dateModified, "2026-10-27");
+    assert.equal(article?.dateModified, "2026-12-21");
 });

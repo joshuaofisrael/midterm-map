@@ -6,13 +6,14 @@ import { PageHeader } from "@/components/PageHeader";
 import { affiliateEnabled, tipJarEnabled } from "@/data/monetization";
 import { SITE } from "@/data/site";
 import { LEGAL } from "@/data/legalEntity";
+import { GOOGLE_ADS_POLICIES_URL } from "@/lib/adsense";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/metadata";
 
 
 export const metadata = pageMetadata({
   title: "Advertising and affiliate disclosure",
   description:
-    `Advertising and affiliate disclosure for ${SITE.name}: the site does not show ads and does not use advertising cookies.`,
+    `Advertising disclosure for ${SITE.name}: Google AdSense may serve ads on indexable pages. No paid political ads or candidate endorsements.`,
   path: "/advertising",
 });
 
@@ -42,14 +43,17 @@ export default function AdvertisingPage() {
 
         <h2>Advertising</h2>
         <p>
-          {SITE.name} does not show ads and does not use advertising cookies. No advertising script
-          is loaded. A banner labeled Sponsored links to one of our own related sites. It is not
-          sold to an outside company, and it does not set a cookie. We do not write a candidate’s
-          ad, and a Sponsored banner is not an endorsement by {LEGAL.legalName} of a candidate, a
-          party, or a ballot measure.
-        </p>
-        <p>
-          If we start showing ads, we will update this page and the privacy policy first.
+          {SITE.name} loads Google AdSense on indexable pages. Google may serve ads and use cookies,
+          including personalized ads. See{" "}
+          <a href={GOOGLE_ADS_POLICIES_URL} rel="noopener noreferrer">
+            Google’s advertising privacy policy
+          </a>
+          . Pages marked noindex do not load the AdSense script. Visitors in the European Economic
+          Area, the United Kingdom, and Switzerland see Google&apos;s consent message when AdSense
+          requires it. A banner labeled Sponsored links
+          to one of our own related sites. It is not sold to an outside company, and it does not
+          set a cookie. We do not write a candidate’s ad, and a Sponsored banner is not an
+          endorsement by {LEGAL.legalName} of a candidate, a party, or a ballot measure.
         </p>
 
         <h2>No paid political advertising</h2>
@@ -78,8 +82,15 @@ export default function AdvertisingPage() {
 
         <h2>Cookies</h2>
         <p>
-          The site does not use advertising cookies. This site’s consent script controls Google
-          Analytics: those cookies load only if you click Accept, as the{" "}
+          Google AdSense may use advertising cookies on indexable pages. The AdSense script loads
+          on those pages without waiting for the analytics banner. In the European Economic Area,
+          the United Kingdom, and Switzerland, advertising consent starts denied, and Google’s
+          AdSense Privacy &amp; messaging consent message is the advertising consent flow when it
+          is published for this site. Outside those regions, including the United States,
+          advertising storage, ad user data, and ad personalization start granted. This site’s
+          analytics banner controls Google Analytics only:
+          the Google tag loads on every visit, and analytics cookies follow Consent Mode and the
+          Accept or Reject choice, as the{" "}
           <Link href="/privacy/#google-analytics">privacy policy</Link> explains. Cloudflare Web
           Analytics is cookieless.
         </p>

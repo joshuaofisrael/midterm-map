@@ -27,8 +27,25 @@ test("Ezoic code is flagged", () => {
   assert.ok(consentHeadProblems(head, bad).some((p) => p.includes("third-party")));
 });
 
-test("consent.js loads GA only after a grant", () => {
+test("consent.js stores the analytics choice and does not load AdSense", () => {
   const js = readFileSync("public/consent.js", "utf8");
+  const defaults = readFileSync("public/consent-default.js", "utf8");
   assert.match(js, /mtm-analytics-consent/);
+  assert.match(defaults, /analytics_storage: "denied"/);
+  assert.match(defaults, /analytics_storage: "granted"/);
+  assert.match(defaults, /ad_storage: "granted"/);
+  assert.match(defaults, /ad_user_data: "granted"/);
+  assert.match(defaults, /ad_personalization: "granted"/);
+  assert.match(defaults, /region: REGION/);
+  assert.match(defaults, /wait_for_update: 500/);
+  const regionBlock = defaults.slice(defaults.indexOf('consent", "default"'), defaults.indexOf("region: REGION"));
+  assert.match(regionBlock, /ad_storage: "denied"/);
+  assert.match(regionBlock, /ad_user_data: "denied"/);
+  assert.match(regionBlock, /ad_personalization: "denied"/);
+  assert.match(regionBlock, /analytics_storage: "denied"/);
+  assert.doesNotMatch(defaults, /ads_data_redaction/);
+  assert.doesNotMatch(defaults, /allow_ad_personalization_signals/);
+  assert.match(js, /loads on every visit/);
   assert.doesNotMatch(js, /adsbygoogle/);
+  assert.doesNotMatch(js, /Advertising cookies stay off/);
 });

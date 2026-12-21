@@ -9,11 +9,12 @@ import { LEGAL } from "@/data/legalEntity";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/metadata";
 import { FORMSUBMIT_PRIVACY, FORMSUBMIT_URL } from "@/data/contact";
 import { CookieChoicesButton, GA_MEASUREMENT_ID } from "@/components/GoogleAnalytics";
+import { GOOGLE_ADS_POLICIES_URL } from "@/lib/adsense";
 
 export const metadata = pageMetadata({
   title: "Privacy Policy",
   description:
-    `Privacy for ${SITE.name}: no accounts, no ads, and no advertising cookies. Cookieless Cloudflare Web Analytics. Google Analytics only with consent.`,
+    `Privacy for ${SITE.name}: no accounts, Google AdSense ads, ads.txt, cookieless Cloudflare Web Analytics, and Google Analytics under Consent Mode.`,
   path: "/privacy",
 });
 
@@ -58,8 +59,8 @@ export default function PrivacyPage() {
           This policy explains what information is involved when you visit {SITE.name} (
           {SITE.url}). The site is operated by {LEGAL.legalName}, a {LEGAL.entityType} based in{" "}
           {LEGAL.location} (“we,” “us”). {SITE.name} is a static informational website. It has no
-          user accounts and no comments. It does not show ads and does not use advertising
-          cookies (see “Advertising” below).
+          user accounts and no comments. It loads Google AdSense on indexable pages, which may
+          serve ads and use cookies (see “Advertising” below).
           {" "}
           It offers an optional “Get election-night updates” form.
           {affiliates ? " Some pages contain disclosed affiliate links." : " It has no affiliate links."}
@@ -92,11 +93,12 @@ export default function PrivacyPage() {
             Analytics: aggregate, cookieless page statistics from Cloudflare Web Analytics.
           </li>
           <li>
-            Analytics, only if you click Accept: Google Analytics cookies and usage data, as
-            described below.
+            Analytics: the Google Analytics tag loads on every visit. Analytics cookies depend on
+            Consent Mode and on the choice described below.
           </li>
           <li>
-            Advertising: the site does not show ads and does not use advertising cookies.
+            Advertising: Google AdSense loads on indexable pages and may use advertising cookies
+            when its consent signals allow that.
           </li>
           <li>Hosting: security logs kept by GitHub Pages.</li>
           <li>Messages you choose to send us by email or through the contact form (delivered by FormSubmit).</li>
@@ -107,8 +109,8 @@ export default function PrivacyPage() {
           </li>
         </ul>
         <p>
-          The contact form is processed by FormSubmit, which emails your message to us. The site
-          does not show ads and does not use advertising cookies; see “Advertising” below.
+          The contact form is processed by FormSubmit, which emails your message to us. Google AdSense
+          may serve ads and use cookies on indexable pages; see “Advertising” below.
         </p>
 
         <h2>Summary</h2>
@@ -130,13 +132,15 @@ export default function PrivacyPage() {
           </li>
           <li>Our host, GitHub Pages, logs visitor IP addresses for security purposes.</li>
           <li>
-            We do not sell personal information. We do not show ads and do not use advertising
-            cookies. We do not use information we collect ourselves for targeted advertising.
+            We do not sell personal information. Google AdSense may use cookies to serve ads,
+            including ads Google personalizes, as described under Advertising.
           </li>
           <li>
-            We also use Google Analytics, but only after a grant: when you click Accept. The Google
-            script is not loaded, and its cookies are not set, if you click Reject or make no choice.
-            If you later withdraw consent, the script stops and its cookies are cleared.
+            The Google Analytics tag loads on every visit, after this site sets Consent Mode
+            defaults. In the EEA, the UK, and Switzerland, analytics cookies stay off until you
+            click Accept. Elsewhere, analytics cookies are allowed unless you click Reject. Reject,
+            and a later withdrawal, deny analytics storage and remove Google Analytics cookies
+            already set on this site. The tag itself stays loaded.
           </li>
           {tips && (
             <li>
@@ -213,10 +217,9 @@ export default function PrivacyPage() {
           address, which does not contain the ZIP.
         </p>
         <p>
-          The consent and analytics scripts described below run inside the page. This site does
-          not pass the ZIP to them, and it does not load an advertising script. In a test on
-          October 30, 2026, after both lookups no request to Google or Cloudflare contained the
-          five-digit ZIP. The site does not use advertising cookies.
+          The consent, analytics, and advertising scripts described below run inside the page.
+          This site does not pass the ZIP to them. In a test on October 30, 2026, after both
+          lookups no request to Google or Cloudflare contained the five-digit ZIP.
         </p>
 
         <h2>Analytics: Cloudflare Web Analytics</h2>
@@ -235,46 +238,59 @@ export default function PrivacyPage() {
           script in your browser, the site still works.
         </p>
 
-        <h2 id="google-analytics">Analytics: Google Analytics (only with your consent)</h2>
+        <h2 id="google-analytics">Analytics: Google Analytics and Consent Mode</h2>
         <p>
           The site also uses Google Analytics 4 (measurement ID {GA_MEASUREMENT_ID}), a service of
-          Google LLC, to count visits and understand which pages are useful. Analytics storage for
-          that tag starts denied. The Google Analytics script is not on the page until there is a
-          grant. That grant is this site’s consent script: when you first visit, a banner asks
-          whether you accept analytics cookies, and the script loads only if you click Accept.
-          The site does not show ads and does not use advertising cookies.
+          Google LLC, to count visits and understand which pages are useful. The Google tag
+          (<code>gtag.js</code>) loads on every visit. Before that tag runs, this site sets Google
+          Consent Mode v2 defaults. Blocking analytics cookies is not the same as blocking the tag.
+          While analytics storage is denied, Google may still receive cookieless measurement pings.
         </p>
         <ul>
           <li>
-            If you click <strong>Accept</strong>, the site loads the Google tag and Google Analytics
-            may set first-party cookies named <code>_ga</code> and <code>_ga_*</code> (Google says
-            these last up to two years) to recognize your browser across visits to this site. See{" "}
+            On arrival in the European Economic Area, the United Kingdom, and Switzerland,
+            analytics storage, advertising storage, ad user data, and ad personalization start
+            denied. Google’s AdSense Privacy &amp; messaging consent message, when published, is
+            what can grant the advertising signals in those regions. Elsewhere, including the
+            United States, those advertising signals and analytics storage start granted, unless
+            this browser already stored an analytics Reject.
+          </li>
+          <li>
+            If you click <strong>Accept</strong>, this site stores that choice and updates analytics
+            storage to granted. Google Analytics may then set first-party cookies named{" "}
+            <code>_ga</code> and <code>_ga_*</code> (Google says these last up to two years) to
+            recognize your browser across visits to this site. See{" "}
             <a href={GOOGLE_ANALYTICS_COOKIES} rel="noopener noreferrer">
               Google’s description of these cookies
             </a>
-            .
+            . Accept does not change the advertising consent signals.
           </li>
           <li>
-            If you click <strong>Reject</strong>, or make no choice, the Google script is not
-            loaded and Google Analytics cookies are not set. We do not send Google a cookieless
-            pageview in that case.
+            If you click <strong>Reject</strong>, this site stores that choice, updates analytics
+            storage to denied, and removes <code>_ga</code> and <code>_ga_*</code> cookies already
+            set on this site. The Google tag stays loaded. A stored Reject is applied on the next
+            visit before the tag is configured.
           </li>
           <li>
-            When enabled, Google Analytics collects information such as the pages you view, how
-            you arrived (for example, the referring site or search), approximate location (city
-            or region derived from your IP address), device, browser, operating system, screen
-            size, language, and interactions such as clicks and scrolling. Google says Google
-            Analytics 4 does not log or store IP addresses (see{" "}
+            If you make no choice, the banner stays available. In the EEA, the UK, and Switzerland,
+            analytics cookies stay off. Elsewhere, analytics cookies may be set because the default
+            outside those regions grants analytics storage.
+          </li>
+          <li>
+            When analytics storage is granted, Google Analytics collects information such as the
+            pages you view, how you arrived (for example, the referring site or search), approximate
+            location (city or region derived from your IP address), device, browser, operating
+            system, screen size, language, and interactions such as clicks and scrolling. Google
+            says Google Analytics 4 does not log or store IP addresses (see{" "}
             <a href={GOOGLE_DATA_PRIVACY} rel="noopener noreferrer">
               Google Analytics data privacy
             </a>
             ).
           </li>
           <li>
-            We have turned off Google signals and ad personalization for Google Analytics. That
-            tag’s advertising consent signals stay denied, and we do not use Google Analytics data
-            for advertising or share it for targeted advertising. The site does not use
-            advertising cookies.
+            We have turned off Google signals for the Google Analytics tag. This site’s analytics
+            banner updates analytics storage only. It does not change advertising storage, ad user
+            data, or ad personalization. Advertising consent is described under Advertising.
           </li>
         </ul>
         <p>
@@ -290,10 +306,12 @@ export default function PrivacyPage() {
           processed in the United States and other countries where Google operates.
         </p>
         <p>
-          <strong>How to opt out.</strong> You can change your choice at any time with the{" "}
-          <CookieChoicesButton /> link in the footer of every page. Choosing Reject stops Google Analytics cookies and removes any <code>_ga</code>{" "}
-          cookies set on this site. Your choice is remembered in your browser’s local storage (key{" "}
-          <code>mtm-analytics-consent</code>), not in a cookie. You can also install the{" "}
+          <strong>How to withdraw or change the choice.</strong> You can reopen the analytics banner
+          at any time with the <CookieChoicesButton /> link in the footer of every page. Choosing
+          Reject withdraws analytics consent: analytics storage is denied, and any <code>_ga</code>{" "}
+          cookies set on this site are removed. The Google tag is not unloaded. Your choice is
+          remembered in your browser’s local storage (key <code>mtm-analytics-consent</code>), not
+          in a cookie. You can also install the{" "}
           <a href={GOOGLE_OPTOUT} rel="noopener noreferrer">
             Google Analytics Opt-out Browser Add-on
           </a>
@@ -356,17 +374,28 @@ export default function PrivacyPage() {
 
         <h2 id="advertising">Advertising</h2>
         <p>
-          {SITE.name} does not show ads and does not use advertising cookies. No advertising script
-          is loaded. We do not let another company set or read a cookie in order to advertise on
-          this site. A banner labeled Sponsored links to one of our own related sites and does not
-          set a cookie. See the <Link href="/advertising">advertising disclosure</Link>.
+          {SITE.name} loads Google AdSense on indexable pages. Google may serve ads and use cookies,
+          including personalized ads, as described in{" "}
+          <a href={GOOGLE_ADS_POLICIES_URL} rel="noopener noreferrer">
+            Google’s advertising privacy policy
+          </a>
+          . Pages marked noindex, and redirect stubs, do not load the AdSense script. The publisher
+          line is in <a href="/ads.txt">ads.txt</a>. A banner labeled Sponsored links to one of our
+          own related sites and does not set a cookie. See the{" "}
+          <Link href="/advertising">advertising disclosure</Link>.
         </p>
         <p>
-          Advertising storage in the consent default stays denied for every visitor, including
-          visitors in the European Economic Area, the United Kingdom, and Switzerland. That is
-          separate from the analytics choice: Google Analytics still loads only with a grant, as
-          described under <Link href="#google-analytics">Google Analytics</Link>. The footer{" "}
-          <CookieChoicesButton /> link reopens that analytics choice. It does not turn on ads.
+          Before any Google tag runs, this site sets Consent Mode defaults by region. In the
+          European Economic Area, the United Kingdom, and Switzerland, advertising storage, ad user
+          data, and ad personalization start denied, and Google’s AdSense Privacy &amp; messaging
+          European regulations message, when published, is the certified consent flow that can
+          grant them. Outside those regions, including the United States, advertising storage, ad
+          user data, and ad personalization start granted, so AdSense can serve personalized ads
+          under those defaults. The AdSense script is not gated on the analytics banner. That
+          banner does not change advertising consent. This site does not replace or delay Google’s
+          consent message. The footer <CookieChoicesButton /> link reopens only the analytics
+          choice. Google Analytics tag loading is described under{" "}
+          <Link href="#google-analytics">Google Analytics</Link>.
         </p>
 
         <h2>Affiliate links</h2>
@@ -415,7 +444,7 @@ export default function PrivacyPage() {
         <ul>
           <li>To operate, secure, and fix the website</li>
           <li>To understand aggregate use of pages through Cloudflare Web Analytics</li>
-          <li>To measure visits and page use through Google Analytics, if you accept analytics cookies</li>
+          <li>To measure visits and page use through Google Analytics, subject to Consent Mode and your analytics choice</li>
           <li>To respond to messages you send</li>
           {tips && <li>To process, record, and if needed refund tips, and to keep required tax and accounting records</li>}
           <li>To send election updates to an email address you submitted for that purpose</li>
@@ -424,7 +453,7 @@ export default function PrivacyPage() {
         <p>
           We do not sell personal information, and we do not use information we collect ourselves
           for cross-context behavioral advertising (as that term is used in California law) or to
-          profile you. The site does not show ads and does not use advertising cookies. We do not
+          profile you. Google AdSense may use cookies for ads on indexable pages. We do not
           make automated decisions about you.
         </p>
 
@@ -447,10 +476,11 @@ export default function PrivacyPage() {
           Data Protection Regulation applies to you, {LEGAL.legalName} is the controller for any
           personal information we process. Our legal basis is our legitimate interest in operating,
           securing, and improving a free public information website and in answering messages you
-          choose to send. For Google Analytics, the legal basis is your consent. You give it by
-          clicking Accept, and you can withdraw it at any time through the Cookie choices link. The
-          site does not show ads and does not use advertising cookies, so there is no separate
-          consent for advertising cookies. Advertising storage stays denied.
+          choose to send. For Google Analytics cookies in the EEA, the UK, and Switzerland, the
+          legal basis is your consent. The Google tag still loads, with analytics storage denied,
+          until you click Accept. You can withdraw that consent at any time through the Cookie
+          choices link. Advertising consent in those regions is collected by Google’s AdSense
+          Privacy &amp; messaging flow when that message is published, not by the analytics banner.
           {tips ? " For tips, the legal basis is processing needed to take your payment and to meet tax and accounting obligations." : ""}
           {" "}
           For election-night updates, the legal basis is your consent, which you can withdraw by
@@ -468,9 +498,9 @@ export default function PrivacyPage() {
         <p>
           Depending on where you live, state law may give you the right to know what personal
           information we have about you, to correct it, to delete it, and to opt out of its sale,
-          sharing for targeted advertising, or profiling. We do not sell personal information for money,
-          and we do not share it for targeted advertising. The site does not show ads and does not use
-          advertising cookies, so there is no ad-network sale or share to opt out of. The{" "}
+          sharing for targeted advertising, or profiling. We do not sell personal information for money.
+          Outside the EEA, the UK, and Switzerland, AdSense advertising consent starts granted, and
+          Google may use advertising cookies and personalized ads. The{" "}
           <CookieChoicesButton /> link controls Google Analytics only. A browser privacy signal such as
           Global Privacy Control is separate from the analytics choice stored in this browser. We will
           not treat you differently for exercising a privacy right.

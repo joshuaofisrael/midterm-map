@@ -19,7 +19,8 @@ test("sampled pages each have one original preview of 300 to 600 words", () => {
   for (const essay of previews) {
     const words = essayWordCount(essay);
     assert.ok(words >= 300 && words <= 600, `${essay.path} is ${words} words`);
-    assert.equal(essay.updated, "October 27, 2026");
+    if (essay.path === "/") assert.equal(essay.updated, "December 21, 2026");
+    else assert.equal(essay.updated, "October 27, 2026");
     assert.ok(essay.sources.length >= 2, essay.path);
     const plain = essay.paragraphs.flat().map((part) => (typeof part === "string" ? part : part.t)).join(" ");
     for (const pattern of BANNED) assert.equal(pattern.test(plain), false, `${essay.path} ${pattern}`);
