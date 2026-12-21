@@ -126,6 +126,9 @@ if (!existsSync(consentDefaultPath)) {
   if (!consentDefault.includes('consent", "default"') || !consentDefault.includes("analytics_storage")) {
     errors.push("consent-default.js does not set a Consent Mode default");
   }
+  if (!consentDefault.includes('ad_storage: "granted"') || consentDefault.includes("ads_data_redaction")) {
+    errors.push("consent-default.js must grant non-EEA advertising consent and must not force global ads data redaction");
+  }
 }
 
 const consentPath = path.join(OUT, "consent.js");

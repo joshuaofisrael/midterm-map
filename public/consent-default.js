@@ -1,8 +1,10 @@
 /* Consent Mode v2, advanced. Loaded synchronously at the start of <head>
    on every page, before gtag.js. The region default is first and denies
-   analytics_storage in the EEA, the UK, and Switzerland. The second default
-   grants analytics_storage everywhere else. Advertising storage stays denied.
-   A stored mtm-analytics-consent choice is applied before config. Reject wins. */
+   analytics and advertising consent in the EEA, the UK, and Switzerland,
+   so Google's AdSense Privacy & Messaging CMP can collect that choice.
+   The second default grants analytics and advertising consent everywhere
+   else. A stored mtm-analytics-consent choice updates analytics_storage
+   only. Reject wins for analytics. */
 (function () {
   var GA_ID = "G-Q9FB3RS751";
   var KEY = "mtm-analytics-consent";
@@ -24,9 +26,9 @@
     wait_for_update: 500
   });
   window.gtag("consent", "default", {
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
+    ad_storage: "granted",
+    ad_user_data: "granted",
+    ad_personalization: "granted",
     analytics_storage: "granted"
   });
   var choice = null;
@@ -36,12 +38,10 @@
   } else if (choice === "granted") {
     window.gtag("consent", "update", { analytics_storage: "granted" });
   }
-  window.gtag("set", "ads_data_redaction", true);
   window.gtag("set", "url_passthrough", false);
   window.gtag("js", new Date());
   window.gtag("config", GA_ID, {
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false
+    allow_google_signals: false
   });
   window.__mtmGaId = GA_ID;
   window.__mtmConsentDefault = 1;

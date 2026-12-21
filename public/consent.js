@@ -1,6 +1,8 @@
 /* Map the Midterms cookie choice for Google Analytics (Consent Mode v2).
    gtag.js is already in the head. This banner only stores the choice and
-   updates analytics_storage. Advertising storage stays denied. A stored
+   updates analytics_storage only. Advertising consent is set by the regional
+   Consent Mode defaults and, in the EEA, the UK, and Switzerland, by Google's
+   AdSense Privacy & Messaging CMP. A stored
    Reject is applied in /consent-default.js before config. */
 (function () {
   var KEY = "mtm-analytics-consent";

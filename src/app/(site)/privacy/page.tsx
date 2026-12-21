@@ -248,10 +248,12 @@ export default function PrivacyPage() {
         </p>
         <ul>
           <li>
-            On arrival, advertising storage, ad user data, and ad personalization start denied for
-            every visitor. In the European Economic Area, the United Kingdom, and Switzerland,
-            analytics storage also starts denied. Elsewhere, analytics storage starts granted
-            unless this browser already stored a Reject.
+            On arrival in the European Economic Area, the United Kingdom, and Switzerland,
+            analytics storage, advertising storage, ad user data, and ad personalization start
+            denied. Google’s AdSense Privacy &amp; messaging consent message, when published, is
+            what can grant the advertising signals in those regions. Elsewhere, including the
+            United States, those advertising signals and analytics storage start granted, unless
+            this browser already stored an analytics Reject.
           </li>
           <li>
             If you click <strong>Accept</strong>, this site stores that choice and updates analytics
@@ -286,9 +288,9 @@ export default function PrivacyPage() {
             ).
           </li>
           <li>
-            We have turned off Google signals and ad personalization for the Google Analytics tag.
-            This site’s analytics banner does not grant advertising storage, ad user data, or ad
-            personalization. Advertising cookies are described under Advertising.
+            We have turned off Google signals for the Google Analytics tag. This site’s analytics
+            banner updates analytics storage only. It does not change advertising storage, ad user
+            data, or ad personalization. Advertising consent is described under Advertising.
           </li>
         </ul>
         <p>
@@ -383,15 +385,16 @@ export default function PrivacyPage() {
           <Link href="/advertising">advertising disclosure</Link>.
         </p>
         <p>
-          This site sets advertising storage, ad user data, and ad personalization to denied before
-          any Google tag runs. The AdSense script is not gated on the analytics banner, and that
-          banner does not grant advertising consent. In the European Economic Area, the United
-          Kingdom, and Switzerland, personalized ads require a Google-certified consent platform.
-          Google’s AdSense Privacy &amp; messaging European regulations message, when it is
-          published for this site, is that consent flow. It is separate from this site’s analytics
-          banner, and this site does not replace or delay it. A choice in Google’s message can
-          update the advertising consent signals. The footer <CookieChoicesButton /> link reopens
-          only the analytics choice. Google Analytics tag loading is described under{" "}
+          Before any Google tag runs, this site sets Consent Mode defaults by region. In the
+          European Economic Area, the United Kingdom, and Switzerland, advertising storage, ad user
+          data, and ad personalization start denied, and Google’s AdSense Privacy &amp; messaging
+          European regulations message, when published, is the certified consent flow that can
+          grant them. Outside those regions, including the United States, advertising storage, ad
+          user data, and ad personalization start granted, so AdSense can serve personalized ads
+          under those defaults. The AdSense script is not gated on the analytics banner. That
+          banner does not change advertising consent. This site does not replace or delay Google’s
+          consent message. The footer <CookieChoicesButton /> link reopens only the analytics
+          choice. Google Analytics tag loading is described under{" "}
           <Link href="#google-analytics">Google Analytics</Link>.
         </p>
 
@@ -495,9 +498,9 @@ export default function PrivacyPage() {
         <p>
           Depending on where you live, state law may give you the right to know what personal
           information we have about you, to correct it, to delete it, and to opt out of its sale,
-          sharing for targeted advertising, or profiling. We do not sell personal information for money,
-          and we do not share it for targeted advertising. Google AdSense may use cookies for ads
-          when advertising consent allows that. The{" "}
+          sharing for targeted advertising, or profiling. We do not sell personal information for money.
+          Outside the EEA, the UK, and Switzerland, AdSense advertising consent starts granted, and
+          Google may use advertising cookies and personalized ads. The{" "}
           <CookieChoicesButton /> link controls Google Analytics only. A browser privacy signal such as
           Global Privacy Control is separate from the analytics choice stored in this browser. We will
           not treat you differently for exercising a privacy right.
