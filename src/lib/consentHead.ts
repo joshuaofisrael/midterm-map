@@ -1,9 +1,10 @@
 /**
  * Consent Mode default head script for mapthemidterms.com.
  * Ezoic and its Gatekeeper CMP were removed (Oct 2026). The only thing stamped
- * at the start of <head> is the same-origin Consent Mode default, which denies
- * analytics_storage and advertising storage on every page before any Google
- * tag runs. public/consent.js then loads GA only after a grant.
+ * at the start of <head> is the same-origin Consent Mode default, then gtag.js.
+ * Advertising storage starts denied. Analytics storage starts denied in the
+ * EEA, the UK, and Switzerland, and granted elsewhere, unless a stored choice
+ * updates it. public/consent.js records Accept or Reject and updates analytics storage.
  */
 import { BALLOT_ZIP_BOOT_SCRIPT, BALLOT_ZIP_STORAGE_KEY, isBallotHtml } from "./ballotZip";
 

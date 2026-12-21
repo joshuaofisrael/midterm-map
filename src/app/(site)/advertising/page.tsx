@@ -82,8 +82,13 @@ export default function AdvertisingPage() {
 
         <h2>Cookies</h2>
         <p>
-          Google AdSense may use advertising cookies on indexable pages. This site’s consent script
-          controls Google Analytics: those cookies load only if you click Accept, as the{" "}
+          Google AdSense may use advertising cookies on indexable pages when advertising consent
+          allows that. The AdSense script loads on those pages without waiting for the analytics
+          banner. In the European Economic Area, the United Kingdom, and Switzerland, Google’s
+          AdSense Privacy &amp; messaging consent message is the advertising consent flow when it
+          is published for this site. This site’s analytics banner controls Google Analytics only:
+          the Google tag loads on every visit, and analytics cookies follow Consent Mode and the
+          Accept or Reject choice, as the{" "}
           <Link href="/privacy/#google-analytics">privacy policy</Link> explains. Cloudflare Web
           Analytics is cookieless.
         </p>

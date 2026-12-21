@@ -62,11 +62,12 @@
     box.setAttribute("role", "region");
     box.setAttribute("aria-label", "Cookie choices");
     box.innerHTML =
-      '<div class="in"><p>We use Google Analytics to count visits. The Google script loads on every visit. ' +
-      'In the EEA, the UK, and Switzerland, analytics cookies are set only after you click Accept. Before that, only cookieless pings are sent. ' +
-      'Elsewhere, analytics is on unless you click Reject. ' +
+      '<div class="in"><p>We use Google Analytics to count visits. The Google tag loads on every visit. ' +
+      'In the EEA, the UK, and Switzerland, analytics cookies stay off until you click Accept. Before that, Google may still receive cookieless pings. ' +
+      'Elsewhere, analytics cookies are allowed unless you click Reject. ' +
+      'Accept turns analytics cookies on. Reject turns them off and removes Google Analytics cookies already set on this site. ' +
+      'This banner does not control advertising cookies. Google AdSense may show its own consent message where required. ' +
       'Cloudflare Web Analytics (cookieless) runs either way. ' +
-      'Advertising cookies stay off. Indexable pages may show ads. ' +
       '<a href="/privacy/#google-analytics">Privacy Policy</a></p>' +
       '<div class="b"><button type="button" class="acc">Accept</button>' +
       '<button type="button" class="rej">Reject</button></div></div>';

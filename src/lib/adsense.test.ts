@@ -94,7 +94,11 @@ test("privacy and advertising say AdSense may serve ads", () => {
   assert.doesNotMatch(privacy, /Ezoic/);
   assert.doesNotMatch(privacy, /Adsterra/);
   assert.match(privacy, /click Accept/);
-  assert.match(advertising, /consent script/);
+  assert.match(privacy, /loads on every visit/);
+  assert.doesNotMatch(privacy, /script is not loaded/);
+  assert.doesNotMatch(privacy, /Google Analytics still loads only with a/);
+  assert.match(advertising, /analytics banner/);
+  assert.match(advertising, /Privacy &amp; messaging|Privacy & messaging/);
 });
 
 test("analytics consent.js stays the Analytics loader and does not load AdSense", () => {

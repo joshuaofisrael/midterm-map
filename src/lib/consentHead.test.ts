@@ -33,5 +33,7 @@ test("consent.js stores the analytics choice and does not load AdSense", () => {
   assert.match(js, /mtm-analytics-consent/);
   assert.match(defaults, /analytics_storage: "denied"/);
   assert.match(defaults, /analytics_storage: "granted"/);
+  assert.match(js, /loads on every visit/);
   assert.doesNotMatch(js, /adsbygoogle/);
+  assert.doesNotMatch(js, /Advertising cookies stay off/);
 });

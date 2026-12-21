@@ -43,7 +43,7 @@ for (const file of ["src/components/LiveResults.tsx", "src/components/LiveNeedle
 
 const layout = read("src/components/GoogleAnalytics.tsx");
 if (layout.includes("googletagmanager.com")) {
-  errors.push("GoogleAnalytics.tsx must not embed gtag.js; consent.js loads it after Accept");
+  errors.push("GoogleAnalytics.tsx must not embed gtag.js; the Consent Mode stamp loads it");
 }
 
 const consent = read("public/consent.js");
