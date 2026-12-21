@@ -47,8 +47,8 @@ if (layout.includes("googletagmanager.com")) {
 }
 
 const consent = read("public/consent.js");
-if (!consent.includes("loadGa") || !consent.includes("googletagmanager.com")) {
-  errors.push("consent.js must be able to load Google Analytics after Accept");
+if (!consent.includes("mtm-analytics-consent") || !consent.includes("analytics_storage")) {
+  errors.push("consent.js must store the analytics choice and update Consent Mode");
 }
 
 const beacon = read("src/components/CloudflareAnalytics.tsx");

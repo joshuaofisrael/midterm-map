@@ -95,6 +95,5 @@ test("click-receiving and locally sourced city pages stay indexable", () => {
     if (thinZero > 3) break;
   }
   assert.ok(thinZero > 0);
-  assert.ok(countIndexableCities() > 1000);
-  assert.ok(countIndexableCities() < 16000);
+  assert.equal(countIndexableCities(), 1158);
 });

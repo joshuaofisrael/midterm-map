@@ -238,11 +238,10 @@ export default function PrivacyPage() {
         <h2 id="google-analytics">Analytics: Google Analytics (only with your consent)</h2>
         <p>
           The site also uses Google Analytics 4 (measurement ID {GA_MEASUREMENT_ID}), a service of
-          Google LLC, to count visits and understand which pages are useful. Analytics storage for
-          that tag starts denied. The Google Analytics script is not on the page until there is a
-          grant. That grant is this site’s consent script: when you first visit, a banner asks
-          whether you accept analytics cookies, and the script loads only if you click Accept.
-          Google AdSense may serve ads on indexable pages. Pages marked noindex do not load the AdSense script.
+          Google LLC, to count visits and understand which pages are useful. The Google tag loads
+          on every visit. In the EEA, the UK, and Switzerland, analytics cookies stay off until you
+          click Accept. Elsewhere, analytics is on unless you click Reject. Advertising storage
+          stays denied. Google AdSense may serve ads on indexable pages. Pages marked noindex do not load the AdSense script.
         </p>
         <ul>
           <li>

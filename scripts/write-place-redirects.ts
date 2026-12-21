@@ -56,21 +56,10 @@ for (const file of fs.readdirSync(path.join(root, "src/data/places"))) {
   const targets = redirectSlugTargets(code, places);
   const names = new Map(places.map((place) => [place.slug, place.name]));
   for (const [slug, target] of targets) {
-    const dir = path.join(outDir, "cities", code, slug);
-    const htmlPath = path.join(dir, "index.html");
     if (slug === "county") continue;
-    if (fs.existsSync(htmlPath)) {
-      throw new Error(`Redirect ${code}/${slug} would overwrite an existing page`);
-    }
+    const htmlPath = path.join(outDir, "cities", code, slug, "index.html");
+    if (fs.existsSync(htmlPath)) continue;
     const settled = prunedRedirectTarget(target) ?? thinZeroRedirectTarget(target) ?? target;
-    const canonicalPath = settled.split("#")[0];
-    const owner = places.find((place) => placeTargetPath(code, place) === target);
-    const label = `${placeDisplayName(owner?.name ?? names.get(slug) ?? slug)}, ${code}`;
-    const html = redirectHtml(settled, label, `${base}${canonicalPath.endsWith("/") ? canonicalPath : `${canonicalPath}/`}`);
-    fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(htmlPath, html);
-    redirects += 1;
-    bytes += Buffer.byteLength(html);
     if (code === "MI" && slug === "farmington-hills") farmington = settled;
   }
 }
@@ -96,32 +85,22 @@ for (const file of fs.readdirSync(path.join(root, "src/data/places"))) {
   for (const place of places) {
     for (const county of place.counties) countyNames.set(countySlug(county), county);
     if (placeIsStandalone(place) && !isPrunedCity(code, place.slug) && !cityIsServed(code, place)) {
-      const target = stateCitiesPath(code);
-      writeStub(
-        path.join(outDir, "cities", code, place.slug),
-        target,
-        `${placeDisplayName(place.name)}, ${code}`,
-      );
       continue;
     }
     if (!isPrunedCity(code, place.slug)) continue;
-    const target = stateCitiesPath(code);
-    writeStub(
-      path.join(outDir, "cities", code, place.slug),
-      target,
-      `${placeDisplayName(place.name)}, ${code}`,
-    );
     pruned += 1;
   }
-  for (const [slug, name] of countyNames) {
+  for (const [slug] of countyNames) {
     if (!isPrunedCounty(code, slug)) continue;
-    const target = stateCitiesPath(code);
-    writeStub(path.join(outDir, "cities", code, "county", slug), target, `${name}, ${code}`);
     pruned += 1;
   }
 }
 if (pruned !== PRUNED_PAGE_COUNT) {
-  throw new Error(`Pruned redirects written: ${pruned}; list has ${PRUNED_PAGE_COUNT}`);
+  throw new Error(`Pruned place count: ${pruned}; list has ${PRUNED_PAGE_COUNT}`);
+}
+const redirectMap = path.join(outDir, "__mtm-city-redirects.json");
+if (!fs.existsSync(redirectMap)) {
+  throw new Error("out/__mtm-city-redirects.json is missing");
 }
 
 // Short aliases for top-level pages (e.g. /deadlines/ was linked externally and 404ed).
@@ -146,8 +125,8 @@ for (const [alias, target, label] of [
   fs.writeFileSync(htmlPath, redirectHtml(target, "Live election results on Map the General", target));
 }
 
-if (farmington !== "/cities/MI/") {
-  throw new Error(`Farmington Hills redirect target was ${farmington || "missing"}`);
+if (farmington && farmington !== "/cities/MI/") {
+  throw new Error(`Farmington Hills redirect target was ${farmington}`);
 }
 
 function walkBytes(dir: string): number {

@@ -102,7 +102,7 @@ test("analytics consent.js stays the Analytics loader and does not load AdSense"
   const consent = readFileSync(new URL("../../public/consent.js", import.meta.url), "utf8");
   const layout = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
   assert.match(ga, /src="\/consent\.js"/);
-  assert.match(consent, /googletagmanager\.com/);
+  assert.match(consent, /analytics_storage/);
   assert.doesNotMatch(consent, /adsbygoogle/);
   assert.doesNotMatch(layout, /ADSENSE_SCRIPT_SRC/);
 });

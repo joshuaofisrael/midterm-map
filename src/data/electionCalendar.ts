@@ -7,7 +7,7 @@
 
 export const CALENDAR_CHECKED_ON = "December 21, 2026";
 
-export const CALENDAR_TITLE = "Election Day 2027 and 2028: US election calendar";
+export const CALENDAR_TITLE = "2027 Election Day is November 2: US election calendar 2027–2028";
 
 export const CALENDAR_DESCRIPTION =
   "Election Day 2027 is November 2 in KY, MS, VA, and NJ. Louisiana votes November 20. The 2028 federal election is November 7.";
@@ -122,6 +122,21 @@ const NJ_FAQ: CalendarSource = {
   href: "https://nj.gov/state/elections/vote-faq.shtml",
 };
 
+const WI_SPRING: CalendarSource = {
+  label: "Wisconsin Elections Commission, 2027 spring election",
+  href: "https://elections.wi.gov/event/2027-spring-election",
+};
+
+const WI_CALENDAR: CalendarSource = {
+  label: "Wisconsin Elections Commission, 2027 election events calendar (PDF)",
+  href: "https://elections.wi.gov/sites/default/files/documents/2027%20Wisconsin%20Elections%20Calendar%20Landscape.pdf",
+};
+
+const WI_NOTICE: CalendarSource = {
+  label: "Wisconsin Elections Commission, sample Type A notice for the April 6, 2027 spring election (PDF)",
+  href: "https://elections.wi.gov/sites/default/files/documents/Type%20A%20Notice_Spring%202027.pdf",
+};
+
 export const ELECTION_CALENDAR: CalendarEvent[] = [
   {
     id: "la-2026-12-12",
@@ -218,6 +233,30 @@ export const ELECTION_CALENDAR: CalendarEvent[] = [
       "The 2027 elections calendar lists May 29, 2027 as the BESE second party primary and municipal general. The calendar says its dates are subject to change by the legislature.",
     basis: "official-calendar",
     sources: [LA_2027, LA_DATES],
+  },
+  {
+    id: "wi-spring-primary-2027-02-16",
+    iso: "2027-02-16",
+    dateLabel: "Tuesday, February 16, 2027, if a primary is necessary",
+    year: "2027",
+    jurisdiction: "Wisconsin",
+    office: "Spring primary, including Supreme Court if more candidates file than seats",
+    detail:
+      "The Wisconsin Elections Commission calendar lists a spring primary on February 16, 2027, if necessary. The sample Type A notice for the April 6, 2027 spring election says one Supreme Court justice is to be elected, and that a primary will be held on February 16, 2027 if a primary is necessary.",
+    basis: "official-calendar",
+    sources: [WI_CALENDAR, WI_NOTICE, WI_SPRING],
+  },
+  {
+    id: "wi-spring-election-2027-04-06",
+    iso: "2027-04-06",
+    dateLabel: "Tuesday, April 6, 2027",
+    year: "2027",
+    jurisdiction: "Wisconsin",
+    office: "Spring election, including one Supreme Court justice",
+    detail:
+      "The Wisconsin Elections Commission lists the spring election on Tuesday, April 6, 2027, the first Tuesday in April under Wis. Stat. § 5.02(21). The sample Type A notice for that date says one Justice of the Supreme Court is to be elected for a ten-year term, succeeding the incumbent whose term expires July 31, 2027.",
+    basis: "official-calendar",
+    sources: [WI_SPRING, WI_CALENDAR, WI_NOTICE],
   },
   {
     id: "va-primary-2027-06-15",

@@ -13,6 +13,7 @@ import { SourceLines } from "@/components/SourceLines";
 import { countyCitation, countyNameCitation, gazetteerCitation, populationCitation } from "@/data/censusSources";
 import { electionOfficeFor } from "@/data/electionOffices";
 import { countiesForState, countyBySlug, placeState, placeStates } from "@/data/places/load";
+import { countyIsIndexable } from "@/lib/cityIndexable";
 import { isPrunedCounty } from "@/lib/prunedPlaces";
 import { absoluteUrl } from "@/data/site";
 import { contentUpdatedLabel } from "@/lib/contentDate";
@@ -36,7 +37,7 @@ export function generateStaticParams() {
   const params: { state: string; county: string }[] = [];
   for (const state of placeStates()) {
     for (const county of countiesForState(state.code)) {
-      if (isPrunedCounty(state.code, county.slug)) continue;
+      if (isPrunedCounty(state.code, county.slug) || !countyIsIndexable(state.code, county.slug)) continue;
       params.push({ state: state.code, county: county.slug });
     }
   }
@@ -51,7 +52,7 @@ export async function generateMetadata({
   const { state: code, county: slug } = await params;
   const state = placeState(code);
   const county = state ? countyBySlug(state.code, slug) : undefined;
-  if (!state || !county) return {};
+  if (!state || !county || !countyIsIndexable(state.code, county.slug)) return {};
   return pageMetadata({
     title: `${county.name}, ${state.code}: places and election lookup`,
     description: countySeoDescription(county.name, state.name, county.places.length),
@@ -68,7 +69,7 @@ export default async function CountyPlacesPage({
   const state = placeState(code);
   if (!state || code !== state.code) notFound();
   const county = countyBySlug(state.code, slug);
-  if (!county || slug !== county.slug) notFound();
+  if (!county || slug !== county.slug || !countyIsIndexable(state.code, county.slug)) notFound();
   const office = electionOfficeFor(state.code);
   const path = `/cities/${state.code}/county/${county.slug}`;
   const listed = county.places.filter((place) => !placeIsStandalone(place));

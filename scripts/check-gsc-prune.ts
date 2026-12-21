@@ -7,14 +7,13 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { countiesForState, placeStates, placesForState } from "../src/data/places/load.ts";
 import { SITE, absoluteUrl } from "../src/data/site.ts";
-import { cityIsIndexable, thinZeroRedirectTarget } from "../src/lib/cityIndexable.ts";
+import { cityIsIndexable, countyIsIndexable, thinZeroRedirectTarget } from "../src/lib/cityIndexable.ts";
 import { cycleRedirectPaths } from "../src/lib/cycleRedirects.ts";
 import { placeIsStandalone } from "../src/lib/placeNames.ts";
 import {
   PRUNED_PAGE_COUNT,
   isPrunedCity,
   isPrunedCounty,
-  stateCitiesPath,
 } from "../src/lib/prunedPlaces.ts";
 
 const OUT = path.join(process.cwd(), "out");
@@ -93,7 +92,7 @@ for (const state of placeStates()) {
   newStateUrls += 1;
   for (const county of countiesForState(state.code)) {
     oldStateUrls += 1;
-    if (isPrunedCounty(state.code, county.slug)) continue;
+    if (isPrunedCounty(state.code, county.slug) || !countyIsIndexable(state.code, county.slug)) continue;
     newStateUrls += 1;
     expected.add(absoluteUrl(`/cities/${state.code}/county/${county.slug}`));
   }
@@ -160,22 +159,19 @@ for (const loc of pageLocs) {
   if (thinZeroRedirectTarget(pathname)) errors.push(`thin redirect still in sitemap: ${loc}`);
 }
 
+const redirectMapPath = path.join(OUT, "__mtm-city-redirects.json");
+if (!existsSync(redirectMapPath)) {
+  errors.push("out/__mtm-city-redirects.json is missing");
+} else {
+  const redirectMap = JSON.parse(readFileSync(redirectMapPath, "utf8")) as Record<string, string>;
+  if (!redirectMap["AK/akutan"]) errors.push("city redirect map is missing AK/akutan");
+}
 let stubs = 0;
 for (const pathname of prunedPaths) {
   const htmlPath = path.join(OUT, pathname, "index.html");
-  if (!existsSync(htmlPath)) {
-    errors.push(`missing redirect stub for ${pathname}`);
-    continue;
+  if (existsSync(htmlPath)) {
+    errors.push(`pruned URL still has an HTML file: ${pathname}`);
   }
-  const html = readFileSync(htmlPath, "utf8");
-  const target = stateCitiesPath(pathname.split("/")[2] ?? "");
-  if (!html.includes(`http-equiv="refresh" content="0; url=${target}"`)) {
-    errors.push(`${pathname} stub does not refresh to ${target}`);
-  }
-  if (!html.includes(`rel="canonical" href="${absoluteUrl(target)}"`)) {
-    errors.push(`${pathname} stub canonical is not ${absoluteUrl(target)}`);
-  }
-  if (!/noindex/i.test(html)) errors.push(`${pathname} stub is not noindex`);
   stubs += 1;
 }
 

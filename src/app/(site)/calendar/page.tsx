@@ -100,6 +100,49 @@ export default function ElectionCalendarPage() {
           , which links to state election websites.
         </p>
       </div>
+      <section>
+        <h2 className="font-serif text-2xl font-semibold">2027 dates on official calendars</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-ink-muted">
+          Each row is a date printed by the office linked in the last column. A contest without a
+          posted date is left off this table.
+        </p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full min-w-[40rem] text-left text-sm">
+            <thead>
+              <tr className="border-b border-line">
+                <th className="py-2 pr-3">Date</th>
+                <th className="pr-3">State</th>
+                <th className="pr-3">Election or deadline</th>
+                <th>Official source</th>
+              </tr>
+            </thead>
+            <tbody>
+              {groups
+                .find((group) => group.year === "2027")
+                ?.events.filter((event) => event.iso)
+                .map((event) => (
+                  <tr key={event.id} className="border-b border-line align-top">
+                    <td className="py-2 pr-3">
+                      <time dateTime={event.iso}>{event.dateLabel}</time>
+                    </td>
+                    <td className="pr-3">{event.jurisdiction}</td>
+                    <td className="pr-3">{event.office}</td>
+                    <td>
+                      {event.sources.map((source, index) => (
+                        <span key={source.href}>
+                          {index > 0 ? " " : ""}
+                          <a className="text-navy underline" href={source.href} rel="noopener noreferrer">
+                            {source.label}
+                          </a>
+                        </span>
+                      ))}
+                    </td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
       <nav aria-label="Years on this page" className="rounded-xl border border-line bg-paper-card p-4">
         <p className="text-sm font-semibold">On this page</p>
         <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">

@@ -31,6 +31,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       ...AI_AND_SEARCH_CRAWLERS.map((userAgent) => ({ userAgent, allow: "/" })),
       // AdSense review crawlers. The wildcard below already allows them; name them so the file says so.
+      { userAgent: "Googlebot", allow: "/" },
       { userAgent: "Mediapartners-Google", allow: "/" },
       { userAgent: "AdsBot-Google", allow: "/" },
       { userAgent: "AdsBot-Google-Mobile", allow: "/" },

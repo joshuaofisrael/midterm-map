@@ -1,7 +1,7 @@
 import { REP_STATES, repDistrictPath } from "@/data/representatives2026";
 import type { MetadataRoute } from "next";
 import { countiesForState, placeState, placeStates, placesForState } from "@/data/places/load";
-import { cityIsIndexable } from "@/lib/cityIndexable";
+import { cityIsIndexable, countyIsIndexable } from "@/lib/cityIndexable";
 import { isPrunedCounty } from "@/lib/prunedPlaces";
 import { RACES } from "@/data/races";
 import { absoluteUrl, SITE } from "@/data/site";
@@ -282,6 +282,8 @@ function coreSitemap(): MetadataRoute.Sitemap {
     "/embed/map",
     "/representatives",
     "/your-representative",
+    "/results",
+    "/results/la-2026-12-12",
     ...REP_STATES.map((s) => `/representatives/${s.code}`),
     ...REP_STATES.flatMap((s) => s.house.map((h) => repDistrictPath(s.code, h.district))),
   ];
@@ -305,7 +307,9 @@ function stateSitemap(code: string): MetadataRoute.Sitemap {
   // Thin place pages stay noindex and out of the sitemap. /live/ is a redirect
   // stub whose canonical is on another site, so it is not listed either.
   const places = placesForState(code).filter((place) => cityIsIndexable(code, place));
-  const counties = countiesForState(code).filter((county) => !isPrunedCounty(code, county.slug));
+  const counties = countiesForState(code).filter(
+    (county) => !isPrunedCounty(code, county.slug) && countyIsIndexable(code, county.slug),
+  );
   const entries = [
     sitemapEntry(`/cities/${code}`, 0.6),
     ...counties.map((county) => sitemapEntry(`/cities/${code}/county/${county.slug}`, 0.55)),

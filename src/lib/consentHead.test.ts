@@ -27,8 +27,11 @@ test("Ezoic code is flagged", () => {
   assert.ok(consentHeadProblems(head, bad).some((p) => p.includes("third-party")));
 });
 
-test("consent.js loads GA only after a grant", () => {
+test("consent.js stores the analytics choice and does not load AdSense", () => {
   const js = readFileSync("public/consent.js", "utf8");
+  const defaults = readFileSync("public/consent-default.js", "utf8");
   assert.match(js, /mtm-analytics-consent/);
+  assert.match(defaults, /analytics_storage: "denied"/);
+  assert.match(defaults, /analytics_storage: "granted"/);
   assert.doesNotMatch(js, /adsbygoogle/);
 });

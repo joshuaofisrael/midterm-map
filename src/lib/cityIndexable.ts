@@ -1,64 +1,48 @@
 /**
- * City-page index rule, December 2026.
+ * City-page index rule matching the live December 2026 sitemap.
  *
- * Zero-click thin templates stay redirected or noindex, and stay out of the sitemap.
- * A standalone place page stays indexed only when it has its own local contest
- * or official place note, or when Search Console recorded at least one click
- * for that URL. State hubs and county hubs stay indexed separately.
+ * Only the live allowlist of city pages is generated, indexed, and listed.
+ * Other city URLs are not emitted as HTML. The 404 page looks them up in
+ * /__mtm-city-redirects.json and sends the visitor to the canonical place
+ * or the state cities index.
  */
-import clicks from "@/data/places/gsc-city-clicks.json";
+import liveCities from "@/data/places/live-index-cities.json";
+import liveCounties from "@/data/places/live-index-counties.json";
 import impressions from "@/data/places/gsc-city-impressions.json";
-import { localFile } from "@/data/local/load";
 import { placeStates, placesForState, type PlaceRecord } from "@/data/places/load";
-import { cityHasOwnContests, cityIsThin } from "@/lib/cityThin";
+import { cityIsThin } from "@/lib/cityThin";
 import { placeIsStandalone } from "@/lib/placeNames";
 import { isPrunedCity, linkedPlaceHref } from "@/lib/prunedPlaces";
-import { isThinZeroSlug } from "@/lib/thinRedirect";
 
 export { placeSearchHref, thinZeroRedirectTarget } from "@/lib/thinRedirect";
 
 const CITY_IMPRESSIONS = new Set<string>(impressions as string[]);
-const CITY_CLICKS = new Set<string>(clicks as string[]);
+const LIVE_CITIES = new Set<string>(liveCities as string[]);
+const LIVE_COUNTIES = new Set<string>(liveCounties as string[]);
 
 export function cityHasImpressions(code: string, slug: string): boolean {
   return CITY_IMPRESSIONS.has(`${code.toUpperCase()}/${slug}`);
 }
 
-export function cityHasClicks(code: string, slug: string): boolean {
-  return CITY_CLICKS.has(`${code.toUpperCase()}/${slug}`);
+export function countyIsIndexable(code: string, slug: string): boolean {
+  return LIVE_COUNTIES.has(`${code.toUpperCase()}/${slug}`);
 }
 
-/** Official place-level note stored for this GEOID, not a shared county template. */
-export function cityHasOfficialPlaceNote(code: string, place: PlaceRecord): boolean {
-  const meta = localFile(code)?.localPlace?.[place.geoid];
-  return Boolean(meta?.empty || meta?.note);
-}
-
-/**
- * Pages that still render. Thin zero-impression templates keep redirecting
- * to the state cities index. Other thin pages stay online with noindex.
- */
+/** Only allowlisted city pages are built. */
 export function cityIsServed(code: string, place: PlaceRecord): boolean {
-  if (!placeIsStandalone(place)) return false;
-  const upper = code.toUpperCase();
-  if (isPrunedCity(upper, place.slug)) return false;
-  if (isThinZeroSlug(upper, place.slug)) return false;
-  return true;
+  return cityIsIndexable(code, place);
 }
 
 /** True when this standalone place page is indexed and listed in the sitemap. */
 export function cityIsIndexable(code: string, place: PlaceRecord): boolean {
-  if (!cityIsServed(code, place)) return false;
+  if (!placeIsStandalone(place)) return false;
   const upper = code.toUpperCase();
-  if (cityHasOwnContests(upper, place)) return true;
-  if (cityHasOfficialPlaceNote(upper, place)) return true;
-  if (cityHasClicks(upper, place.slug)) return true;
-  return false;
+  if (isPrunedCity(upper, place.slug)) return false;
+  return LIVE_CITIES.has(`${upper}/${place.slug}`);
 }
 
-/** Index and related-place links skip redirect stubs. Noindex pages can still be linked. */
 export function livePlaceHref(code: string, place: PlaceRecord): string | null {
-  if (placeIsStandalone(place) && !cityIsServed(code, place)) return null;
+  if (placeIsStandalone(place) && !cityIsIndexable(code, place)) return null;
   return linkedPlaceHref(code, place);
 }
 
@@ -73,13 +57,7 @@ export function countIndexableCities(): number {
 }
 
 export function countServedCities(): number {
-  let count = 0;
-  for (const state of placeStates()) {
-    for (const place of placesForState(state.code)) {
-      if (cityIsServed(state.code, place)) count += 1;
-    }
-  }
-  return count;
+  return countIndexableCities();
 }
 
 export { cityIsThin };

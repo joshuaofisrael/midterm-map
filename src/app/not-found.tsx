@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CityRedirectLookup } from "@/components/CityRedirectLookup";
 import { HouseAd } from "@/components/HouseAd";
 import { PageHeader } from "@/components/PageHeader";
 import { SiteJsonLd } from "@/components/SiteJsonLd";
@@ -19,6 +20,7 @@ export default function NotFound() {
       <SiteJsonLd />
       <SiteShell>
         <div>
+        <CityRedirectLookup />
         <HouseAd path="/404" />
       <PageHeader
         eyebrow="404"

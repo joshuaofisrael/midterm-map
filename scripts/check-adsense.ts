@@ -133,8 +133,8 @@ if (!existsSync(consentPath)) {
   errors.push("consent.js is missing from out/");
 } else {
   const consent = readFileSync(consentPath, "utf8");
-  if (!consent.includes("googletagmanager.com") || !consent.includes("analytics_storage")) {
-    errors.push("consent.js no longer loads Google Analytics after a grant");
+  if (!consent.includes("mtm-analytics-consent") || !consent.includes("analytics_storage")) {
+    errors.push("consent.js no longer updates analytics consent");
   }
 }
 
