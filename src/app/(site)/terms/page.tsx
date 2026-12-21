@@ -121,7 +121,7 @@ export default function TermsPage() {
           {affiliates
             ? "Some pages contain affiliate links. If you buy through them, " + LEGAL.legalName + " may earn a commission at no extra cost to you. Each page with affiliate links shows a disclosure directly above them. Commissions do not affect which races, candidates, polls, or facts we cover, and reading lists are chosen for relevance and balance, not commission rates. Purchases are made from the retailer under its own terms."
             : "The site does not currently contain affiliate links. If we add them, each page with affiliate links will show a disclosure directly above them, and commissions will not affect which races, candidates, polls, or facts we cover."}{" "}
-          The site does not show ads and does not use advertising cookies. Advertising practices
+          The site loads Google AdSense on indexable pages. Advertising practices
           are described on the{" "}
           <Link href="/advertising">advertising and affiliate disclosure</Link> page.
         </p>

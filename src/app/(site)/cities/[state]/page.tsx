@@ -36,8 +36,8 @@ export async function generateMetadata({ params }: { params: Promise<{ state: st
   const state = placeState(code);
   if (!state) return {};
   return pageMetadata({
-    title: `${state.name} cities and towns — 2026 midterm election info`,
-    description: `Census places in ${state.name} by county, with sourced 2026 ballot and voting links. Not an official election website.`,
+    title: `${state.name} cities and towns: election lookup`,
+    description: `Census places in ${state.name} by county, with 2026 results links, representative lookup, and the official election office.`,
     path: `/cities/${state.code}`,
   });
 }
@@ -81,7 +81,7 @@ export default async function StateCitiesPage({ params }: { params: Promise<{ st
       />
       <PageHeader
         eyebrow={state.name}
-        title={`2026 midterm election info for cities in ${state.name}`}
+        title={`${state.name} cities, counties, and election lookup`}
         lede={`${state.count.toLocaleString("en-US")} Census places in ${counties.length.toLocaleString("en-US")} counties or equivalent areas, from the U.S. Census Bureau 2026 Gazetteer national places file (${GAZETTEER_FILE}, file date ${GAZETTEER_FILE_DATE}).`}
       />
       <ContentTrust
@@ -91,6 +91,15 @@ export default async function StateCitiesPage({ params }: { params: Promise<{ st
         officeLabel={office.office.label}
       />
       <OfficialNotice compact />
+      <p className="max-w-3xl text-sm leading-6">
+        The November 3, 2026 election has been held. Use this index to open a county or a city page that is still published,
+        then confirm districts and voting rules with the official election office. Next dates are on the{" "}
+        <a className="font-medium text-navy hover:underline" href="/calendar">2027-2028 calendar</a>.
+        {" "}
+        <a className="font-medium text-navy hover:underline" href={`/representatives/${state.code}`}>{state.name} representatives</a>
+        {" · "}
+        <a className="font-medium text-navy hover:underline" href={`/ballot/${state.code}`}>{state.name} ballot record</a>
+      </p>
       <JurisdictionLinks code={state.code} name={state.name} />
 
       <section className="max-w-3xl">

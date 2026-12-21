@@ -157,13 +157,13 @@ export function citySeoHeading(
   if (kind === "class" || sameNameAsCounty) {
     const label = suffix ? `${display} ${suffix}` : place.name;
     return county
-      ? `2026 Midterm Election Info for ${label}, ${county}, ${stateCode}`
-      : `2026 Midterm Election Info for ${label}, ${stateCode}`;
+      ? `${label}, ${county}, ${stateCode}: 2026 results and election lookup`
+      : `${label}, ${stateCode}: 2026 results and election lookup`;
   }
   if (kind === "county" && place.counties[0]) {
-    return `2026 Midterm Election Info for ${display}, ${place.counties[0]}, ${stateCode}`;
+    return `${display}, ${place.counties[0]}, ${stateCode}: 2026 results and election lookup`;
   }
-  return `2026 Midterm Election Info for ${display}, ${stateCode}`;
+  return `${display}, ${stateCode}: 2026 results and election lookup`;
 }
 
 function applyTokenSwaps(name: string): string[] {

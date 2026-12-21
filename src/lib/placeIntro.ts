@@ -109,8 +109,8 @@ export function countyIntro(code: string, stateName: string, county: CountyBucke
   } else {
     out.push(
       pick(seed, 3, [
-        `Results for ${stateName} appear on the state results page once official counts are posted after polls close on November 3, 2026.`,
-        `After polls close on November 3, 2026, check the ${stateName} results page for counts as the state posts them.`,
+        `The November 3, 2026 election has been held. Check the ${stateName} results page and the official election office for certified counts.`,
+        `2026 counts for ${stateName} are on the state results page. Confirm certification with the official election office.`,
         `No county-level local contest list is stored here yet, so confirm local races with the official election office.`,
       ]),
     );

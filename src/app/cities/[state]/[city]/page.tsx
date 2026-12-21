@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { cityIsIndexable } from "@/lib/cityIndexable";
+import { cityIsIndexable, cityIsServed } from "@/lib/cityIndexable";
 import { countyHrefByName } from "@/lib/prunedPlaces";
 import { InfoNote } from "@/components/InfoNote";
 import { CityCandidates } from "@/components/CityCandidates";
@@ -30,7 +30,7 @@ export function generateStaticParams() {
   const params: { state: string; city: string }[] = [];
   for (const state of placeStates()) {
     for (const place of placesForState(state.code)) {
-      if (!cityIsIndexable(state.code, place)) continue;
+      if (!cityIsServed(state.code, place)) continue;
       params.push({ state: state.code, city: place.slug });
     }
   }
@@ -45,7 +45,7 @@ export async function generateMetadata({
   const { state: code, city } = await params;
   const state = placeState(code);
   const place = state ? placeBySlug(state.code, city) : undefined;
-  if (!state || !place || !placeIsStandalone(place)) return {};
+  if (!state || !place || !placeIsStandalone(place) || !cityIsServed(state.code, place)) return {};
   const kind = placeTitleKind(state.code, place);
   return pageMetadata({
     title: citySeoTitle(state.code, place, kind),
@@ -64,7 +64,7 @@ export default async function CityPage({
   const state = placeState(code);
   if (!state || code !== state.code) notFound();
   const place = placeBySlug(state.code, city);
-  if (!place || !placeIsStandalone(place)) notFound();
+  if (!place || !placeIsStandalone(place) || !cityIsServed(state.code, place)) notFound();
   const office = electionOfficeFor(state.code);
   const kind = placeTitleKind(state.code, place);
   const path = `/cities/${state.code}/${place.slug}`;
@@ -127,11 +127,25 @@ export default async function CityPage({
         <Link href={reportErrorHref(path)}>Report an error</Link>. Census sources are on the{" "}
         <a href="/sources/#gazetteer">sources page</a>.
       </p>
-      <p className="note">
-        Election night, 3 November 2026: unofficial returns for {state.name} and every state, with
-        links to official sources, are on the{" "}
-        <a href="https://mapthegeneral.com/us/en/live/">Map the General live results page</a>.
-      </p>
+      <section>
+        <h2>Local election context</h2>
+        <p>
+          {display} is a Census place in {state.name}
+          {place.counties.length ? `, in ${place.counties.join(" and ")}` : ""}.
+          The November 3, 2026 general election has been held. This page keeps the place facts,
+          the House district names stored for this GEOID, and links to the official election office.
+          It is not a precinct list and not a certified result.
+        </p>
+        <p>
+          <Link href={`/cities/${state.code}`}>{state.name} cities index</Link>
+          {" · "}
+          <Link href={`/representatives/${state.code}`}>{state.name} representatives</Link>
+          {" · "}
+          <Link href={`/ballot/${state.code}`}>{state.name} ballot record</Link>
+          {" · "}
+          <Link href="/calendar">2027-2028 election calendar</Link>
+        </p>
+      </section>
       <InfoNote city />
       <CityCandidates code={state.code} place={place} />
       <CityLocal code={state.code} place={place} />

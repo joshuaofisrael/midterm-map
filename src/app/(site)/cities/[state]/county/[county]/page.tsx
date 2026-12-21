@@ -53,7 +53,7 @@ export async function generateMetadata({
   const county = state ? countyBySlug(state.code, slug) : undefined;
   if (!state || !county) return {};
   return pageMetadata({
-    title: `2026 Midterm Election Info for ${county.name}, ${state.code}`,
+    title: `${county.name}, ${state.code}: places and election lookup`,
     description: countySeoDescription(county.name, state.name, county.places.length),
     path: `/cities/${state.code}/county/${county.slug}`,
   });
@@ -107,7 +107,7 @@ export default async function CountyPlacesPage({
       />
       <PageHeader
         eyebrow={`${state.name} · ${county.name}`}
-        title={`2026 Midterm Election Info for ${county.name}, ${state.code}`}
+        title={`${county.name}, ${state.name}: places and election lookup`}
         lede={`${county.places.length.toLocaleString("en-US")} Census places. The sum of stored 2020 Census populations is ${formatPopulation(population)} across ${known.length.toLocaleString("en-US")} places that have a population. ${listed.length.toLocaleString("en-US")} places have no 2020 population and no congressional-district row, so they are listed on this page instead of a separate page.`}
       >
         <InfoNote />

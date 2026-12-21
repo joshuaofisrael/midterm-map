@@ -38,10 +38,10 @@ export async function generateMetadata({ params }: { params: Promise<{ state: st
   const cycle = ballotCycleFor(state.code);
   const card = ballotOg(state.code, state.name);
   return pageMetadata({
-    title: cycle ? `${state.name} ballot, November 3, 2026` : `${state.name} 2026 sample ballot structure`,
+    title: cycle ? `${state.name} 2026 ballot record and next election dates` : `${state.name} ballot record and election office links`,
     description: cycle
-      ? `${cycle.shortLead} Dates and measure titles cite official sources. Not an official ballot.`
-      : `Structured 2026 sample-ballot sections for ${state.name}, with official ${state.officialElectionOffice.label} and Vote.gov links. Not an official ballot.`,
+      ? `${state.name} 2026 ballot offices, official election links, and 2027-2028 dates. Not an official ballot.`
+      : `Structured 2026 ballot record for ${state.name}, with official ${state.officialElectionOffice.label} links. Not an official ballot.`,
     path: `/ballot/${state.code}`,
     image: { url: card.url, alt: card.alt },
   });
@@ -74,11 +74,11 @@ export default async function BallotStatePage({ params }: { params: Promise<{ st
       />
       <PageHeader
         eyebrow={`${state.name} · Ballot`}
-        title={cycle ? `${state.name} ballot, November 3, 2026` : `${state.name} sample ballot structure`}
+        title={cycle ? `${state.name} 2026 ballot record` : `${state.name} ballot record`}
         lede={
           cycle
-            ? cycle.intro
-            : "A sectioned sketch of contests that often appear. It is incomplete, may be outdated, and is not a substitute for the sample ballot issued by the county or state election office."
+            ? `${cycle.intro} That election was held on November 3, 2026. This page keeps the ballot record and points to the next dated elections.`
+            : "A sectioned sketch of contests that appeared in 2026. It is incomplete, may be outdated, and is not a substitute for the sample ballot issued by the county or state election office."
         }
       />
       <ContentTrust
@@ -88,7 +88,37 @@ export default async function BallotStatePage({ params }: { params: Promise<{ st
         officeLabel={state.officialElectionOffice.label}
       />
       <OfficialNotice />
-      <ShareBar path={`/ballot/${state.code}`} title={`${state.name} ballot, November 3, 2026`} />
+      <section className="rounded-xl border border-line bg-paper-card p-5">
+        <h2 className="font-serif text-xl font-semibold">After November 3, 2026</h2>
+        <p className="mt-2 text-sm leading-6">
+          The November 3, 2026 general election has been held. Deadlines on this page are a record of that election.
+          Confirm current registration rules with the{" "}
+          <a className="text-navy underline" href={state.officialElectionOffice.href} rel="noopener noreferrer">
+            {state.officialElectionOffice.label}
+          </a>
+          . The next regular federal general election is Tuesday, November 7, 2028.
+          {state.code === "TX"
+            ? " Texas held a U.S. Senate contest and a governor contest in 2026. Associated Press calls stored on this site name James Talarico in the Senate race and Gina Hinojosa in the governor race. Those calls are not the state certificate."
+            : ""}
+          {state.code === "FL"
+            ? " Florida held a U.S. Senate special election and a governor contest in 2026. Associated Press calls stored on this site name Ashley Moody in the Senate special and Byron Donalds in the governor race. Those calls are not the state certificate."
+            : ""}
+        </p>
+        <p className="mt-3 text-sm">
+          <Link className="font-medium text-navy hover:underline" href={`/representatives/${state.code}`}>
+            {state.name} representatives
+          </Link>
+          {" · "}
+          <Link className="font-medium text-navy hover:underline" href={`/states/${state.code}`}>
+            {state.name} election hub
+          </Link>
+          {" · "}
+          <Link className="font-medium text-navy hover:underline" href="/calendar">
+            2027-2028 calendar
+          </Link>
+        </p>
+      </section>
+      <ShareBar path={`/ballot/${state.code}`} title={`${state.name} 2026 ballot record`} />
       <MapTheGeneral />
       <BallotCandidates code={state.code} stateName={state.name} />
       <LivePanel stateCode={state.code} />

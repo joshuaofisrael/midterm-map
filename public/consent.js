@@ -2,7 +2,7 @@
    Approach: one prompt.
    - The stamped head (/consent-default.js) sets a Consent Mode default:
      analytics_storage denied, and advertising storage denied. This site
-     does not show ads and does not use advertising cookies.
+     Indexable pages may load Google AdSense.
    - This banner is the analytics prompt. Accept loads gtag.js. Reject
      and no choice do not. The choice is kept in localStorage. */
 (function () {
@@ -110,7 +110,7 @@
     box.innerHTML =
       '<div class="in"><p>We use Google Analytics cookies to count visits, only if you accept. ' +
       'The Google script loads only after Accept. Cloudflare Web Analytics (cookieless) runs either way. ' +
-      'This site does not show ads and does not use advertising cookies. ' +
+      'Indexable pages may load Google AdSense. ' +
       '<a href="/privacy/#google-analytics">Privacy Policy</a></p>' +
       '<div class="b"><button type="button" class="acc">Accept</button>' +
       '<button type="button" class="rej">Reject</button></div></div>';

@@ -111,110 +111,110 @@ const SENATE_IMPEACH_LIST = {
 export const LEARN_ARTICLES: LearnArticle[] = [
   {
     slug: "house-majority",
-    title: "How the House majority works",
+    title: "What is a House majority? 218 seats after 2026",
     description:
-      "Who controls the House after the 2026 midterms: why a majority is 218 of 435 seats, what vacancies change, and why the national popular vote does not choose it.",
-    updated: UPDATED,
+      "A House majority is 218 of 435 seats if every seat is filled. See the 2026 AP-called count, vacancies, and the November 7, 2028 election.",
+    updated: "December 21, 2026",
     paragraphs: body([
-      "A majority in the U.S. House is a count of seats, not a share of the national popular vote. Voters in each district elect one representative. The majority is whichever party, or coalition of members, holds more of those seats when the House organizes. The Constitution apportions representatives among the states by population and guarantees every state at least one. It does not fix the modern total of 435. That number comes from statute, in 2 U.S.C. § 2a, after each census. Apportionment is a separate act from the election on November 3, 2026.",
-      "If all 435 voting seats are filled, 218 is a bare majority. That is why a graphic says “218.” It is not a constitutional charm. A vacant seat is not a vote. When seats are empty, a majority of the members who have been sworn can be smaller than 218. The Clerk of the House and the House itself are the authorities on who has taken the oath. A chart that still prints 218 after resignations is describing the full House, not necessarily the votes required on a given day.",
-      "The House also seats delegates from the District of Columbia and the territories. Their floor rights are set by House rules. They are not part of the 435, and a delegate race is not an extra vote for Speaker under the statute that fixes the voting membership. The District’s own ballot can include a delegate contest and local offices. Those elections are real. They do not become a 436th vote in the apportionment statute.",
-      "Organizing the House is the first job of a new Congress. Members elect a Speaker. A party can hold more seats than the other party and still fail to elect a Speaker on the first ballot if its members do not vote together. That is a description of how the Speaker ballot works. It is not a prediction about 2027. This site does not forecast which party will organize the House.",
-      "Every voting seat is on the November 3, 2026 ballot because a House term is two years. A state can prefer one party for senator or governor and still split its House seats, because a district is not the statewide electorate. Committee gavels and the floor agenda follow the majority the House actually organizes. They do not follow a national generic-ballot percentage. When this site prints a generic-ballot survey, it is one poll with a pollster and dates, not a model that awards seats. Unofficial election-night totals are not the organization of the House. States canvass on their own calendars, and a television race call is not a certificate. AP-called 2026 winners, with sources, are on the [race guides hub](/races/#cycle-2026).",
+      "A majority in the U.S. House is a count of seats. If all 435 voting seats are filled, 218 is a bare majority. That number is arithmetic, not a slogan. Voters in each district elect one representative. The national popular vote does not choose the majority. The Constitution apportions representatives among the states by population and guarantees every state at least one. The modern total of 435 comes from statute, in 2 U.S.C. section 2a, after each census.",
+      "The 2026 general election was held on November 3, 2026. Every voting House seat was on that ballot because a House term is two years. Associated Press calls stored on this site, last refreshed in November 2026, show 257 Democratic winners and 171 Republican winners. Seven seats were still uncalled or headed to a runoff in that file: Alaska at-large, Louisiana's 5th and 6th districts, Minnesota's 1st, North Carolina's 5th and 10th, and Tennessee's 4th. Those figures are AP calls. They are not state certificates. The [race guides hub](/races/#cycle-2026) lists the calls and links official results.",
+      "Even if every uncalled seat went to the other party, 257 called Democratic seats would still be above 218. That is a count of stored AP calls, not a forecast and not a statement that every state has certified. A vacant seat is not a vote. When seats are empty, a majority of the members who have been sworn can be smaller than 218. The Clerk of the House is the authority on who has taken the oath.",
+      "The House also seats delegates from the District of Columbia and the territories. Their floor rights are set by House rules. They are not part of the 435, and a delegate race is not an extra vote for Speaker. Organizing the House is the first job of a new Congress. Members elect a Speaker. A party can hold more seats than the other party and still fail to elect a Speaker on the first ballot if its members do not vote together.",
+      "The next regular House election is Tuesday, November 7, 2028, under 2 U.S.C. section 7. Off-year 2027 dates on the [election calendar](/calendar/) are state elections. They do not refill the 435 House seats. For the other chamber, see [how the Senate majority works](/learn/senate-majority/). To look up a current member, use [representatives by state](/representatives/).",
     ]),
     faqs: [
       {
-        question: "Who controls the House after the 2026 midterms?",
+        question: "How many seats are a House majority?",
         answer:
-          "The party that holds a majority of voting seats when the new House organizes in January 2027. If all 435 seats are filled, that majority is 218. The count is the sum of district winners as each state certifies them, not a share of the national popular vote. Map the Midterms does not call races itself; its race guides hub at mapthemidterms.com/races/ lists Associated Press calls and links each state’s official results.",
+          "218 of 435 voting seats, if every seat is filled. Vacancies can change how many votes are needed among members who have been sworn. The Clerk of the House is the authority on membership.",
       },
       {
-        question: "Is 218 always enough to control the House?",
+        question: "Who won the House in 2026?",
         answer:
-          "218 is a majority of 435 voting seats if every seat is filled. Vacancies can change how many votes are needed for a majority of members who have been sworn. The Clerk of the House is the authority on membership.",
+          "Associated Press calls stored on this site show 257 Democratic winners and 171 Republican winners, with seven seats uncalled or in a runoff in the November 2026 file. Those calls are not certificates. Each state certifies its own contests.",
       },
       {
-        question: "Does the national popular vote pick the House majority?",
+        question: "When is the next House election?",
         answer:
-          "No. Each district elects its own representative. One party can receive more votes nationwide and still win fewer seats, or the reverse. This site does not convert a national poll into a seat count.",
+          "Tuesday, November 7, 2028. House terms are two years, so every voting seat is on that ballot. 2027 state elections do not elect the U.S. House.",
       },
     ],
-    related: ["house-districts", "senate-majority", "veto-override", "impeachment"],
+    related: ["senate-majority", "house-districts", "certification", "runoffs"],
     sources: [CONSTITUTION, HOUSE, USC_2A, FEC],
   },
   {
     slug: "senate-majority",
-    title: "How the Senate majority works",
+    title: "What is a Senate majority? 51 seats, ties, and cloture",
     description:
-      "Who controls the Senate after the 2026 midterms: why a majority is 51 of 100 seats, what a 50–50 tie means, and why ending debate is a different vote.",
-    updated: UPDATED,
+      "A Senate majority is 51 of 100 seats. A 50-50 tie uses the Vice President. See the post-2026 count and the 2028 Class 3 elections.",
+    updated: "December 21, 2026",
     paragraphs: body([
-      "The Senate has 100 seats, two from each state, without regard to population. A majority of that body is 51 if every seat is filled. The practical meaning of “majority” depends on the question. Organizing the chamber, confirming a nominee, and cutting off debate are not the same vote. The Constitution gives the Vice President a vote when the Senate is equally divided. A 50–50 Senate can therefore organize and pass measures with the Vice President’s vote. That is a rule about ties. It is not a forecast of the 2026 elections.",
-      "Ending debate is harder than passing a bill, because the Senate’s standing rules let a minority slow the floor. The often-cited 60-vote threshold is a cloture number under those rules, not a sentence in the Constitution. The Senate can change its rules. A news story that treats 60 as permanent is describing current practice, not a constitutional command. This page does not predict whether the rules will be the same in 2027. It only separates the constitutional majority from the cloture practice readers see in headlines.",
-      "Only about one-third of the seats are on a regular November ballot, because senators serve six-year terms and the chamber is divided into three classes. The class on the 2026 ballot is Class 2, the class elected in 2020, whose terms expire in January 2027. A few states also fill an unexpired term at the same election. Ohio’s 2026 ballot, for example, includes a Senate contest for a term ending January 3, 2029. That special or unexpired contest is not a second Class 2 seat. The state hub is the place to see whether a state has a Class 2 race, an unexpired term, or neither.",
-      "Control of the Senate in 2027 is the sum of seats not on the ballot and seats that are. A party can lose a seat it holds and still keep a majority, or gain a seat and still be short, depending on the rest of the map. Analysts publish ratings of individual races. When this site repeats a rating, the outlet’s name and date stay on the label. The rating is that outlet’s judgment. It is not a Map the Midterms projection, and several Toss-up labels do not add up to a seat total this site is willing to print.",
-      "Election night does not swear in senators. A state certifies its canvass, and the new Congress is seated in January. A runoff, where state law requires one, can move a state’s final word weeks past November 3. Ranked-choice tabulation, where a state uses it, can also mean the first-choice totals on election night are not the last count. Those procedures are state law. They are not a national delay.",
+      "The Senate has 100 seats, two from each state. A majority is 51 if every seat is filled. Organizing the chamber, confirming a nominee, and cutting off debate are not the same vote. The Constitution gives the Vice President a vote when the Senate is equally divided. A 50-50 Senate can organize with that tie-breaking vote. The often-cited 60-vote figure is cloture under Senate rules, not a sentence in the Constitution.",
+      "Only about one-third of the seats are on a regular November ballot. Class 2 was on the November 3, 2026 ballot. Those terms expire in January 2027. Class 1 was on the 2024 ballot. Class 3 is next, on November 7, 2028. An unexpired term is a different contest. Ohio's 2026 ballot included a Senate contest for a term ending January 3, 2029. Read the term date before treating two Senate lines as the same office. The class system is explained on [Senate classes](/learn/senate-classes/).",
+      "This site stores the senators listed for each state and the Associated Press call for each 2026 Senate contest. Adding the holdover seats to those AP calls produces 54 Democratic seats, 44 Republican seats, and 2 independent seats. That arithmetic uses the Senate roster stored here and the AP calls in the November 2026 winners file. It is not a Senate certificate and not a claim about caucus alignment. Confirm current membership on the Senate's own list. State hubs and [representative pages](/representatives/) name the senators for each state.",
+      "A party needs 51 seats to organize without a tie, or 50 seats plus the Vice President if the chamber is equally divided. Ending debate on most legislation still depends on cloture under the rules then in force. Election night does not swear in senators. A state certifies its canvass, and the new Congress is seated in January. Ranked-choice tabulation or a runoff, where state law requires one, can move a state's final word past November.",
+      "The next regular Senate elections are on November 7, 2028, when Class 3 seats are on the ballot. 2027 is an off year for the regular federal calendar. Kentucky, Mississippi, Virginia, New Jersey, and Louisiana have 2027 state dates on the [election calendar](/calendar/). For the House count, see [how the House majority works](/learn/house-majority/).",
     ]),
     faqs: [
       {
-        question: "Does the Vice President always vote in the Senate?",
+        question: "How many seats are a Senate majority?",
         answer:
-          "No. The Constitution gives the Vice President a vote only when the Senate is equally divided. If the chamber is not tied, the Vice President does not cast a deciding vote.",
+          "51 of 100 if every seat is filled. If the Senate is tied 50-50, the Vice President can break the tie. Cloture, often discussed as 60 votes, is a separate Senate rule.",
       },
       {
-        question: "Are 60 votes required to pass a bill?",
+        question: "What is the Senate count after the 2026 elections?",
         answer:
-          "A simple majority can pass many questions if debate has ended. The 60-vote figure readers see is the Senate’s cloture practice for ending debate under its rules. It is not written into the Constitution as the price of every bill.",
+          "Using the holdover senators stored on this site and the Associated Press calls for the 2026 Senate contests, the count is 54 Democratic, 44 Republican, and 2 independent seats. Those AP calls are not certificates. Confirm membership with the Senate and each state's certified results.",
       },
       {
-        question: "Who controls the Senate after the 2026 midterms?",
+        question: "Which Senate class is on the 2028 ballot?",
         answer:
-          "The party that holds at least 51 seats when the new Congress meets in January 2027, or 50 seats plus the Vice President’s tie-breaking vote, organizes the chamber. That count adds the seats not on the 2026 ballot to the winners of the 2026 contests, as each state certifies them. Map the Midterms does not call races itself; its race guides hub at mapthemidterms.com/races/ links each state’s official results and names the outlet behind any race call it repeats.",
+          "Class 3. Those seats were last elected in 2022. The regular federal general election is Tuesday, November 7, 2028.",
       },
     ],
-    related: ["senate-classes", "house-majority", "veto-override", "impeachment"],
-    sources: [CONSTITUTION, SENATE_TERMS, HOUSE],
+    related: ["senate-classes", "house-majority", "certification", "runoffs"],
+    sources: [CONSTITUTION, SENATE_TERMS, HOUSE, FEC],
   },
   {
     slug: "senate-classes",
-    title: "Senate classes, and why only one-third of the seats are up",
+    title: "Senate classes: why only one-third of seats are up",
     description:
-      "How the three Senate classes work, why Class 2 is on the 2026 ballot, and how an unexpired term differs.",
-    updated: UPDATED,
+      "Senate classes explained: Class 2 was on the 2026 ballot, Class 3 is on November 7, 2028, and an unexpired term is a different contest.",
+    updated: "December 21, 2026",
     paragraphs: body([
-      "The Constitution requires the Senate to be divided into three classes so that the whole chamber is never on the ballot at once. Senators serve six years. Every two years, one class — about a third of the seats — faces the voters. The Senate’s own terms-of-service page states that rule in plain language. The point is continuity: two classes remain in office while one class is elected.",
-      "Class 2 is the class on the regular 2026 ballot. Those senators were last elected in 2020, and their terms expire in January 2027. Class 1 was on the 2024 ballot. Class 3 comes up in 2028. A state hub on this site says whether that state has a Class 2 seat in 2026. Several states do not. Their voters still elect a House delegation, and many elect governors or other statewide offices, but they are not choosing a senator for a new six-year term.",
-      "An unexpired term is a different contest. If a senator leaves early, state law decides whether a temporary appointee serves and when voters fill the remainder. The remainder might end in 2027, 2029, or another January, depending on which class the seat belongs to. Ohio’s official ballots for November 3, 2026 include a Senate contest for an unexpired term ending January 3, 2029. That date is the clue that the seat is not the ordinary Class 2 term. Read the term date on the state’s candidate list before treating two Senate lines as the same office.",
-      "Winning a Class 2 seat in November 2026 does not by itself decide which party organizes the Senate. Seats in the other two classes stay put. A party that already holds most of those seats can lose a Class 2 race and remain in the majority, or win one and still be short. Ratings of single races, including any Cook Political Report label this site cites on a guide, describe that race only. Adding the labels into a national total would be a model. This site does not build one.",
-      "The class system also explains why Senate turnout patterns and House turnout patterns are not interchangeable. A voter in a state with no Senate race still has a House ballot. A voter in a state with a Senate race is choosing a six-year office and, separately, a two-year House seat. Past margins for the last Class 2 election are the 2020 canvass in that state, published by the state and compiled for federal offices by the Federal Election Commission. A 2020 margin is a record of that canvass. It is not a prediction for 2026, and this library does not paste a percentage it has not taken from the canvass it cites.",
+      "The Constitution divides the Senate into three classes so the whole chamber is never on the ballot at once. Senators serve six years. Every two years, one class faces the voters. Two classes stay in office. The Senate's terms-of-service page states that rule in plain language.",
+      "Class 2 was the class on the regular November 3, 2026 ballot. Those senators were last elected in 2020, and the winners' terms run to January 2033 if they serve a full six years. The outgoing Class 2 terms expired in January 2027. Class 1 was on the 2024 ballot and comes up again in 2030. Class 3 was on the 2022 ballot and comes up next on November 7, 2028. A state hub on this site says whether that state had a Class 2 seat in 2026.",
+      "An unexpired term is a different contest. If a senator leaves early, state law decides whether a temporary appointee serves and when voters fill the remainder. Ohio's November 3, 2026 ballots included a Senate contest for an unexpired term ending January 3, 2029. That date is the clue that the seat was not the ordinary Class 2 term. Read the term date on the state's candidate list before treating two Senate lines as the same office.",
+      "Winning a Class 2 seat in 2026 did not by itself decide the Senate. Seats in the other two classes stayed put. The [Senate majority](/learn/senate-majority/) page adds those holdover seats to the Associated Press calls stored for 2026. That count is a reading of stored calls, not a certificate.",
+      "The next class election is the 2028 general election. 2027 state elections in Kentucky, Mississippi, Virginia, New Jersey, and Louisiana do not elect a regular Senate class. Those dates are on the [election calendar](/calendar/). House seats, unlike Senate classes, are all on the ballot every two years. See [how the House majority works](/learn/house-majority/).",
     ]),
     faqs: [
       {
-        question: "Which Senate class is on the ballot in 2026?",
+        question: "Which Senate class was on the 2026 ballot?",
         answer:
-          "Class 2. Those terms expire in January 2027. The Senate’s terms-of-service page describes the three-class system. A state hub on this site says whether that state has a Class 2 contest.",
+          "Class 2. Those outgoing terms expired in January 2027. Class 3 is the next regular class, on the November 7, 2028 ballot.",
       },
       {
-        question: "Why would a state show a Senate race that is not Class 2?",
+        question: "Why would a state show a Senate race that is not the regular class?",
         answer:
-          "Some ballots fill an unexpired term. The end date on the official candidate list identifies the term. It can differ from the January 2027 date on a regular Class 2 seat.",
+          "Some ballots fill an unexpired term. The end date on the official candidate list identifies the term. It can differ from the January date on a regular class seat.",
       },
     ],
-    related: ["senate-majority", "what-is-a-midterm", "turnout", "reading-polls"],
+    related: ["senate-majority", "house-majority", "what-is-a-midterm", "certification"],
     sources: [SENATE_TERMS, CONSTITUTION, FEC],
   },
   {
     slug: "runoffs",
-    title: "Runoffs, open primaries, and ranked-choice finals",
+    title: "Runoffs and ranked-choice finals after Election Day",
     description:
-      "When a November plurality is not the last count: majority runoffs, Louisiana’s open primary, and ranked-choice tabulation.",
-    updated: UPDATED,
+      "When a November plurality is not the last count: majority runoffs, Louisiana contests, and ranked-choice tabulation after 2026.",
+    updated: "December 21, 2026",
     paragraphs: body([
-      "Most states award a general-election office to the candidate with the most votes, even if that total is under 50 percent. A few states do not stop there. The rule is in state law, and it can differ by office inside the same state. A national results page that treats every contest as “final on election night” will misread those ballots. This site does not call a winner in either case.",
-      "Georgia can require a runoff when no candidate reaches a majority. The Secretary of State publishes the calendar if a runoff is ordered. The June 16, 2026 Republican primary runoff for U.S. Senate, which the Secretary’s official results report on the Georgia race guide, is a primary runoff, not a model of what November will do. A general-election runoff, if one is required, is a later election with its own deadlines. Readers should use the Secretary’s calendar rather than assume the primary dates repeat.",
-      "Louisiana’s secretary of state distinguishes an open primary from a general election, and the distinction is by office. This site’s Louisiana hub, citing the state’s 2026 quick facts, says the U.S. Senate contest is a general election and U.S. House contests are an open primary. In an open primary, a candidate who does not reach the share state law requires can face a later runoff. Do not apply the House rule to the Senate line, or the reverse, without reading the office heading.",
-      "Ranked-choice tabulation is a different mechanism. Voters mark candidates in order. If no one has a majority of continuing ballots, the last-place candidate is eliminated and those ballots move to the next choice. Alaska’s Division of Elections says ranked-choice voting applies to the 2026 U.S. Senate and governor contests cited on this site’s Alaska guides. First-choice totals on election night can therefore change when the division runs the later rounds. Maine publishes which of its offices use ranked-choice voting. Do not assume a Maine state office uses the same rule as a federal office unless the Secretary of State says so.",
-      "A runoff or a later ranked-choice round is not evidence that the first count was illegitimate. It is the counting rule the state adopted. Certification waits on that process where the statute says it must. The pages on mail ballots and on shifts after election night describe other reasons a total moves. Those reasons can stack: a state might still be accepting timely mail ballots while it also prepares a runoff calendar. Each fact needs its own source.",
+      "Most states award a general-election office to the candidate with the most votes, even if that total is under 50 percent. A few states do not stop there. The rule is in state law, and it can differ by office inside the same state. A national results page that treats every contest as final on election night will misread those ballots. This site does not call a winner.",
+      "The November 3, 2026 winners file stored on this site still marked Louisiana House Districts 5 and 6 as runoffs, and Alaska's at-large House seat as uncalled. Those labels are Associated Press status lines from that file. They are not a substitute for the Secretary of State's calendar. Georgia can require a runoff when no candidate reaches a majority. The Secretary of State publishes the calendar if a runoff is ordered. A general-election runoff is a later election with its own deadlines.",
+      "Louisiana's secretary of state distinguishes an open primary from a general election, and the distinction is by office. This site's Louisiana hub, citing the state's 2026 quick facts, says the U.S. Senate contest is a general election and U.S. House contests are an open primary. In an open primary, a candidate who does not reach the share state law requires can face a later runoff. Louisiana's 2027 calendar also lists a gubernatorial primary on October 9, 2027 and a gubernatorial general election on November 20, 2027. Those dates are on the [election calendar](/calendar/).",
+      "Ranked-choice tabulation is a different mechanism. Voters mark candidates in order. If no one has a majority of continuing ballots, the last-place candidate is eliminated and those ballots move to the next choice. Alaska's Division of Elections said ranked-choice voting applied to the 2026 U.S. Senate and governor contests cited on this site's Alaska guides. First-choice totals on election night can change when the division runs the later rounds. Maine publishes which of its offices use ranked-choice voting.",
+      "A runoff or a later ranked-choice round is not evidence that the first count was illegitimate. It is the counting rule the state adopted. Certification waits on that process where the statute says it must. See [canvass and certification](/learn/certification/) and [how recounts work](/learn/recounts/). A recount retabulates ballots already cast. A runoff is a new election.",
     ]),
     faqs: [
       {
@@ -294,16 +294,16 @@ export const LEARN_ARTICLES: LearnArticle[] = [
   },
   {
     slug: "recounts",
-    title: "How recounts work",
+    title: "How recounts work after a close election",
     description:
-      "What a recount is, who can ask for one, and why a recount is not the same thing as certification or a court contest.",
-    updated: UPDATED,
+      "A recount retabulates ballots already cast. It is not certification, not a runoff, and not a court contest. State law sets the triggers.",
+    updated: "December 21, 2026",
     paragraphs: body([
-      "A recount is another count of ballots that were already cast, to check whether the first tabulation read them correctly. It is not a new election, and it is not a license to add ballots that missed the deadline. The Election Assistance Commission describes the usual triggers: a candidate asks, a voter asks, the margin falls inside a number written in state law, or a court orders it. Which of those paths exists, what it costs, and how fast it must finish are state statutes. There is no single federal recount deadline for every office.",
+      "A recount is another count of ballots that were already cast, to check whether the first tabulation read them correctly. It is not a new election, and it is not a license to add ballots that missed the deadline. The Election Assistance Commission describes the usual triggers: a candidate asks, a voter asks, the margin falls inside a number written in state law, or a court orders it. Which of those paths exists, what it costs, and how fast it must finish are state statutes. There is no single federal recount deadline for every office. After the November 3, 2026 election, a close House or Senate margin still depends on that state's recount window and then on certification.",
       "Automatic recounts are the ones people confuse with “close.” Some states recount if the margin is inside a percentage or a raw-vote number. Others never recount unless someone asks and, often, pays. A race can be very close and produce no recount, or it can be recounted because a candidate asked even though the margin was outside the automatic band. The National Conference of State Legislatures tracks those differences because they are not intuitive. This page does not reprint all 50 statutes.",
       "The method varies. A recount might re-run paper ballots through scanners. It might be a hand inspection of every ballot. It might be a sample. The order of operations with audits also varies. An audit checks that the equipment behaved, often on a sample of ballots. A recount retabulates a contest. A state can do one, both, or neither, on the calendar its law sets. Neither process certifies a winner by itself. Certification is the official attestation that the canvass is complete.",
       "Recount totals can differ from election-night totals by a small number of ballots and still confirm the same leader. They can also change a leader when the first margin was smaller than the corrections. Both outcomes have happened in American elections. The existence of a recount is not evidence that the first count was dishonest. It is evidence that the state has a procedure for a second look. A candidate who wants a court to throw ballots out is in a contest or an election challenge, which is a lawsuit, not a recount.",
-      "Federal offices still depend on the state canvass. The House and Senate are the judges of the elections and returns of their own members, under the Constitution, but the ordinary path is the certificate the state sends. A reader waiting on a close House or Senate race should watch the state election office’s recount page and its certification deadline, not a national color map. This site will not label a recount as a win for either candidate.",
+      "Federal offices still depend on the state canvass. The House and Senate are the judges of the elections and returns of their own members, under the Constitution, but the ordinary path is the certificate the state sends. A reader waiting on a close House or Senate race should watch the state election office's recount page and its certification deadline, not a national color map. This site will not label a recount as a win for either candidate. New Jersey's 2027 general election timeline, for comparison, prints a recount-application deadline of November 20, 2027, three days after the county canvass meeting. Other states set different clocks. See [certification](/learn/certification/) and [runoffs](/learn/runoffs/).",
     ]),
     faqs: [
       {
@@ -317,21 +317,22 @@ export const LEARN_ARTICLES: LearnArticle[] = [
           "No. A recount retabulates ballots. Certification is the official statement that the results are the canvass. A state may delay certification until a recount window closes. The election office publishes that order.",
       },
     ],
-    related: ["certification", "results-shift", "electoral-count-act", "election-officials"],
+    related: ["certification", "runoffs", "results-shift", "election-officials"],
     sources: [EAC, NCSL_ELECTIONS, CONSTITUTION],
   },
   {
     slug: "certification",
-    title: "Canvass and certification",
+    title: "Canvass and certification of election results",
     description:
-      "What election officials do between unofficial election-night totals and a certified result, in the words of the process rather than a projection.",
-    updated: UPDATED,
+      "Certification is the official attestation after the canvass. Election-night totals and news calls stay unofficial until the state certifies.",
+    updated: "December 21, 2026",
     paragraphs: body([
       "Certification is the step where election officials attest that the results are a true accounting of the votes cast in that election. The U.S. Election Assistance Commission uses that definition and draws a bright line under it: results on election night are unofficial, even if a newsroom has already called the race. Only the officials the state names can certify. This website is not one of them.",
-      "The canvass is the work before that signature. Officials add every valid ballot — polling place, early, mail, military and overseas, and provisional — and they reconcile the number of ballots with the number of voters who participated. The reconciliation is how a county explains a gap between check-ins and counted ballots. A gap can be lawful, for example a voter who checked in and did not cast a ballot, or it can be a problem the canvass is designed to find. The canvass document is the place that explanation lives.",
+      "The canvass is the work before that signature. Officials add every valid ballot, including polling place, early, mail, military and overseas, and provisional ballots, and they reconcile the number of ballots with the number of voters who participated. The reconciliation is how a county explains a gap between check-ins and counted ballots. A gap can be lawful, for example a voter who checked in and did not cast a ballot, or it can be a problem the canvass is designed to find. The canvass document is the place that explanation lives.",
       "Who signs depends on the state and sometimes on the office. A county board, a single elected clerk, a secretary of state, a governor, or a legislature may have a role. Local certification and state certification are often two steps. A statewide total is not final merely because one county has finished. The state hub links the office that publishes that state’s calendar. Dates differ by weeks. A federal law does not set one certification day for every governor, senator, and representative.",
       "Audits sit beside the canvass in most states. They check that the voting equipment counted a set of ballots the way a person would. The timing and the sample are statutory. An audit is not a recount, and a recount is not a court case. All three can affect the calendar. The Commission notes, for example, that some states will not issue the state certificate until the recount window has closed. That is a deadline rule, not a hint about who is ahead.",
-      "After certification, the certificate is what other institutions use. The House and Senate receive returns for their members. Presidential electors are a separate track, with deadlines in federal law described on the Electoral Count Reform Act page. A midterm has no electoral college, but the same canvass habit matters, because the officials who certify a governor certify a presidential canvass two years later. Readers should treat a certified PDF from the election office as the result, and treat every earlier number — including numbers this site copies from an unofficial file — as provisional.",
+      "After certification, the certificate is what other institutions use. The House and Senate receive returns for their members. Presidential electors are a separate track, with deadlines in federal law described on the Electoral Count Reform Act page. The 2026 midterm had no electoral college. The same canvass habit still matters, because the officials who certify a midterm will certify a presidential canvass in 2028. Readers should treat a certified file from the election office as the result, and treat every earlier number, including numbers this site copies from an unofficial file or an Associated Press call, as provisional until that certificate exists.",
+      "As of December 2026, this site still labels results unofficial until each state certifies them. Oklahoma and Florida certification dates already recorded on some winner pages are the exception, and those pages name the certifying authority. Other contests stay unofficial on this site until a stored certification is added. The next regular federal certification cycle follows the November 7, 2028 election. 2027 state elections have their own canvass calendars. New Jersey's Division of Elections timeline, for example, prints November 17, 2027 for the county board of canvassers and December 2, 2027 for the Board of State Canvassers. See the [election calendar](/calendar/), [recounts](/learn/recounts/), and [runoffs](/learn/runoffs/).",
     ]),
     faqs: [
       {
@@ -345,7 +346,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
           "No. A projection is a news judgment. Certification is an attestation by election officials after the canvass. This site does not project winners.",
       },
     ],
-    related: ["results-shift", "recounts", "electoral-count-act", "election-officials"],
+    related: ["recounts", "runoffs", "senate-majority", "house-majority"],
     sources: [EAC, CONSTITUTION],
   },
   {
@@ -355,7 +356,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       "What the 2022 law changed about counting electoral votes, and why a midterm still has no electoral college.",
     updated: UPDATED,
     paragraphs: body([
-      "The 2026 midterms do not choose a president. There is no electoral college on November 3, 2026. The Electoral Count Reform Act still belongs in a midterm library, because the officials and the habits that certify a midterm are the ones that will certify presidential electors in 2028, and because readers meet the phrase in arguments about any close election.",
+      "The 2026 midterms did not choose a president. There was no electoral college on November 3, 2026. The Electoral Count Reform Act still belongs in a midterm library, because the officials and the habits that certify a midterm are the ones that will certify presidential electors in 2028, and because readers meet the phrase in arguments about any close election.",
       "Congress counts the electoral votes in January after a presidential election. The statute that governs that session is 3 U.S.C. § 15. In 2022, Congress rewrote key parts of the old Electoral Count Act of 1887. The vehicle was the Electoral Count Reform and Presidential Transition Improvement Act, a title of a larger bill enacted that December. The reform is often called the Electoral Count Reform Act, or ECRA. The U.S. Code section is the text to read. A commentary is not a substitute.",
       "The reform was aimed at ambiguity. It identifies the governor, unless a state constitution or statute names another official, as the person who issues the certificate of ascertainment naming the electors. It sets a deadline for that certificate. It raises the number of members of Congress who must object before an objection is heard. It says the vice president’s role in the joint session is ministerial. Those are structural rules about papers and about the January session. They do not decide which slate of electors a state sends. Voters and state law decide the slate. The certificate reports it.",
       "Nothing in that statute turns a midterm race into a presidential race. A senator elected in 2026 may be in office for the January 2029 count of 2028 electoral votes. That is a calendar fact about six-year terms. It is not a reason to read a 2026 Senate poll as a forecast of the next presidential election. This site does not make that leap.",
@@ -408,25 +409,25 @@ export const LEARN_ARTICLES: LearnArticle[] = [
     slug: "what-is-a-midterm",
     title: "What a midterm election is",
     description:
-      "What voters are choosing on November 3, 2026, and what a midterm does not decide.",
-    updated: UPDATED,
+      "A midterm is the congressional election in the middle of a presidential term. The 2026 midterm was November 3. The next is 2030.",
+    updated: "December 21, 2026",
     paragraphs: body([
-      "A midterm is the general election in the middle of a presidential term. Election Day for the 2026 U.S. midterms is Tuesday, November 3, 2026. The date is set by federal law for the election of members of Congress: the Tuesday after the first Monday in November. States use that day for many of their own offices. They do not have to. A state can hold a gubernatorial election in an odd year. Most do not. The state hub says what that state actually placed on the November 3 ballot.",
-      "Voters are choosing a new U.S. House. All 435 voting seats have two-year terms, so all of them are up. They are choosing about one-third of the U.S. Senate, Class 2, plus any unexpired Senate terms a state scheduled for the same day. They are not choosing a president or vice president. There is no national popular vote for “the midterms.” There are thousands of separate contests, each with its own rules and its own certificate.",
-      "State offices on the same ballot vary. Many states elect governors in midterm years. Some elect them in presidential years. A few elect almost no statewide executive in 2026 and still elect a legislature, judges, or a single row officer. Ballot measures, retention elections for judges, and local offices fill the rest of the card. Treating “the midterm” as one horse race — a single number for control of Washington — hides those choices. Control of the House and control of the Senate are themselves two different counts, explained in the majority pages.",
-      "The word “midterm” sometimes carries a theory about turnout: that the president’s party loses seats, or that fewer people vote than in a presidential year. Those are descriptions of some past elections, not a law. The Census Bureau measures reported turnout in a survey. States measure ballots in a canvass. Both can show a gap between presidential-year and midterm-year participation, and both can show exceptions. This site does not turn that history into a 2026 seat forecast.",
-      "What a reader can do with a midterm page is narrower and more useful. Find the offices on the state ballot. Read the candidate list the election office published. Read any poll this site has cited as one survey. Use the state’s calendar for registration and mail ballots. Ignore any sentence, including a sentence on social media, that announces a winner before the canvass. This site will not be the one that announces it.",
+      "A midterm is the general election in the middle of a presidential term. The 2026 U.S. midterms were held on Tuesday, November 3, 2026. The date is set by federal law for the election of members of Congress: the Tuesday after the first Monday in November. States use that day for many of their own offices. They do not have to. A state can hold a gubernatorial election in an odd year. Kentucky, Mississippi, and Louisiana do that in 2027. The state hub says what that state placed on the November 3, 2026 ballot.",
+      "In 2026, voters chose a new U.S. House. All 435 voting seats have two-year terms, so all of them were up. They also chose about one-third of the U.S. Senate, Class 2, plus any unexpired Senate terms a state scheduled for the same day. They did not choose a president or vice president. There is no national popular vote for the midterms. There are thousands of separate contests, each with its own rules and its own certificate.",
+      "State offices on the same ballot vary. Many states elect governors in midterm years. Some elect them in presidential years. A few elect almost no statewide executive in a midterm year and still elect a legislature, judges, or a single row officer. Ballot measures, retention elections for judges, and local offices fill the rest of the card. Control of the House and control of the Senate are two different counts, explained in the majority pages.",
+      "The word midterm sometimes carries a theory about turnout: that the president's party loses seats, or that fewer people vote than in a presidential year. Those are descriptions of some past elections, not a law. The Census Bureau measures reported turnout in a survey. States measure ballots in a canvass. This site does not turn that history into a seat forecast.",
+      "The next regular federal general election is Tuesday, November 7, 2028, a presidential year, not a midterm. The next midterm after 2026 is in 2030. Off-year 2027 dates are on the election calendar. For 2026 calls stored on this site, use the race guides hub and each state's official results.",
     ]),
     faqs: [
       {
-        question: "Is a president on the 2026 ballot?",
+        question: "Was a president on the 2026 ballot?",
         answer:
-          "No. November 3, 2026 is a midterm. Voters elect the U.S. House, about one-third of the Senate, and the state and local offices on their ballots. The next presidential election is a later cycle.",
+          "No. November 3, 2026 was a midterm. Voters elected the U.S. House, about one-third of the Senate, and the state and local offices on their ballots. The next presidential election is November 7, 2028.",
       },
       {
-        question: "Do all states elect a governor in 2026?",
+        question: "Do all states elect a governor in a midterm year?",
         answer:
-          "No. Many do. Some elect governors in presidential years or in odd years. The state hub lists the statewide offices that state’s election office placed on the November 3, 2026 ballot.",
+          "No. Many do. Some elect governors in presidential years or in odd years. The state hub lists the statewide offices that state's election office placed on the November 3, 2026 ballot.",
       },
     ],
     related: ["house-majority", "senate-classes", "turnout", "ballot-measures"],

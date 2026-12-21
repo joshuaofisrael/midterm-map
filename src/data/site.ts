@@ -7,9 +7,9 @@ function publicSiteUrl(): string {
 
 export const SITE = {
   name: "Map the Midterms",
-  tagline: "A voter information utility for the 2026 U.S. midterms",
+  tagline: "Certified 2026 results, representative lookups, and the 2027-2028 election calendar",
   description:
-    "2026 midterm election results for House, Senate and governor races, with links to official state results and sourced race guides. Not an official election site.",
+    "Certified and called 2026 election results, representative lookups, voter guides, and the 2027-2028 election calendar. Not an official election site.",
   url: publicSiteUrl(),
   electionDayLabel: "Tuesday, November 3, 2026",
   electionDayIso: "2026-11-03",

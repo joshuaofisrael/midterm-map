@@ -20,7 +20,7 @@ const sourceSerif = Source_Serif_4({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} · 2026 midterm election results & voter information`,
+    default: `${SITE.name} · 2026 results, lookups, and 2027-2028 election dates`,
     template: `%s · ${SITE.name}`,
   },
   description: SITE.description,
@@ -31,7 +31,9 @@ export const metadata: Metadata = {
   keywords: [
     "Map the Midterms",
     "2026 midterms",
-    "Election Day November 3 2026",
+    "2026 election results",
+    "2027 election dates",
+    "2028 election day",
     "sample ballot",
     "race ratings",
     "election results",
@@ -41,7 +43,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: SITE.name,
-    title: `${SITE.name} · 2026 midterm election results & voter information`,
+    title: `${SITE.name} · 2026 results, lookups, and 2027-2028 election dates`,
     description: SITE.description,
     url: `${SITE.url}/`,
     images: [

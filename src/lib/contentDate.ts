@@ -188,7 +188,7 @@ export function contentUpdatedLabelForPath(path: string): string | null {
 
   if (clean === "/learn") return ESSAY_UPDATED;
   if (clean.startsWith("/learn/")) {
-    return getLearnArticle(clean.slice("/learn/".length)) ? ESSAY_UPDATED : null;
+    return getLearnArticle(clean.slice("/learn/".length))?.updated ?? null;
   }
   if (clean === "/about") return ESSAY_UPDATED;
   if (clean === "/election-night-tv") return "October 31, 2026";

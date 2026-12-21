@@ -28,6 +28,9 @@ const RELATED = [
   { href: "/races/#cycle-2026", label: "2026 calls" },
   { href: "/voting-deadlines", label: "2026 voting deadlines" },
   { href: "/learn", label: "Explainers" },
+  { href: "/learn/senate-majority", label: "Senate majority" },
+  { href: "/representatives", label: "Representatives" },
+  { href: "/ballot", label: "Ballot lookup" },
   { href: "/races", label: "Race guides" },
 ];
 
@@ -46,13 +49,36 @@ export default function ElectionCalendarPage() {
       <PageHeader
         eyebrow="Election calendar"
         title={CALENDAR_TITLE}
-        lede="Specials, 2027 off-year elections, and the 2028 federal general election. Each dated line is tied to a state election office, a statute, or the FEC. A contest without a posted date is marked not yet announced."
+        lede="November 2, 2027 is the off-year election day printed for Kentucky, Mississippi, Virginia, and New Jersey. The next federal general election is November 7, 2028. Each dated line is tied to a state election office, a statute, or the FEC."
       />
       <ContentTrust updated={contentUpdatedLabel("/calendar")} pagePath="/calendar" />
       <OfficialNotice compact />
+      <section className="rounded-xl border-2 border-navy bg-paper-card p-5 shadow-card">
+        <h2 className="font-serif text-2xl font-semibold">Direct answer</h2>
+        <p className="mt-3 leading-7">
+          There is no regular federal general election in 2027. Tuesday, November 2, 2027 is the
+          November election day on the official calendars of Kentucky, Mississippi, Virginia, and
+          New Jersey. Kentucky and Mississippi elect governors and other statewide officers that
+          day. Virginia elects the Senate of Virginia and the House of Delegates. New Jersey&apos;s
+          Division of Elections prints November 2, 2027 as its general election. Louisiana&apos;s
+          gubernatorial general election is listed for Saturday, November 20, 2027. The next
+          regular federal general election is Tuesday, November 7, 2028.
+        </p>
+        <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
+          <li><Link className="font-medium text-navy hover:underline" href="/states/KY">Kentucky election hub</Link></li>
+          <li><Link className="font-medium text-navy hover:underline" href="/states/MS">Mississippi election hub</Link></li>
+          <li><Link className="font-medium text-navy hover:underline" href="/states/VA">Virginia election hub</Link></li>
+          <li><Link className="font-medium text-navy hover:underline" href="/states/NJ">New Jersey election hub</Link></li>
+          <li><Link className="font-medium text-navy hover:underline" href="/states/LA">Louisiana election hub</Link></li>
+          <li><Link className="font-medium text-navy hover:underline" href="/learn/senate-classes">Senate classes and the 2028 ballot</Link></li>
+          <li><Link className="font-medium text-navy hover:underline" href="/learn/house-majority">How the House majority works</Link></li>
+          <li><Link className="font-medium text-navy hover:underline" href="/representatives">Find your representatives</Link></li>
+        </ul>
+      </section>
       <div className="max-w-3xl space-y-3 text-sm leading-6 text-ink-muted">
         <p>
-          Sources were read on {CALENDAR_CHECKED_ON}. A regular federal general election falls in
+          Sources were read on {CALENDAR_CHECKED_ON}, including the New Jersey Division of Elections
+          2027 general election timeline issued December 4, 2026. A regular federal general election falls in
           even-numbered years under{" "}
           <a className="font-medium text-navy hover:underline" href="https://www.govinfo.gov/content/pkg/USCODE-2023-title2/html/USCODE-2023-title2-chap1-sec7.htm" rel="noopener noreferrer">
             2 U.S.C. § 7

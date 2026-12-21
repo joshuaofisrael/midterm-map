@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { countySlug, placeDisplayName, placeIsStandalone, placeTargetPath, redirectSlugTargets, type VariantPlace } from "../src/lib/placeNames.ts";
-import { cityIsIndexable, thinZeroRedirectTarget } from "../src/lib/cityIndexable.ts";
+import { cityIsServed, thinZeroRedirectTarget } from "../src/lib/cityIndexable.ts";
 import {
   PRUNED_PAGE_COUNT,
   isPrunedCity,
@@ -95,7 +95,7 @@ for (const file of fs.readdirSync(path.join(root, "src/data/places"))) {
   const countyNames = new Map<string, string>();
   for (const place of places) {
     for (const county of place.counties) countyNames.set(countySlug(county), county);
-    if (placeIsStandalone(place) && !isPrunedCity(code, place.slug) && !cityIsIndexable(code, place)) {
+    if (placeIsStandalone(place) && !isPrunedCity(code, place.slug) && !cityIsServed(code, place)) {
       const target = stateCitiesPath(code);
       writeStub(
         path.join(outDir, "cities", code, place.slug),

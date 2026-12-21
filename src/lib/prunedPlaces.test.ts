@@ -68,27 +68,33 @@ test("every pruned URL is a real page that the sitemap lists today, and kept pag
   assert.equal(searchPlaceHref("NY", "new-york-city", "/cities/NY/new-york-city/"), "/cities/NY/new-york-city/");
 });
 
-test("thin places with impressions stay indexable and zero-impression templates redirect", () => {
+test("click-receiving and locally sourced city pages stay indexable", () => {
   const nyc = placeBySlug("NY", "new-york-city");
   assert.ok(nyc);
   assert.equal(cityIsIndexable("NY", nyc), true);
   assert.equal(thinZeroRedirectTarget("/cities/NY/new-york-city/"), null);
+  const masontown = placeBySlug("PA", "masontown-borough");
+  assert.ok(masontown);
+  assert.equal(cityIsIndexable("PA", masontown), true);
+  const middletown = placeBySlug("IA", "middletown-city");
+  assert.ok(middletown);
+  assert.equal(cityIsIndexable("IA", middletown), true);
   const visitedThin = placeBySlug("FL", "university-cdp-73172");
   assert.ok(visitedThin);
   assert.equal(cityIsThin("FL", visitedThin), true);
-  assert.equal(cityIsIndexable("FL", visitedThin), true);
   let thinZero = 0;
   for (const state of placeStates()) {
     for (const place of placesForState(state.code)) {
       if (!placeIsStandalone(place) || isPrunedCity(state.code, place.slug)) continue;
-      if (cityIsIndexable(state.code, place)) continue;
-      assert.equal(cityIsThin(state.code, place), true);
-      assert.equal(thinZeroRedirectTarget(`/cities/${state.code}/${place.slug}/`), `/cities/${state.code}/`);
-      thinZero += 1;
-      if (thinZero > 3) break;
+      if (thinZeroRedirectTarget(`/cities/${state.code}/${place.slug}/`)) {
+        assert.equal(cityIsIndexable(state.code, place), false);
+        thinZero += 1;
+        if (thinZero > 3) break;
+      }
     }
     if (thinZero > 3) break;
   }
   assert.ok(thinZero > 0);
-  assert.ok(countIndexableCities() > 16000);
+  assert.ok(countIndexableCities() > 1000);
+  assert.ok(countIndexableCities() < 16000);
 });

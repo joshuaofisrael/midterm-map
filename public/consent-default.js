@@ -1,8 +1,8 @@
 /* Consent Mode v2 default. Loaded synchronously at the start of <head>
    on every page, before /consent.js. analytics_storage starts denied.
-   Advertising storage starts denied on every page: this site does not
-   show ads and does not use advertising cookies. public/consent.js
-   updates analytics_storage only after the visitor clicks Accept. */
+   Advertising storage starts denied on every page. Indexable pages may
+   load Google AdSense. public/consent.js updates analytics_storage only
+   after the visitor clicks Accept. */
 (function () {
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };

@@ -9,11 +9,12 @@ import { LEGAL } from "@/data/legalEntity";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/metadata";
 import { FORMSUBMIT_PRIVACY, FORMSUBMIT_URL } from "@/data/contact";
 import { CookieChoicesButton, GA_MEASUREMENT_ID } from "@/components/GoogleAnalytics";
+import { GOOGLE_ADS_POLICIES_URL } from "@/lib/adsense";
 
 export const metadata = pageMetadata({
   title: "Privacy Policy",
   description:
-    `Privacy for ${SITE.name}: no accounts, no ads, and no advertising cookies. Cookieless Cloudflare Web Analytics. Google Analytics only with consent.`,
+    `Privacy for ${SITE.name}: no accounts, Google AdSense ads, ads.txt, cookieless Cloudflare Web Analytics, and Google Analytics only with consent.`,
   path: "/privacy",
 });
 
@@ -58,8 +59,8 @@ export default function PrivacyPage() {
           This policy explains what information is involved when you visit {SITE.name} (
           {SITE.url}). The site is operated by {LEGAL.legalName}, a {LEGAL.entityType} based in{" "}
           {LEGAL.location} (“we,” “us”). {SITE.name} is a static informational website. It has no
-          user accounts and no comments. It does not show ads and does not use advertising
-          cookies (see “Advertising” below).
+          user accounts and no comments. It loads Google AdSense on indexable pages, which may
+          serve ads and use cookies (see “Advertising” below).
           {" "}
           It offers an optional “Get election-night updates” form.
           {affiliates ? " Some pages contain disclosed affiliate links." : " It has no affiliate links."}
@@ -96,7 +97,7 @@ export default function PrivacyPage() {
             described below.
           </li>
           <li>
-            Advertising: the site does not show ads and does not use advertising cookies.
+            Advertising: Google AdSense may serve ads and use cookies on indexable pages.
           </li>
           <li>Hosting: security logs kept by GitHub Pages.</li>
           <li>Messages you choose to send us by email or through the contact form (delivered by FormSubmit).</li>
@@ -107,8 +108,8 @@ export default function PrivacyPage() {
           </li>
         </ul>
         <p>
-          The contact form is processed by FormSubmit, which emails your message to us. The site
-          does not show ads and does not use advertising cookies; see “Advertising” below.
+          The contact form is processed by FormSubmit, which emails your message to us. Google AdSense
+          may serve ads and use cookies on indexable pages; see “Advertising” below.
         </p>
 
         <h2>Summary</h2>
@@ -130,8 +131,8 @@ export default function PrivacyPage() {
           </li>
           <li>Our host, GitHub Pages, logs visitor IP addresses for security purposes.</li>
           <li>
-            We do not sell personal information. We do not show ads and do not use advertising
-            cookies. We do not use information we collect ourselves for targeted advertising.
+            We do not sell personal information. Google AdSense may use cookies to serve ads,
+            including ads Google personalizes, as described under Advertising.
           </li>
           <li>
             We also use Google Analytics, but only after a grant: when you click Accept. The Google
@@ -213,10 +214,9 @@ export default function PrivacyPage() {
           address, which does not contain the ZIP.
         </p>
         <p>
-          The consent and analytics scripts described below run inside the page. This site does
-          not pass the ZIP to them, and it does not load an advertising script. In a test on
-          October 30, 2026, after both lookups no request to Google or Cloudflare contained the
-          five-digit ZIP. The site does not use advertising cookies.
+          The consent, analytics, and advertising scripts described below run inside the page.
+          This site does not pass the ZIP to them. In a test on October 30, 2026, after both
+          lookups no request to Google or Cloudflare contained the five-digit ZIP.
         </p>
 
         <h2>Analytics: Cloudflare Web Analytics</h2>
@@ -242,7 +242,7 @@ export default function PrivacyPage() {
           that tag starts denied. The Google Analytics script is not on the page until there is a
           grant. That grant is this site’s consent script: when you first visit, a banner asks
           whether you accept analytics cookies, and the script loads only if you click Accept.
-          The site does not show ads and does not use advertising cookies.
+          Google AdSense may serve ads on indexable pages. Pages marked noindex do not load the AdSense script.
         </p>
         <ul>
           <li>
@@ -356,17 +356,23 @@ export default function PrivacyPage() {
 
         <h2 id="advertising">Advertising</h2>
         <p>
-          {SITE.name} does not show ads and does not use advertising cookies. No advertising script
-          is loaded. We do not let another company set or read a cookie in order to advertise on
-          this site. A banner labeled Sponsored links to one of our own related sites and does not
-          set a cookie. See the <Link href="/advertising">advertising disclosure</Link>.
+          {SITE.name} loads Google AdSense on indexable pages. Google may serve ads and use cookies,
+          including personalized ads, as described in{" "}
+          <a href={GOOGLE_ADS_POLICIES_URL} rel="noopener noreferrer">
+            Google’s advertising privacy policy
+          </a>
+          . Pages marked noindex, and redirect stubs, do not load the AdSense script. The publisher
+          line is in <a href="/ads.txt">ads.txt</a>. A banner labeled Sponsored links to one of our
+          own related sites and does not set a cookie. See the{" "}
+          <Link href="/advertising">advertising disclosure</Link>.
         </p>
         <p>
-          Advertising storage in the consent default stays denied for every visitor, including
-          visitors in the European Economic Area, the United Kingdom, and Switzerland. That is
-          separate from the analytics choice: Google Analytics still loads only with a grant, as
-          described under <Link href="#google-analytics">Google Analytics</Link>. The footer{" "}
-          <CookieChoicesButton /> link reopens that analytics choice. It does not turn on ads.
+          Advertising storage in this site’s consent default stays denied for every visitor,
+          including visitors in the European Economic Area, the United Kingdom, and Switzerland,
+          until a consent update grants it. Google’s own consent message, when AdSense shows one,
+          is separate from this site’s analytics banner. Google Analytics still loads only with a
+          grant, as described under <Link href="#google-analytics">Google Analytics</Link>. The
+          footer <CookieChoicesButton /> link reopens that analytics choice.
         </p>
 
         <h2>Affiliate links</h2>
@@ -424,7 +430,7 @@ export default function PrivacyPage() {
         <p>
           We do not sell personal information, and we do not use information we collect ourselves
           for cross-context behavioral advertising (as that term is used in California law) or to
-          profile you. The site does not show ads and does not use advertising cookies. We do not
+          profile you. Google AdSense may use cookies for ads on indexable pages. We do not
           make automated decisions about you.
         </p>
 
@@ -448,9 +454,9 @@ export default function PrivacyPage() {
           personal information we process. Our legal basis is our legitimate interest in operating,
           securing, and improving a free public information website and in answering messages you
           choose to send. For Google Analytics, the legal basis is your consent. You give it by
-          clicking Accept, and you can withdraw it at any time through the Cookie choices link. The
-          site does not show ads and does not use advertising cookies, so there is no separate
-          consent for advertising cookies. Advertising storage stays denied.
+          clicking Accept, and you can withdraw it at any time through the Cookie choices link.
+          Advertising storage in this site’s default stays denied in the European Economic Area,
+          the United Kingdom, and Switzerland unless a later consent update grants it.
           {tips ? " For tips, the legal basis is processing needed to take your payment and to meet tax and accounting obligations." : ""}
           {" "}
           For election-night updates, the legal basis is your consent, which you can withdraw by
@@ -469,8 +475,8 @@ export default function PrivacyPage() {
           Depending on where you live, state law may give you the right to know what personal
           information we have about you, to correct it, to delete it, and to opt out of its sale,
           sharing for targeted advertising, or profiling. We do not sell personal information for money,
-          and we do not share it for targeted advertising. The site does not show ads and does not use
-          advertising cookies, so there is no ad-network sale or share to opt out of. The{" "}
+          and we do not share it for targeted advertising. Google AdSense may use cookies for ads.
+          The{" "}
           <CookieChoicesButton /> link controls Google Analytics only. A browser privacy signal such as
           Global Privacy Control is separate from the analytics choice stored in this browser. We will
           not treat you differently for exercising a privacy right.
