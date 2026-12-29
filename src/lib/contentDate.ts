@@ -7,6 +7,7 @@ import { getLearnArticle } from "@/data/learn/articles";
 import { localFile } from "@/data/local/load";
 import liveSources from "@/data/live-sources.json";
 import { CALENDAR_CHECKED_ON } from "@/data/electionCalendar";
+import { PRIMARIES_CHECKED_ON } from "@/data/primaries";
 import { ELECTION_DATES, electionDatesFor } from "@/data/electionDates";
 import { pollsForRace } from "@/data/polls";
 import { getRace, RACES, racesForState } from "@/data/races";
@@ -193,6 +194,7 @@ export function contentUpdatedLabelForPath(path: string): string | null {
   if (clean === "/about") return ESSAY_UPDATED;
   if (clean === "/election-night-tv") return "October 31, 2026";
   if (clean === "/calendar") return CALENDAR_CHECKED_ON;
+  if (clean === "/primaries" || clean.startsWith("/primaries/")) return PRIMARIES_CHECKED_ON;
 
   if (clean === "/") return winnersUpdatedLabel();
   if (clean === "/live") return withEssayDate(clean, [liveSourcesCheckedLabel()]);

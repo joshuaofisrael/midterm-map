@@ -1,11 +1,12 @@
 /**
  * Upcoming U.S. election dates checked on November 5, 2026, rechecked
- * November 18, 2026. A date is included only when the linked office or
+ * November 18, 2026, and rechecked December 29, 2026 for the Louisiana
+ * special legislative dates. A date is included only when the linked office or
  * statute prints it, or when the entry says the weekday is computed from a
  * cited statute and is not an announced contest. No candidate ratings.
  */
 
-export const CALENDAR_CHECKED_ON = "November 18, 2026";
+export const CALENDAR_CHECKED_ON = "December 29, 2026";
 
 export const CALENDAR_TITLE = "US election calendar 2027 and 2028";
 
@@ -63,7 +64,7 @@ const LA_DATES: CalendarSource = {
 };
 
 const LA_2027: CalendarSource = {
-  label: "Louisiana Secretary of State, 2027 elections calendar, revised October 2026 (PDF)",
+  label: "Louisiana Secretary of State, 2027 elections calendar, revised December 2026 (PDF)",
   href: "https://www.sos.la.gov/media/byfpyc5f/elections-calendar-2027.pdf",
 };
 
@@ -155,9 +156,9 @@ export const ELECTION_CALENDAR: CalendarEvent[] = [
     dateLabel: "Saturday, February 6, 2027",
     year: "2027",
     jurisdiction: "Louisiana",
-    office: "State Representative District 77 special primary",
+    office: "Special legislative primary",
     detail:
-      "The Secretary of State lists a special primary for the 77th representative district in St. Tammany Parish. Qualifying on that page is January 5-7, 2027. The 2027 calendar says its dates are subject to change by the legislature.",
+      "The Secretary of State lists February 6, 2027 as the special legislative primary for State Senate District 22 and House Districts 22, 61, 77, 94, 99, and 103. Qualifying is January 5-7, 2027. The 2027 calendar, revised December 2026, says its dates are subject to change by the legislature.",
     basis: "official-calendar",
     sources: [LA_DATES, LA_2027],
   },
@@ -167,9 +168,9 @@ export const ELECTION_CALENDAR: CalendarEvent[] = [
     dateLabel: "Saturday, March 13, 2027",
     year: "2027",
     jurisdiction: "Louisiana",
-    office: "State Representative District 77 special general",
+    office: "Special legislative general",
     detail:
-      "The Secretary of State lists a special general election for the 77th representative district in St. Tammany Parish. The 2027 calendar says its dates are subject to change by the legislature.",
+      "The Secretary of State lists March 13, 2027 as the special legislative general for the same districts as the February 6 primary. The 2027 calendar, revised December 2026, says its dates are subject to change by the legislature.",
     basis: "official-calendar",
     sources: [LA_DATES, LA_2027],
   },
@@ -277,7 +278,7 @@ export const ELECTION_CALENDAR: CalendarEvent[] = [
     jurisdiction: "Louisiana",
     office: "Gubernatorial primary",
     detail:
-      "The Secretary of State 2027 calendar, revised October 2026, lists October 9, 2027 as the gubernatorial primary. A note says that election date was advanced one week under R.S. 18:402(A). The calendar says its dates are subject to change by the legislature.",
+      "The Secretary of State 2027 calendar, revised December 2026, lists October 9, 2027 as the gubernatorial primary. A note says that election date was advanced one week under R.S. 18:402(A). The calendar says its dates are subject to change by the legislature.",
     basis: "official-calendar",
     sources: [LA_2027, LA_DATES],
   },

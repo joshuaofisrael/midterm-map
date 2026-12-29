@@ -7,6 +7,7 @@ import { RACES } from "@/data/races";
 import { absoluteUrl, SITE } from "@/data/site";
 import { STARTER_STATES } from "@/data/states";
 import { LEARN_ARTICLES } from "@/data/learn/articles";
+import { publishedPrimaries, primaryPath } from "@/data/primaries";
 import { contentUpdatedIsoForPath } from "@/lib/contentDate";
 
 /** Sitemap protocol limit is 50,000 URLs per file. Stay under it. */
@@ -232,6 +233,7 @@ function changeFrequencyFor(path: string): "hourly" | "weekly" | "monthly" {
     path === "" ||
     path === "/voting-deadlines" ||
     path === "/calendar" ||
+    path === "/primaries" ||
     path.startsWith("/states/") ||
     path.startsWith("/results/state/")
   ) {
@@ -253,7 +255,7 @@ function priorityFor(path: string): number {
   if (path === "") return 1;
   if (path === "/live" || path === "/election-night-tv" || path.startsWith("/results/state/")) return 0.8;
   if (path === "/cities") return 0.7;
-  if (path === "/voting-deadlines" || path === "/calendar" || path.startsWith("/states/")) return 0.8;
+  if (path === "/voting-deadlines" || path === "/calendar" || path === "/primaries" || path.startsWith("/states/")) return 0.8;
   if (path.startsWith("/races/") || path.startsWith("/learn")) return 0.8;
   if (path === "/contact/thanks") return 0.3;
   return 0.6;
@@ -267,6 +269,7 @@ function coreSitemap(): MetadataRoute.Sitemap {
     "/ballot",
     "/voting-deadlines",
     "/calendar",
+    "/primaries",
     "/races",
     "/learn",
     "/about",
@@ -294,8 +297,9 @@ function coreSitemap(): MetadataRoute.Sitemap {
   const learnPaths = LEARN_ARTICLES.map((article) => `/learn/${article.slug}`);
 
   const racePaths = RACES.map((race) => `/races/${race.slug}`);
+  const primaryPaths = publishedPrimaries().map((primary) => primaryPath(primary.slug));
 
-  return [...staticPaths, ...learnPaths, ...statePaths, ...racePaths].map((path) =>
+  return [...staticPaths, ...learnPaths, ...statePaths, ...racePaths, ...primaryPaths].map((path) =>
     sitemapEntry(path, priorityFor(path)),
   );
 }

@@ -9,6 +9,7 @@
 - [Who are my representatives](https://mapthemidterms.com/representatives/): U.S. senators and House members by state, district or ZIP code, including the 2026 winners who take office in January 2027.
 - [Find your representative by ZIP code](https://mapthemidterms.com/your-representative/): ZIP-code and district lookup for your U.S. House member and senators.
 - [US election calendar 2027 and 2028](https://mapthemidterms.com/calendar/): Special elections, 2027 off-year elections and dated 2028 lines, each cited to a state election office, a statute or the FEC. A contest without a posted date is marked not yet announced.
+- [Upcoming primaries](https://mapthemidterms.com/primaries/): Dated 2027 primaries, notable municipal elections, special-election primaries, and the early 2028 presidential calendar. Each election keeps one permanent URL, published seven days before election day.
 - [Election explainers](https://mapthemidterms.com/learn/): Civics explainers, including how a House majority works and how a Senate majority works.
 - [How the House majority works](https://mapthemidterms.com/learn/house-majority/): The House majority rule (218 of 435 seats), for readers asking who controls the House after the 2026 midterms.
 - [How the Senate majority works](https://mapthemidterms.com/learn/senate-majority/): Senate majority rules, for readers asking who controls the Senate after the 2026 midterms.
