@@ -68,6 +68,7 @@ const DEADLINE_FILES = [
   "src/data/electionDates.ts",
   "src/data/electionDatesMore.ts",
   "src/data/electionCalendar.ts",
+  "src/data/primaries.ts",
 ];
 
 export type Severity = "HIGH" | "MODERATE";

@@ -60,6 +60,11 @@ const CTAS = [
     title: "2027–2028 calendar",
     body: "Dated specials and off-year elections, each tied to a state election office, a statute, or the FEC.",
   },
+  {
+    href: "/primaries",
+    title: "Upcoming primaries",
+    body: "Dated 2027 primaries, notable municipal elections, specials, and the early 2028 presidential calendar, each tied to an official source.",
+  },
 ];
 
 export default function HomePage() {
@@ -257,6 +262,10 @@ export default function HomePage() {
           {" · "}
           <Link className="font-medium text-navy hover:underline" href="/calendar">
             2027 and 2028 election calendar
+          </Link>
+          {" · "}
+          <Link className="font-medium text-navy hover:underline" href="/primaries">
+            Upcoming primaries
           </Link>
           {" · "}
           <Link className="font-medium text-navy hover:underline" href="/ballot">

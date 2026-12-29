@@ -13,6 +13,7 @@ export function CrossLinks({
   const links = [
     { href: "/ballot", label: "Ballot lookup" },
     { href: "/calendar", label: "Election calendar" },
+    { href: "/primaries", label: "Upcoming primaries" },
     { href: "/races", label: "Race guides" },
     { href: "/learn", label: "Explainers" },
   ];

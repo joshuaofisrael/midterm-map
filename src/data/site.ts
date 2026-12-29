@@ -65,6 +65,7 @@ export const PRIMARY_NAV = [
   { href: "/races", label: "Races" },
   { href: "/representatives", label: "Representatives" },
   { href: "/calendar", label: "Calendar" },
+  { href: "/primaries", label: "Primaries" },
   { href: "https://mapthegeneral.com/us/en/live/", label: "Election night" },
   { href: "/learn", label: "Learn" },
 ] as const;
