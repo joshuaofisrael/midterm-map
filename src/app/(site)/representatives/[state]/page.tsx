@@ -8,6 +8,7 @@ import {
   REDRAWN_2026, REP_STATES, districtName, districtShort, electLine, raceFor, repDistrictPath, repState,
 } from "@/data/representatives2026";
 import { getState } from "@/data/states";
+import { AP_RESULTS_HELD } from "@/data/winners2026";
 import { mergedWinnerHref } from "@/lib/cycleRedirects";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/metadata";
 
@@ -41,8 +42,10 @@ export default async function RepStatePage({ params }: { params: Promise<{ state
         <h1 className="font-serif text-3xl font-semibold">{s.name} representatives in Congress</h1>
         <p className="mt-3 leading-7">
           {s.name} has two U.S. senators and {s.house.length} {s.house.length === 1 ? "at-large House seat" : "House districts"}.
-          The members listed as serving now hold office in the 119th Congress until January 3, 2027. The 2026 column shows
-          the Associated Press call for each seat on the ballot.
+          The members listed as serving now hold office in the 119th Congress until January 3, 2027. The 2026 column{" "}
+          {AP_RESULTS_HELD
+            ? "points to official state results while third-party race calls are on hold."
+            : "shows the Associated Press call for each seat on the ballot."}
           {REDRAWN_2026.has(s.code) ? ` ${s.name} used new congressional district lines in 2026, so a district's area can differ from the one its current member was elected to.` : ""}
         </p>
       </header>
@@ -55,7 +58,7 @@ export default async function RepStatePage({ params }: { params: Promise<{ state
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-line"><th className="py-2">District</th><th>Serving now</th><th>Won in 2026 (AP)</th></tr>
+              <tr className="border-b border-line"><th className="py-2">District</th><th>Serving now</th><th>{AP_RESULTS_HELD ? "2026 results" : "Won in 2026 (AP)"}</th></tr>
             </thead>
             <tbody>
               {s.house.map((h) => {

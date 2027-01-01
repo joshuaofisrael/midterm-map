@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { RepLookup } from "@/components/RepLookup";
 import { RepSources } from "@/components/RepParts";
 import { REP_STATES, repStatePath } from "@/data/representatives2026";
-import { WINNERS_2026 } from "@/data/winners2026";
+import { AP_RESULTS_HELD, WINNERS_2026 } from "@/data/winners2026";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -31,8 +31,10 @@ export default function RepresentativesHub() {
         <p className="mt-3 leading-7">
           Every state has two U.S. senators and at least one member of the House of Representatives. The 119th Congress
           serves until January 3, 2027, when the 120th Congress, elected on November 3, 2026, takes office. Each state and
-          district page below shows who serves now, from the official Senate and House Clerk lists, and who won the 2026
-          race according to Associated Press calls ({houseCalled} of 435 House races called so far).
+          district page below shows who serves now, from the official Senate and House Clerk lists
+          {AP_RESULTS_HELD
+            ? ", and links to official state results for the 2026 race (third-party race calls are on hold)."
+            : `, and who won the 2026 race according to Associated Press calls (${houseCalled} of 435 House races called so far).`}
         </p>
       </header>
       <RepLookup states={lookupStates()} />

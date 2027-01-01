@@ -87,18 +87,18 @@ export default function ResultsPage() {
       <PageHeader
         eyebrow="Results"
         title="2026 midterm election results and key races"
-        lede={`Unofficial and AP-called 2026 midterm results for Senate, House and governor races. ${SITE.name} does not call races itself and does not certify outcomes. A winner label appears only when an attributed source or the official state file marks that candidate.`}
+        lede={`${SITE.name} does not call races itself and does not certify outcomes. Race pages link to official state election-office returns. Copied third-party race calls are withheld while rights are reviewed.`}
       >
         <Byline />
         <InfoNote />
       </PageHeader>
       <div className="rounded-xl border border-line bg-paper-card p-5 text-sm leading-6">
-        <h2 className="font-serif text-xl font-semibold">Who won the 2026 elections</h2>
+        <h2 className="font-serif text-xl font-semibold">2026 election results</h2>
         <p className="mt-2">
-          The evergreen winners index lists every 2026 Senate, House and governor race called by the
-          Associated Press, with each candidate’s votes and share.{" "}
+          The evergreen results index keeps a page for every tracked 2026 Senate, House and governor
+          race with a link to that state&apos;s official returns.{" "}
           <Link className="font-medium text-navy underline" href="/results/2026/">
-            Open who won the 2026 elections
+            Open the 2026 results index
           </Link>
           .
         </p>

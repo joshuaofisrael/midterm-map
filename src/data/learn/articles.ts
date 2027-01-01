@@ -126,7 +126,7 @@ export const LEARN_ARTICLES: LearnArticle[] = [
       {
         question: "Who controls the House after the 2026 midterms?",
         answer:
-          "The party that holds a majority of voting seats when the new House organizes in January 2027. If all 435 seats are filled, that majority is 218. The count is the sum of district winners as each state certifies them, not a share of the national popular vote. Map the Midterms does not call races itself; its race guides hub at mapthemidterms.com/races/ lists Associated Press calls and links each state’s official results.",
+          "The party that holds a majority of voting seats when the new House organizes in January 2027. If all 435 seats are filled, that majority is 218. The count is the sum of district winners as each state certifies them, not a share of the national popular vote. Map the Midterms does not call races itself; its race guides hub at mapthemidterms.com/races/ links each state’s official results. Third-party race calls are withheld while rights are reviewed.",
       },
       {
         question: "Is 218 always enough to control the House?",

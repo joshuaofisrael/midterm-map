@@ -1,3 +1,4 @@
+import { stripCopiedRatingsProse } from "@/data/legalHold";
 import { RACE_FOCUS } from "./raceFocus";
 import { pollsForRace } from "@/data/polls";
 import { RACES, racesForState } from "@/data/races";
@@ -119,7 +120,7 @@ export function racePreview(race: RaceGuide): Essay {
         : `Voters comparing 2026 with the last gubernatorial canvass should open ${stateName}’s certified results. This preview does not insert a prior percentage it has not copied from that canvass. A close prior race explains why county reporting order will be watched. It does not decide this one.`;
 
   const contestLabel = district ? `${stateName} ${race.office}, ${district}` : `${stateName} ${race.office}`;
-  const focus = RACE_FOCUS[race.slug];
+  const focus = RACE_FOCUS[race.slug] ? stripCopiedRatingsProse(RACE_FOCUS[race.slug]) : undefined;
   const paragraphs = [
     `${contestLabel} is on the November 3, 2026 ballot. ${officeLearn} In plain terms, ${stake}. It is not a national scoreboard. Control of a chamber, where the office sits in one, depends on every other seat as well. This page is one contest.`,
     `The principal names on the guide are ${candidateClause(race)}. ${race.incumbentNote ? `The guide also carries this listing note: ${race.incumbentNote} ` : ""}${recordClause(race)}`,
@@ -175,7 +176,7 @@ function measureLine(summary: string): string {
 
 export function statePreview(state: StateProfile): Essay {
   const races = racesForState(state.code);
-  const focus = STATE_FOCUS[state.code];
+  const focus = (STATE_FOCUS[state.code] ?? []).map(stripCopiedRatingsProse);
   const offices = state.statewideOffices2026;
   const shown = offices.slice(0, 5);
   const rest = offices.length - shown.length;
@@ -265,7 +266,7 @@ function hubEssay(path: string, kicker: string, title: string, paragraphs: strin
     kicker,
     title,
     updated: ESSAY_UPDATED,
-    paragraphs: paragraphs.map((paragraph) => rich(paragraph)),
+    paragraphs: paragraphs.map((paragraph) => rich(stripCopiedRatingsProse(paragraph))),
     related,
     sources: [CONSTITUTION, HOUSE, SENATE, FEC, CENSUS, EAC],
   };

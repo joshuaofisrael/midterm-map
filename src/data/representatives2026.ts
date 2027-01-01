@@ -1,4 +1,5 @@
 import data from "./representatives2026.json";
+import { LEGAL_HOLD_AP_RESULTS } from "./legalHold";
 import { getRace, winnerOf, type WinnerRace } from "./winners2026";
 
 export type Member = { name: string; party: string; bioguide: string; class?: string; website?: string };
@@ -35,9 +36,10 @@ export const districtShort = (code: string, d: string) => (d === "at-large" ? `$
 
 export const raceFor = (slug: string | null): WinnerRace | undefined => (slug ? getRace(slug) : undefined);
 
-/** One line on the 2027 holder of a seat, from AP calls only. */
+/** One line on the 2027 holder of a seat. AP-derived lines are withheld during the rights hold. */
 export function electLine(race: WinnerRace | undefined): string {
   if (!race) return "Not on the 2026 ballot";
+  if (LEGAL_HOLD_AP_RESULTS) return "See official state results (third-party race call on hold)";
   const w = winnerOf(race);
   if (!w) return race.status === "runoff" ? "Heads to a runoff (AP)" : "Not yet called (AP)";
   return `${w.name} (${w.party})`;

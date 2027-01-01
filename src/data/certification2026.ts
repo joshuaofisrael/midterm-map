@@ -1,3 +1,5 @@
+import { LEGAL_HOLD_BALLOTPEDIA_CERT_DEADLINES } from "./legalHold";
+
 /**
  * State certification of 2026 general-election results.
  *
@@ -24,9 +26,12 @@ export const CERTIFIED_2026: Record<string, CertSource> = {
   },
 };
 
-const BP = { label: "Ballotpedia — Election results certification dates, 2026", href: "https://ballotpedia.org/Election_results_certification_dates,_2026" };
+const BP = {
+  label: "Ballotpedia — Election results certification dates, 2026",
+  href: "https://ballotpedia.org/Election_results_certification_dates,_2026",
+};
 
-export const CERT_DEADLINES_2026: Record<string, CertSource> = {
+const CERT_DEADLINES_ALL: Record<string, CertSource> = {
   CA: { date: "2026-12-11", ...BP },
   CO: { date: "2026-11-30", ...BP },
   FL: { date: "2026-11-17", ...BP },
@@ -44,6 +49,17 @@ export const CERT_DEADLINES_2026: Record<string, CertSource> = {
     href: "https://www.sos.wa.gov/about-office/news/2026/washington-election-officials-continue-counting-ballots-verifying-results-after-election-day",
   },
 };
+
+function isBallotpediaOnly(source: CertSource): boolean {
+  return source.href.includes("ballotpedia.org");
+}
+
+/** Public view of cert deadlines; Ballotpedia-only rows withheld while the hold is on. */
+export const CERT_DEADLINES_2026: Record<string, CertSource> = Object.fromEntries(
+  Object.entries(CERT_DEADLINES_ALL).filter(
+    ([, source]) => !(LEGAL_HOLD_BALLOTPEDIA_CERT_DEADLINES && isBallotpediaOnly(source)),
+  ),
+);
 
 export const longDate = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", dateStyle: "long" });

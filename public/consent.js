@@ -4,7 +4,11 @@
      analytics_storage denied, and advertising storage denied. This site
      does not show ads and does not use advertising cookies.
    - This banner is the analytics prompt. Accept loads gtag.js. Reject
-     and no choice do not. The choice is kept in localStorage. */
+     and no choice do not. The choice is kept in localStorage.
+   - Global Privacy Control (navigator.globalPrivacyControl) is treated as
+     Reject on load. Sec-GPC cannot be read from page JS; Playwright tests
+     set the navigator signal or the header for transport checks.
+   - page_location is sent as origin + pathname only (no query string). */
 (function () {
   var KEY = "mtm-analytics-consent";
   function read() {
@@ -15,6 +19,12 @@
   }
   function gtagSafe() {
     if (typeof window.gtag === "function") window.gtag.apply(null, arguments);
+  }
+  function gpcOn() {
+    try { return navigator.globalPrivacyControl === true; } catch (e) { return false; }
+  }
+  function cleanPageLocation() {
+    try { return location.origin + location.pathname; } catch (e) { return undefined; }
   }
   function ensureDefault() {
     if (window.__mtmConsentDefault) return;
@@ -42,10 +52,13 @@
     window.__mtmGaLoaded = true;
     window.gtag("set", "url_passthrough", false);
     window.gtag("js", new Date());
-    window.gtag("config", id, {
+    var cfg = {
       allow_google_signals: false,
       allow_ad_personalization_signals: false
-    });
+    };
+    var loc = cleanPageLocation();
+    if (loc) cfg.page_location = loc;
+    window.gtag("config", id, cfg);
     var s = document.createElement("script");
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
@@ -111,6 +124,7 @@
       '<div class="in"><p>We use Google Analytics cookies to count visits, only if you accept. ' +
       'The Google script loads only after Accept. Cloudflare Web Analytics (cookieless) runs either way. ' +
       'This site does not show ads and does not use advertising cookies. ' +
+      'A Global Privacy Control (GPC) signal is treated as Reject until you choose Accept. ' +
       '<a href="/privacy/#google-analytics">Privacy Policy</a></p>' +
       '<div class="b"><button type="button" class="acc">Accept</button>' +
       '<button type="button" class="rej">Reject</button></div></div>';
@@ -130,6 +144,15 @@
     if (ourReady) return;
     ourReady = true;
     ensureStyle();
+    if (gpcOn()) {
+      // Treat GPC as Reject on load. An explicit Accept via Cookie choices can still grant.
+      save("denied");
+      if (window.__mtmGaId) window["ga-disable-" + window.__mtmGaId] = true;
+      ensureDefault();
+      gtagSafe("consent", "update", { analytics_storage: "denied" });
+      clearGaCookies();
+      return;
+    }
     var v = read();
     if (v === "granted") loadGa();
     else if (v !== "denied") show(false);
@@ -146,6 +169,7 @@
   function recheck() {
     setTimeout(function () {
       if (document.getElementById("mtm-consent")) return;
+      if (gpcOn()) return;
       var v = read();
       if (v !== "granted" && v !== "denied") show(false);
     }, 0);

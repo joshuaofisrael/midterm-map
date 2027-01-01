@@ -1,10 +1,21 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ApResultsHeld } from "@/components/ApResultsHeld";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { EmailSignup } from "@/components/EmailSignup";
 import { JsonLd } from "@/components/JsonLd";
 import { getState } from "@/data/states";
-import { RACES_2026, getRace, nextWinner, winnerOf, winnerTitle, winnerDescription, etDate, statusLine } from "@/data/winners2026";
+import {
+  AP_RESULTS_HELD,
+  RACES_2026,
+  getRace,
+  nextWinner,
+  winnerOf,
+  winnerTitle,
+  winnerDescription,
+  etDate,
+  statusLine,
+} from "@/data/winners2026";
 import { CERTIFIED_2026, CERT_DEADLINES_2026, longDate } from "@/data/certification2026";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/metadata";
 import { repDistrictPath, repState } from "@/data/representatives2026";
@@ -18,6 +29,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const w = getRace((await params).slug);
   if (!w) return {};
+  if (AP_RESULTS_HELD) {
+    return pageMetadata({
+      title: `${w.label} 2026 results`,
+      description: `Official ${w.stateName} election-office results link for the 2026 ${w.label} race. Third-party race calls are on hold pending rights review.`,
+      path: `/results/2026/${w.slug}`,
+      index: true,
+    });
+  }
   return pageMetadata({ title: winnerTitle(w), description: winnerDescription(w), path: `/results/2026/${w.slug}`, index: true });
 }
 
@@ -49,6 +68,15 @@ export default async function WinnerPage({ params }: { params: Promise<{ slug: s
           { label: w.label },
         ]}
       />
+      {AP_RESULTS_HELD ? (
+        <>
+          <header>
+            <h1 className="font-serif text-3xl font-semibold">{w.label} 2026 results</h1>
+          </header>
+          <ApResultsHeld race={w} />
+        </>
+      ) : (
+        <>
       <header>
         <h1 className="font-serif text-3xl font-semibold">{winnerTitle(w)}</h1>
         {win ? (
@@ -128,6 +156,8 @@ export default async function WinnerPage({ params }: { params: Promise<{ slug: s
           </li>
         </ul>
       </section>
+        </>
+      )}
       <nav className="rounded-xl border border-line p-4 text-sm">
         <p>
           {hasHub ? (

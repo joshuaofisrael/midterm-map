@@ -47,8 +47,8 @@ const CTAS = [
   },
   {
     href: "/races/#cycle-2026",
-    title: "How 2026 was called",
-    body: "Associated Press calls for every 2026 Senate, House and governor race, with vote counts on the state pages that already printed them. Unofficial until each state certifies.",
+    title: "2026 results links",
+    body: "Official state election-office links for tracked 2026 Senate, House and governor races. Third-party race calls stay on hold until rights are reviewed. Unofficial until each state certifies.",
   },
   {
     href: "/voting-deadlines",
@@ -71,7 +71,7 @@ export default function HomePage() {
       <div className="space-y-14">
       <JsonLd data={faqJsonLd(HOME_FAQS)} />
       <Link href="/races/#cycle-2026" className="block rounded-xl border-2 border-navy bg-paper-card p-4 text-center font-serif text-xl font-semibold text-navy underline">
-        2026 calls, with the vote counts already on the state pages. Counts stay unofficial until states certify (results data last updated {RESULTS_UPDATED}).
+        2026 results: official state links. Third-party race calls are on hold. Counts stay unofficial until states certify (results index updated {RESULTS_UPDATED}).
       </Link>
       <section className="overflow-hidden rounded-2xl border border-navy-deep bg-navy-deep text-white shadow-card">
         <div className="grid lg:grid-cols-[1.15fr_0.85fr]">

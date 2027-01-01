@@ -1,44 +1,82 @@
 import Link from "next/link";
 import { EmailSignup } from "@/components/EmailSignup";
 import { JsonLd } from "@/components/JsonLd";
-import { RACES_2026, UNCALLED_2026, WINNERS_2026, WINNERS_FETCHED_AT, etDate, statusLine, winnerOf } from "@/data/winners2026";
+import { LegalHoldNotice } from "@/components/LegalHoldNotice";
+import { CERTIFIED_2026, longDate } from "@/data/certification2026";
+import {
+  AP_RESULTS_HELD,
+  RACES_2026,
+  UNCALLED_2026,
+  WINNERS_2026,
+  WINNERS_FETCHED_AT,
+  etDate,
+  statusLine,
+  winnerOf,
+} from "@/data/winners2026";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Who won the 2026 elections: Senate, House and governor winners",
-  description:
-    "Who won the 2026 midterms: AP-called Senate, House and governor winners with vote shares. Unofficial until certified; links to official returns.",
+  title: AP_RESULTS_HELD
+    ? "2026 election results: official state links"
+    : "Who won the 2026 elections: Senate, House and governor winners",
+  description: AP_RESULTS_HELD
+    ? "Official state election-office links for 2026 Senate, House and governor races. Third-party race calls are on hold pending rights review."
+    : "Who won the 2026 midterms: AP-called Senate, House and governor winners with vote shares. Unofficial until certified; links to official returns.",
   path: "/results/2026",
   index: true,
 });
 
-const FAQS = [
-  {
-    question: "Who won the 2026 midterms?",
-    answer:
-      "This page lists every 2026 Senate, House and governor race. Races the Associated Press has called show the winner, with each candidate's votes and share. Races AP has not called are marked not yet called, with a link to the state's official results. Vote counts stay unofficial until a state certifies them.",
-  },
-  {
-    question: "Who controls the House after the 2026 midterms?",
-    answer:
-      "A House majority is 218 of 435 seats. See How the House majority works for the seat math, then use the House races on this page for AP-called winners.",
-  },
-  {
-    question: "Who controls the Senate after the 2026 midterms?",
-    answer:
-      "Senate control depends on the 100 seats and any vacancies. See How the Senate majority works for the rules, then use the Senate races on this page for AP-called winners.",
-  },
-  {
-    question: "Are these official certified results?",
-    answer:
-      "No. Map the Midterms reports Associated Press race calls and unofficial vote counts. Official results come from each state's election office after certification. Links to official returns appear on the results hub.",
-  },
-] as const;
+const FAQS = AP_RESULTS_HELD
+  ? ([
+      {
+        question: "Who won the 2026 midterms?",
+        answer:
+          "This index keeps a page for every 2026 Senate, House and governor race tracked here, with a link to that state's official results. Copied Associated Press race calls are on hold pending rights review. Use the state election office for certified outcomes.",
+      },
+      {
+        question: "Who controls the House after the 2026 midterms?",
+        answer:
+          "A House majority is 218 of 435 seats. See How the House majority works for the seat math, then use each state's official returns for seat holders.",
+      },
+      {
+        question: "Who controls the Senate after the 2026 midterms?",
+        answer:
+          "Senate control depends on the 100 seats and any vacancies. See How the Senate majority works for the rules, then use each state's official returns for seat holders.",
+      },
+      {
+        question: "Are these official certified results?",
+        answer:
+          "No. This site does not certify results. Official results come from each state's election office after certification. Links to official returns appear on each race page.",
+      },
+    ] as const)
+  : ([
+      {
+        question: "Who won the 2026 midterms?",
+        answer:
+          "This page lists every 2026 Senate, House and governor race. Races the Associated Press has called show the winner, with each candidate's votes and share. Races AP has not called are marked not yet called, with a link to the state's official results. Vote counts stay unofficial until a state certifies them.",
+      },
+      {
+        question: "Who controls the House after the 2026 midterms?",
+        answer:
+          "A House majority is 218 of 435 seats. See How the House majority works for the seat math, then use the House races on this page for AP-called winners.",
+      },
+      {
+        question: "Who controls the Senate after the 2026 midterms?",
+        answer:
+          "Senate control depends on the 100 seats and any vacancies. See How the Senate majority works for the rules, then use the Senate races on this page for AP-called winners.",
+      },
+      {
+        question: "Are these official certified results?",
+        answer:
+          "No. Map the Midterms reports Associated Press race calls and unofficial vote counts. Official results come from each state's election office after certification. Links to official returns appear on the results hub.",
+      },
+    ] as const);
 
 export default function Winners2026Index() {
   const states = [...new Set(RACES_2026.map((w) => w.stateName))].sort();
   const count = (office: string) => WINNERS_2026.filter((w) => w.office === office).length;
   const total = (office: string) => RACES_2026.filter((w) => w.office === office).length;
+  const certifiedEntries = Object.entries(CERTIFIED_2026);
   return (
     <div className="space-y-6">
       <JsonLd
@@ -62,52 +100,111 @@ export default function Winners2026Index() {
           })),
         }}
       />
-      <h1 className="font-serif text-3xl font-semibold">Who won the 2026 elections</h1>
-      <p className="text-sm leading-6">
-        Every 2026 Senate, governor and House race. Winners are shown only for races the Associated Press has called;
-        other races are marked not yet called and link to the state&apos;s official results. Vote counts are unofficial
-        until certified. AP data last read {etDate(WINNERS_FETCHED_AT)}. For majority rules, see{" "}
-        <Link className="text-navy hover:underline" href="/learn/house-majority">
-          How the House majority works
-        </Link>{" "}
-        and{" "}
-        <Link className="text-navy hover:underline" href="/learn/senate-majority">
-          How the Senate majority works
-        </Link>
-        . The broader results hub is at{" "}
-        <Link className="text-navy hover:underline" href="/results">
-          /results/
-        </Link>
-        .
-      </p>
-      <ul className="grid gap-2 text-sm sm:grid-cols-3">
-        {(["Senate", "Governor", "House"] as const).map((o) => (
-          <li key={o} className="rounded-xl border border-line p-3">
-            <strong>{o}:</strong> {count(o)} of {total(o)} races called by AP
-          </li>
-        ))}
-      </ul>
-      {UNCALLED_2026.length ? (
-        <section aria-labelledby="not-called">
-          <h2 id="not-called" className="font-serif text-xl font-semibold">Not yet called ({UNCALLED_2026.length})</h2>
-          <ul className="mt-1 list-disc pl-5 text-sm">
-            {UNCALLED_2026.map((w) => (
-              <li key={w.slug}>
-                <Link className="text-navy hover:underline" href={`/results/2026/${w.slug}`}>{w.label}</Link>: {statusLine(w)} ·{" "}
-                <a className="text-navy underline" href={w.official.href} rel="noopener noreferrer">official results</a>
+      <h1 className="font-serif text-3xl font-semibold">
+        {AP_RESULTS_HELD ? "2026 election results" : "Who won the 2026 elections"}
+      </h1>
+      {AP_RESULTS_HELD ? (
+        <>
+          <LegalHoldNotice title="Associated Press race calls on hold">
+            <p>
+              Copied Associated Press race calls and vote tables (imported via the Guardian&apos;s
+              published AP feed; last read {etDate(WINNERS_FETCHED_AT)}) are withheld. Race pages
+              below stay live and point to official state election-office results. Recorded
+              certifications from official sources are listed when this site has them.
+            </p>
+          </LegalHoldNotice>
+          {certifiedEntries.length ? (
+            <section aria-labelledby="certified">
+              <h2 id="certified" className="font-serif text-xl font-semibold">
+                Certifications recorded from official sources
+              </h2>
+              <ul className="mt-2 list-disc pl-5 text-sm">
+                {certifiedEntries.map(([code, cert]) => (
+                  <li key={code}>
+                    {code}: certified {longDate(cert.date)} —{" "}
+                    <a className="text-navy underline" href={cert.href} rel="noopener noreferrer">
+                      {cert.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+          <ul className="grid gap-2 text-sm sm:grid-cols-3">
+            {(["Senate", "Governor", "House"] as const).map((o) => (
+              <li key={o} className="rounded-xl border border-line p-3">
+                <strong>{o}:</strong> {total(o)} races tracked (third-party calls withheld)
               </li>
             ))}
           </ul>
-        </section>
-      ) : null}
+        </>
+      ) : (
+        <>
+          <p className="text-sm leading-6">
+            Every 2026 Senate, governor and House race. Winners are shown only for races the Associated Press has called;
+            other races are marked not yet called and link to the state&apos;s official results. Vote counts are unofficial
+            until certified. AP data last read {etDate(WINNERS_FETCHED_AT)}. For majority rules, see{" "}
+            <Link className="text-navy hover:underline" href="/learn/house-majority">
+              How the House majority works
+            </Link>{" "}
+            and{" "}
+            <Link className="text-navy hover:underline" href="/learn/senate-majority">
+              How the Senate majority works
+            </Link>
+            . The broader results hub is at{" "}
+            <Link className="text-navy hover:underline" href="/results">
+              /results/
+            </Link>
+            .
+          </p>
+          <ul className="grid gap-2 text-sm sm:grid-cols-3">
+            {(["Senate", "Governor", "House"] as const).map((o) => (
+              <li key={o} className="rounded-xl border border-line p-3">
+                <strong>{o}:</strong> {count(o)} of {total(o)} races called by AP
+              </li>
+            ))}
+          </ul>
+          {UNCALLED_2026.length ? (
+            <section aria-labelledby="not-called">
+              <h2 id="not-called" className="font-serif text-xl font-semibold">
+                Not yet called ({UNCALLED_2026.length})
+              </h2>
+              <ul className="mt-1 list-disc pl-5 text-sm">
+                {UNCALLED_2026.map((w) => (
+                  <li key={w.slug}>
+                    <Link className="text-navy hover:underline" href={`/results/2026/${w.slug}`}>
+                      {w.label}
+                    </Link>
+                    : {statusLine(w)} ·{" "}
+                    <a className="text-navy underline" href={w.official.href} rel="noopener noreferrer">
+                      official results
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+        </>
+      )}
       {states.map((s) => (
         <section key={s}>
           <h2 className="font-serif text-xl font-semibold">{s}</h2>
           <ul className="mt-1 list-disc pl-5 text-sm">
             {RACES_2026.filter((w) => w.stateName === s).map((w) => (
               <li key={w.slug}>
-                <Link className="text-navy hover:underline" href={`/results/2026/${w.slug}`}>{w.label}</Link>:{" "}
-                {winnerOf(w)?.name ?? statusLine(w)}
+                <Link className="text-navy hover:underline" href={`/results/2026/${w.slug}`}>
+                  {w.label}
+                </Link>
+                :{" "}
+                {AP_RESULTS_HELD ? (
+                  <>
+                    <a className="text-navy underline" href={w.official.href} rel="noopener noreferrer">
+                      official results
+                    </a>
+                  </>
+                ) : (
+                  winnerOf(w)?.name ?? statusLine(w)
+                )}
               </li>
             ))}
           </ul>
@@ -128,7 +225,10 @@ export default function Winners2026Index() {
                     <Link className="text-navy hover:underline" href="/learn/house-majority">
                       How the House majority works
                     </Link>{" "}
-                    for the seat math, then use the House races on this page for AP-called winners.
+                    for the seat math
+                    {AP_RESULTS_HELD
+                      ? ", then use each state's official returns for seat holders."
+                      : ", then use the House races on this page for AP-called winners."}
                   </>
                 ) : faq.question === "Who controls the Senate after the 2026 midterms?" ? (
                   <>
@@ -136,12 +236,19 @@ export default function Winners2026Index() {
                     <Link className="text-navy hover:underline" href="/learn/senate-majority">
                       How the Senate majority works
                     </Link>{" "}
-                    for the rules, then use the Senate races on this page for AP-called winners.
+                    for the rules
+                    {AP_RESULTS_HELD
+                      ? ", then use each state's official returns for seat holders."
+                      : ", then use the Senate races on this page for AP-called winners."}
                   </>
                 ) : faq.question === "Are these official certified results?" ? (
                   <>
-                    No. Map the Midterms reports Associated Press race calls and unofficial vote counts. Official results
-                    come from each state&apos;s election office after certification. Links to official returns appear on the{" "}
+                    No.{" "}
+                    {AP_RESULTS_HELD
+                      ? "This site does not certify results."
+                      : "Map the Midterms reports Associated Press race calls and unofficial vote counts."}{" "}
+                    Official results come from each state&apos;s election office after certification. Links to official
+                    returns appear on the{" "}
                     <Link className="text-navy hover:underline" href="/results">
                       results hub
                     </Link>

@@ -9,6 +9,7 @@ import { LivePanel } from "@/components/LivePanel";
 import { OfficialNotice } from "@/components/OfficialNotice";
 import { PageHeader } from "@/components/PageHeader";
 import { RaceCard } from "@/components/RaceCard";
+import { RatingBoard } from "@/components/RatingBoard";
 import { RACES_HUB_FAQS } from "@/data/racesFaqs";
 import { RACES, racesByChamber } from "@/data/races";
 import { SITE } from "@/data/site";
@@ -21,7 +22,7 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "2026 race guides",
   description:
-    "2026 U.S. midterm race guides for Senate, governor, and House contests. Sourced candidate names, attributed ratings, and published polls. Not endorsements.",
+    "2026 U.S. midterm race guides for Senate, governor, and House contests. Sourced candidate names and published polls. Copied forecaster rating tiers are on hold pending rights review. Not endorsements.",
   path: "/races",
 });
 
@@ -57,6 +58,8 @@ export default function RacesPage() {
       <ContentTrust updated={contentUpdatedLabel("/races")} pagePath="/races" />
       <OfficialNotice compact />
       <LivePanel raceSlugs={RACES.map((race) => race.slug)} />
+      {/* /polls/ redirects here; keep the ratings hold notice on this hub. */}
+      <RatingBoard />
       {GROUPS.map((group) => (
         <section key={group.key}>
           <h2 className="font-serif text-2xl font-semibold">{group.title}</h2>
