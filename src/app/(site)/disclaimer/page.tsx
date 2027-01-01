@@ -100,14 +100,15 @@ export default function DisclaimerPage() {
 
         <h2>Race ratings are quotations, not our forecast</h2>
         <p>
-          Solid / Likely / Lean / Tossup placements, when shown, appear only when
-          a named outlet (for example Cook Political Report, Inside Elections, or
-          Sabato’s Crystal Ball) has published a rating we can link. They are
-          not a Map the Midterms forecast and not a guarantee of outcomes. As of
-          January 1, 2027, copied forecaster rating tiers and Associated Press
-          race-call tables are on a reversible rights hold because no written
-          republication license was found in this repository; official state
-          election-office links remain.
+          Solid / Likely / Lean / Tossup placements appear only when a named
+          outlet (for example Cook Political Report, Inside Elections, or
+          Sabato’s Crystal Ball) has published a rating we can link. We state
+          that rating as a fact with the outlet’s name, date, and a link. They
+          are not a Map the Midterms forecast and not a guarantee of outcomes.
+          We do not copy a source’s distinctive written analysis. Race calls and
+          vote counts attributed to the Associated Press are likewise presented
+          as facts in our own layout, with credit and a link to official state
+          results.
         </p>
 
         <h2>Poll tables show cited surveys only</h2>

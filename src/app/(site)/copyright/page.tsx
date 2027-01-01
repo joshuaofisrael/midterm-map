@@ -27,12 +27,39 @@ export default function CopyrightPage() {
       <PageHeader
         eyebrow={`Last updated ${SITE.policyLastUpdated}`}
         title="Copyright and corrections"
-        lede={`What you may do with ${SITE.name}, how to send a copyright notice, and how to report an error.`}
+        lede={`What you may do with ${SITE.name}, how to send a copyright or takedown notice, and how to report an error.`}
       />
       <div className="prose-legal">
         <p>
           {SITE.name} is owned and operated by <strong>{LEGAL.legalName}</strong>, a {LEGAL.entityType}.{" "}
           {LEGAL.brandNote} These rules sit alongside the <Link href="/terms">terms of use</Link>.
+        </p>
+
+        <h2 id="corrections-and-takedown">Corrections and takedown requests</h2>
+        <p>
+          We review correction and takedown requests promptly. Use the{" "}
+          <Link href="/contact">contact form</Link> and say which you mean:
+        </p>
+        <ul>
+          <li>
+            <strong>Correction.</strong> Put “Report an error” or “Correction” in the message, the page
+            address, what is wrong, and a public source if you have one. If the report shows a fact we
+            published is wrong, we correct the page.
+          </li>
+          <li>
+            <strong>Takedown / rights dispute.</strong> Put “Copyright notice”, “Takedown”, or
+            “Rights dispute” in the message, the page address, and enough detail to find the material.
+            We review disputed content and remove or revise it promptly where appropriate, including
+            unlicensed photos, word-for-word article text, a source’s distinctive written analysis, or
+            material obtained under terms that prohibit the use we made of it.
+          </li>
+        </ul>
+        <p>
+          Do not send Social Security numbers, voter ID numbers, photos of ballots, or other sensitive
+          identity documents. We do not promise to use a requester’s exact wording or to publish the
+          request itself. A rating or race call that accurately states what a named outlet published,
+          with credit and a link, is treated as a fact attribution, not as copying that outlet’s
+          article prose.
         </p>
 
         <h2>Copyright</h2>
@@ -120,20 +147,19 @@ export default function CopyrightPage() {
           contact form with the page address and a description of the material.
         </p>
 
-        <h2>Corrections policy</h2>
+        <h2>Corrections policy (detail)</h2>
         <h3>How to report an error</h3>
         <p>
-          Use the <Link href="/contact">contact form</Link>. “Report an error” links on fact pages open
-          that form with the page address filled in. Tell us what is wrong and, if you have one, the
-          public source that shows the correction. Please do not send Social Security numbers, voter ID
-          numbers, photos of ballots, or other sensitive identity documents.
+          Use the <Link href="/contact">contact form</Link> as described under{" "}
+          <a href="#corrections-and-takedown">Corrections and takedown requests</a>. “Report an error”
+          links on fact pages open that form with the page address filled in.
         </p>
         <h3>What we do with a report</h3>
         <p>
-          We review the report. If it shows that something we published is wrong, we correct the page.
-          We do not promise to use a requester’s wording, to publish the request itself, or to change a
-          sentence that accurately quotes the source it cites. A difference of opinion, a forecast, or a
-          rating that matches the outlet we name is not an error in our text.
+          We review the report promptly. If it shows that something we published is wrong, we correct
+          the page. We do not promise to use a requester’s wording, to publish the request itself, or to
+          change a sentence that accurately quotes the source it cites. A difference of opinion, a
+          forecast, or a rating that matches the outlet we name is not an error in our text.
         </p>
         <h3>How corrections are logged</h3>
         <p>

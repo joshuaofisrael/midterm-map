@@ -27,7 +27,7 @@ export const SITE = {
   /** Last substantive change to /disclaimer. Change only when that page changes. */
   legalLastUpdated: "January 1, 2027",
   /** Last substantive change to /terms and /copyright. Change only when those pages change. */
-  policyLastUpdated: "November 20, 2026",
+  policyLastUpdated: "January 1, 2027",
   privacyLastUpdated: "January 1, 2027",
   /** Last substantive change to /advertising. Change only when that page changes. */
   advertisingLastUpdated: "November 20, 2026",

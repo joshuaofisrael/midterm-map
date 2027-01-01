@@ -148,7 +148,11 @@ export default async function WinnerPage({ params }: { params: Promise<{ slug: s
       <section className="text-sm leading-6">
         <h2 className="font-serif text-xl font-semibold">Sources</h2>
         <ul className="mt-2 list-disc pl-5">
-          <li>Race call and vote counts: The Associated Press, via the Guardian&apos;s published AP results data.</li>
+          <li>
+            Race call and vote counts: race called by the Associated Press (facts restated in our layout;
+            historically read from the Guardian&apos;s published AP results data). Further commercial
+            re-ingest of that Guardian feed is held under Guardian Terms.
+          </li>
           <li>
             Official results:{" "}
             <a className="text-navy underline" href={w.official.href} rel="noopener noreferrer">{w.official.label}</a>.

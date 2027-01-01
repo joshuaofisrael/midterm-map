@@ -5,49 +5,29 @@ import {
   LEGAL_HOLD_AP_RESULTS,
   LEGAL_HOLD_BALLOTPEDIA_CERT_DEADLINES,
   LEGAL_HOLD_FORECASTER_RATINGS,
+  LEGAL_HOLD_GUARDIAN_FEED_INGEST,
 } from "./legalHold.ts";
 import { RACES } from "./races.ts";
 import { AP_RESULTS_HELD } from "./winners2026.ts";
 
-test("legal holds default on for the 2027-01 gate", () => {
-  assert.equal(LEGAL_HOLD_AP_RESULTS, true);
-  assert.equal(LEGAL_HOLD_FORECASTER_RATINGS, true);
-  assert.equal(LEGAL_HOLD_BALLOTPEDIA_CERT_DEADLINES, true);
-  assert.equal(AP_RESULTS_HELD, true);
+test("1 Jan 2027 policy: fact displays default on; Guardian feed ingest stays held", () => {
+  assert.equal(LEGAL_HOLD_AP_RESULTS, false);
+  assert.equal(LEGAL_HOLD_FORECASTER_RATINGS, false);
+  assert.equal(LEGAL_HOLD_BALLOTPEDIA_CERT_DEADLINES, false);
+  assert.equal(LEGAL_HOLD_GUARDIAN_FEED_INGEST, true);
+  assert.equal(AP_RESULTS_HELD, false);
 });
 
-test("forecaster rating chips are stripped from public race guides while held", () => {
-  assert.ok(RACES.length > 0);
-  assert.equal(
-    RACES.every((race) => race.ratings.length === 0),
-    true,
+test("forecaster rating facts remain on public race guides by default", () => {
+  assert.ok(RACES.some((race) => race.ratings.length > 0));
+  const withCook = RACES.filter((race) =>
+    race.ratings.some((rating) => rating.outlet.includes("Cook")),
   );
+  assert.ok(withCook.length > 0);
 });
 
-test("Ballotpedia-only certification deadlines are withheld while held", () => {
-  for (const source of Object.values(CERT_DEADLINES_2026)) {
-    assert.equal(source.href.includes("ballotpedia.org"), false);
-  }
+test("Ballotpedia certification deadline facts remain available by default", () => {
+  assert.ok(CERT_DEADLINES_2026.CA);
+  assert.ok(CERT_DEADLINES_2026.CA.href.includes("ballotpedia.org"));
   assert.ok(CERT_DEADLINES_2026.OK);
-  assert.ok(CERT_DEADLINES_2026.WA);
-  assert.equal(CERT_DEADLINES_2026.CA, undefined);
-});
-
-test("copied rating prose is stripped from race overviews and why-it-matters while held", () => {
-  const az = RACES.find((race) => race.slug.includes("az") && race.chamber === "governor");
-  assert.ok(az);
-  assert.doesNotMatch(az!.overview, /Cook|Sabato|Lean Democratic/i);
-  assert.doesNotMatch(az!.whyItMatters, /Cook|Sabato|Lean Democratic|Lean D|Inside Elections/i);
-});
-
-test("no public race guide still renders a stored rating tier while held", () => {
-  for (const race of RACES) {
-    assert.equal(race.ratings.length, 0, race.slug);
-    // Outlet-attributed tiers like "Lean D" / "Cook rated" must not remain in held prose.
-    assert.doesNotMatch(
-      `${race.overview}\n${race.whyItMatters}`,
-      /Cook rated|Lean Democratic|\bLean D\b|\bLikely D\b|\bSolid D\b|Sabato|Inside Elections had/i,
-      race.slug,
-    );
-  }
 });

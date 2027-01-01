@@ -184,8 +184,8 @@ export function Cycle2026Summary({ code }: { code: string }) {
               )}
             </p>
             <p>
-              Sources: race call and vote counts from the Associated Press, via the Guardian&apos;s published AP results
-              data. Official results:{" "}
+              Sources: race called by the Associated Press (facts restated in our layout; historically read from the
+              Guardian&apos;s published AP results data). Official results:{" "}
               <a className="text-navy underline" href={race.official.href} rel="noopener noreferrer">
                 {race.official.label}
               </a>

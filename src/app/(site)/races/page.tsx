@@ -22,7 +22,7 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "2026 race guides",
   description:
-    "2026 U.S. midterm race guides for Senate, governor, and House contests. Sourced candidate names and published polls. Copied forecaster rating tiers are on hold pending rights review. Not endorsements.",
+    "2026 U.S. midterm race guides for Senate, governor, and House contests. Sourced candidate names, attributed ratings, and published polls. Not endorsements.",
   path: "/races",
 });
 
