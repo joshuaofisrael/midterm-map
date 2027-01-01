@@ -1,0 +1,25 @@
+{
+  "data": [
+    {
+      "name": [{ "languageId": "en", "text": "US Senate" }],
+      "voteFor": 1,
+      "reportingStatus": { "reportingUnits": 159, "totalUnits": 159 },
+      "summaryResults": {
+        "ballotOptions": [
+          {
+            "name": [{ "languageId": "en", "text": "Ada Example" }],
+            "voteCount": 10,
+            "party": { "abbreviation": "DEM" },
+            "isWinner": null
+          },
+          {
+            "name": [{ "languageId": "en", "text": "Ben Example" }],
+            "voteCount": 90,
+            "party": { "abbreviation": "REP" },
+            "isWinner": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -106,9 +106,8 @@ export default function DisclaimerPage() {
           that rating as a fact with the outlet’s name, date, and a link. They
           are not a Map the Midterms forecast and not a guarantee of outcomes.
           We do not copy a source’s distinctive written analysis. Race calls and
-          vote counts attributed to the Associated Press are likewise presented
-          as facts in our own layout, with credit and a link to official state
-          results.
+          vote counts come from official state election results (or a named
+          outlet restated as fact), with credit, a link, and a timestamp.
         </p>
 
         <h2>Poll tables show cited surveys only</h2>

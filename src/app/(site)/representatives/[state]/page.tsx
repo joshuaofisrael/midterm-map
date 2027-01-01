@@ -45,7 +45,7 @@ export default async function RepStatePage({ params }: { params: Promise<{ state
           The members listed as serving now hold office in the 119th Congress until January 3, 2027. The 2026 column{" "}
           {AP_RESULTS_HELD
             ? "points to official state results while third-party race calls are on hold."
-            : "shows the Associated Press call for each seat on the ballot."}
+            : "shows the official state result (or site projection) for each seat on the ballot."}
           {REDRAWN_2026.has(s.code) ? ` ${s.name} used new congressional district lines in 2026, so a district's area can differ from the one its current member was elected to.` : ""}
         </p>
       </header>

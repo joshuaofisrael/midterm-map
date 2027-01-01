@@ -34,7 +34,7 @@ export default function RepresentativesHub() {
           district page below shows who serves now, from the official Senate and House Clerk lists
           {AP_RESULTS_HELD
             ? ", and links to official state results for the 2026 race (third-party race calls are on hold)."
-            : `, and who won the 2026 race according to Associated Press calls (${houseCalled} of 435 House races called so far).`}
+            : `, and who won the 2026 race according to official state results (${houseCalled} of 435 House races with a winner so far).`}
         </p>
       </header>
       <RepLookup states={lookupStates()} />

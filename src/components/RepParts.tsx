@@ -71,9 +71,9 @@ export function RepSources() {
           <a className={a} href={HOUSE_FIND_URL} rel="noopener noreferrer">house.gov Find Your Representative</a>.
         </li>
         <li>
-          2026 winners: race called by the Associated Press (facts restated in our layout from the
-          Guardian&apos;s published AP results data last read for this site). Unofficial until each state
-          certifies. Further commercial re-ingest of that Guardian feed is on hold under Guardian Terms.
+          2026 winners: official state Secretary of State / board of elections results (automated
+          adapters where enabled; otherwise manual entry), with site projections only under published
+          rules. Unofficial until each state certifies. Guardian/AP commercial feed ingest remains held.
         </li>
         <li>
           District boundaries: U.S. Census Bureau 120th Congress districts. Alabama, California, Florida, Louisiana, North

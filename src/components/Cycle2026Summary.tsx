@@ -7,6 +7,7 @@ import {
   AP_RESULTS_HELD,
   etDate,
   racesForState as winnerRacesForState,
+  sourceAttribution,
   statusLine,
   winnerOf,
 } from "@/data/winners2026";
@@ -113,18 +114,23 @@ export function Cycle2026Summary({ code }: { code: string }) {
             <h3 className="font-serif text-lg font-semibold">{race.label}</h3>
             {win ? (
               <p>
-                <strong>{win.name}</strong> ({win.party}) won the 2026 {race.label} election with {win.pct}% of the vote,
-                according to the Associated Press
-                {race.calledAt ? `, which called the race on ${etDate(race.calledAt)}` : ""}.
+                <strong>{win.name}</strong> ({win.party}){" "}
+                {race.callMethod === "projected" ? "is the projected winner of" : "won"} the 2026 {race.label} election
+                with {win.pct}% of the vote
+                {race.callMethod === "projected"
+                  ? " under Map the Midterms projection rules"
+                  : race.callMethod === "attributed" && race.attributedOutlet
+                    ? `, according to ${race.attributedOutlet} (restated fact)`
+                    : " per official state results"}
+                {race.calledAt ? ` (as of ${etDate(race.calledAt)})` : ""}.
                 {race.flipped ? " The seat changed party." : ""}
               </p>
             ) : (
               <p>
                 <strong>{statusLine(race)}.</strong>{" "}
                 {race.status === "runoff"
-                  ? "The Associated Press reports that no candidate won outright and the race goes to a runoff."
-                  : "The Associated Press has not called this race."}{" "}
-                Map the Midterms does not name a winner until AP calls the race.
+                  ? "Official returns show no candidate won outright and the race goes to a runoff."
+                  : "This site does not project a winner until its published rules are met."}
               </p>
             )}
             <div className="overflow-x-auto">
@@ -184,12 +190,17 @@ export function Cycle2026Summary({ code }: { code: string }) {
               )}
             </p>
             <p>
-              Sources: race called by the Associated Press (facts restated in our layout; historically read from the
-              Guardian&apos;s published AP results data). Official results:{" "}
-              <a className="text-navy underline" href={race.official.href} rel="noopener noreferrer">
-                {race.official.label}
-              </a>
-              .
+              {(() => {
+                const src = sourceAttribution(race);
+                return (
+                  <>
+                    <a className="text-navy underline" href={src.href} rel="noopener noreferrer">
+                      {src.label}
+                    </a>
+                    {src.fetchedAt ? <> · updated {etDate(src.fetchedAt)}</> : null}.
+                  </>
+                );
+              })()}
             </p>
           </article>
         );

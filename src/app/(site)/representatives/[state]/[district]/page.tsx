@@ -40,11 +40,11 @@ export async function generateMetadata({ params }: { params: Promise<{ state: st
   const short = districtShort(s.code, seat.district);
   let description = AP_RESULTS_HELD
     ? `Who represents ${short}? ${who}; ${next}. Senators, sources and how to confirm your district.`
-    : `Who represents ${short}? ${who}; ${next} per AP. Senators, sources and how to confirm your district.`;
+    : `Who represents ${short}? ${who}; ${next} per official state results. Senators, sources and how to confirm your district.`;
   if (description.length > 160) {
     description = AP_RESULTS_HELD
       ? `${short}: ${who}; ${next}. Senators and official sources.`.slice(0, 160)
-      : `${short}: ${who}; ${next} per AP. Senators and official sources.`.slice(0, 160);
+      : `${short}: ${who}; ${next} per official results. Senators and sources.`.slice(0, 160);
   }
   return pageMetadata({
     title: `Who is the representative for ${districtName(s, seat.district)}? (${short}, 2026–2027)`,
@@ -93,8 +93,8 @@ export default async function RepDistrictPage({ params }: { params: Promise<{ st
             </>
           ) : win ? (
             <>
-              <strong>{win.name}</strong> ({win.party}) won the 2026 race on November 3, 2026, according to
-              the Associated Press, which called the race on {etDate(race.calledAt!)}. The new term starts January 3, 2027.
+              <strong>{win.name}</strong> ({win.party}) won the 2026 race on November 3, 2026, per official
+              state results{race.calledAt ? ` (as of ${etDate(race.calledAt)})` : ""}. The new term starts January 3, 2027.
             </>
           ) : (
             <>The 2026 race: <strong>{statusLine(race)}</strong>. Follow the count at the{" "}
@@ -125,7 +125,7 @@ export default async function RepDistrictPage({ params }: { params: Promise<{ st
           <div className="rounded-xl border border-line p-3">
             <dt className="font-semibold">Elected in 2026 (from January 3, 2027)</dt>
             <dd className="mt-1">
-              {win ? `${win.name} (${win.party}), ${win.pct}% per AP` : statusLine(race)}
+              {win ? `${win.name} (${win.party}), ${win.pct}% per official results` : statusLine(race)}
               {mergedWinnerHref(race.slug) ? (
                 <span className="block"><Link className="text-navy underline" href={mergedWinnerHref(race.slug)!}>Full {short} 2026 count</Link></span>
               ) : null}

@@ -22,9 +22,9 @@ if _ingest_held():
         "legal hold: Guardian feed ingest is on hold (LEGAL_HOLD_GUARDIAN_FEED_INGEST). "
         "Guardian Terms (checked 2027-01-01) limit Guardian Content to personal/"
         "non-commercial use and forbid scrape/extract for commercial use without "
-        "prior written approval. Existing winners2026.json facts may still be "
-        "displayed with AP attribution. Set LEGAL_HOLD_GUARDIAN_FEED_INGEST=false "
-        "only after written rights are recorded.\n"
+        "prior written approval. Prefer scripts/official/ingest.mjs and "
+        "scripts/official/build-winners-from-official.mjs (SOS / board feeds). "
+        "Set LEGAL_HOLD_GUARDIAN_FEED_INGEST=false only after written rights are recorded.\n"
     )
     sys.exit(2)
 

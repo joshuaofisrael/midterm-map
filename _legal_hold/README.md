@@ -9,7 +9,7 @@ word-for-word article text, or unlicensed photos.
 
 | Hold flag | Default | Why | What stays |
 |-----------|---------|-----|------------|
-| `LEGAL_HOLD_GUARDIAN_FEED_INGEST` | **on** | Guardian Terms of Service (checked 2027-01-01): use of Guardian Content is for personal and non-commercial use only; you shall not use, copy, scrape, reproduce, alter, modify, collect, mine and/or extract the Guardian Content for any commercial use without prior written approval. The importer `scripts/build-winners-2026.py` pulls Guardian interactive AP JSON. | Existing `src/data/winners2026.json` facts may still be **displayed** with AP attribution in our own layout. Do not re-run the importer while this flag is on. |
+| `LEGAL_HOLD_GUARDIAN_FEED_INGEST` | **on** | Guardian Terms of Service (checked 2027-01-01): use of Guardian Content is for personal and non-commercial use only; you shall not use, copy, scrape, reproduce, alter, modify, collect, mine and/or extract the Guardian Content for any commercial use without prior written approval. The importer `scripts/build-winners-2026.py` pulls Guardian interactive AP JSON. | **Superseded producer:** `scripts/official/` (SOS / board feeds). Do not re-run the Guardian importer while this flag is on. Display uses official-state attribution. |
 
 ## Display holds (default off)
 
@@ -29,4 +29,4 @@ word-for-word article text, or unlicensed photos.
 
 `public/ATTRIBUTION.md` — PD / CC BY / BY-SA only. No AP/Getty agency photos.
 
-Owner: counsel / Joshua for any Guardian commercial license if feed re-ingest is needed.
+Owner: prefer official SOS ingest (`npm run official:ingest`). Counsel / Joshua only if a Guardian commercial license is still wanted.

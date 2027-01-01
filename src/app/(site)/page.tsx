@@ -48,7 +48,7 @@ const CTAS = [
   {
     href: "/races/#cycle-2026",
     title: "How 2026 was called",
-    body: "Associated Press race calls for every 2026 Senate, House and governor race, with vote counts on the state pages that already printed them. Unofficial until each state certifies.",
+    body: "Official state election results for every 2026 Senate, House and governor race, with vote counts on the state pages that already printed them. Unofficial until each state certifies.",
   },
   {
     href: "/voting-deadlines",
