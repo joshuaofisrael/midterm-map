@@ -197,10 +197,12 @@ const CERT_NOV18_SLUGS = [
 const CERT_NOV18_PATHS = new Set(CERT_NOV18_SLUGS.map((slug) => `/results/2026/${slug}`));
 
 function lastModifiedFor(path: string): string {
-  if (path === "/advertise") return "2026-10-27";
+  if (path === "/advertise" || path === "/quote" || path === "/quote/thanks") return "2027-01-01";
   // 8 Nov 2026 (#138): city and county pages got the Who won 2026 / Calendar nav and state results links.
   if (path === "/cities" || path.startsWith("/cities/")) return "2026-11-08";
-  if (path === "/privacy") return "2026-11-09";
+  if (path === "/privacy" || path === "/terms" || path === "/disclaimer" || path === "/advertising" || path === "/about") {
+    return "2027-01-01";
+  }
   if (path === "/representatives" || path === "/your-representative" || path.startsWith("/representatives/")) return "2026-11-09";
   if (CERT_NOV18_PATHS.has(path)) return CERT_NOV18_UPDATED;
   if (path === "/results/2026" || path.startsWith("/results/2026/")) return "2026-11-09";
@@ -255,7 +257,7 @@ function priorityFor(path: string): number {
   if (path === "/cities") return 0.7;
   if (path === "/voting-deadlines" || path === "/calendar" || path.startsWith("/states/")) return 0.8;
   if (path.startsWith("/races/") || path.startsWith("/learn")) return 0.8;
-  if (path === "/contact/thanks") return 0.3;
+  if (path === "/contact/thanks" || path === "/quote/thanks") return 0.3;
   return 0.6;
 }
 
@@ -279,6 +281,8 @@ function coreSitemap(): MetadataRoute.Sitemap {
     "/advertising",
     "/contact",
     "/contact/thanks",
+    "/quote",
+    "/quote/thanks",
     "/embed/map",
     "/representatives",
     "/your-representative",

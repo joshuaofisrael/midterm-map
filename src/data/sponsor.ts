@@ -26,10 +26,9 @@ export type ElectionNightSponsor = {
 /** Set this object to sell the slot. `null` keeps the booking slot. */
 export const ELECTION_NIGHT_SPONSOR: ElectionNightSponsor | null = null;
 
-export const SPONSOR_CHECKOUT_URL = "https://buy.stripe.com/bJe14o4A8dEBe870jKb3r1U";
-
 export const SPONSOR_SLOT_COPY =
-  "Your ad here on election night: one exclusive sponsor, 3–6 Nov 2026, $1,000.";
+  "Your ad here on election night: one exclusive sponsor, 3–6 Nov 2026, from $1,000 (quoted on request).";
+
 
 export const SPONSOR_COLORS = {
   border: "#059669",

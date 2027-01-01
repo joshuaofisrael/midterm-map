@@ -25,12 +25,12 @@ export const SITE = {
     "This is not an official government, secretary of state, or county election site, and it is not affiliated with any government or election authority. Confirm your sample ballot, districts, and voting rules with your state or county election office.",
   lastUpdated: "October 6, 2026",
   /** Last substantive change to /disclaimer. Change only when that page changes. */
-  legalLastUpdated: "November 20, 2026",
+  legalLastUpdated: "January 1, 2027",
   /** Last substantive change to /terms and /copyright. Change only when those pages change. */
-  policyLastUpdated: "November 20, 2026",
-  privacyLastUpdated: "November 20, 2026",
+  policyLastUpdated: "January 1, 2027",
+  privacyLastUpdated: "January 1, 2027",
   /** Last substantive change to /advertising. Change only when that page changes. */
-  advertisingLastUpdated: "November 20, 2026",
+  advertisingLastUpdated: "January 1, 2027",
   voteGovUrl: "https://www.vote.gov/",
 } as const;
 

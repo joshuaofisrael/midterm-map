@@ -167,15 +167,15 @@ export default function DisclaimerPage() {
           PACs and does not host “donate to campaign” calls to action.
         </p>
 
-        <h2>Tips and affiliate links (FTC disclosure)</h2>
+        <h2>Support quotes and affiliate links (FTC disclosure)</h2>
         <p>
           {tips
-            ? `Readers can leave an optional tip through a Stripe Payment Link. Tips are paid to ${LEGAL.legalName}, not to any candidate, party, or committee; they are not political contributions, are not tax-deductible, and do not affect what we publish.`
-            : "The site does not currently accept tips."}{" "}
+            ? `Readers can request a quote to support the site. ${LEGAL.legalName} replies by email with a price and handles payment manually by invoice; no payment is taken on this site. Support goes to ${LEGAL.legalName}, not to any candidate, party, or committee; it is not a political contribution, is not tax-deductible, and does not affect what we publish.`
+            : "The site does not currently offer support quote requests."}{" "}
           {affiliates
             ? `Some pages contain affiliate links. When a page shows them, ${LEGAL.legalName} may earn a commission if you buy through them, at no extra cost to you, and a disclosure appears directly above the links.`
             : `The site does not currently show affiliate links. If it does in the future, ${LEGAL.legalName} may earn a commission when you buy through them, at no extra cost to you, and a disclosure will appear directly above the links.`}{" "}
-          The site does not show ads and does not use advertising cookies. Tips and
+          The site does not show ads and does not use advertising cookies. Support and
           commissions never affect which races, candidates, polls, or facts we cover.
           We accept no money or advertising from candidates,
           campaigns, parties, or PACs.

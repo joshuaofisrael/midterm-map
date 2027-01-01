@@ -79,7 +79,7 @@ export function SponsorSlot() {
         {SPONSOR_SLOT_COPY}
       </span>
       <Link className="sponsor-btn" href="/advertise/" style={BUTTON_STYLE}>
-        Book this slot
+        Request a quote
       </Link>
     </aside>
   );

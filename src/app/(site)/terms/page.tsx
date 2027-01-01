@@ -43,7 +43,7 @@ export default function TermsPage() {
         <h2>Who you are dealing with</h2>
         <p>
           {LEGAL.brandNote} {SITE.name} is owned by {LEGAL.legalName}. Whenever
-          you use the site, sign up for an email alert, leave a tip, or contact
+          you use the site, sign up for an email alert, request a quote, or contact
           us, you are dealing with {LEGAL.legalName}, and {LEGAL.legalName} is the
           only party to these terms on our side.
         </p>
@@ -86,24 +86,28 @@ export default function TermsPage() {
           fundraising appeal. We do not accept campaign donations through this
           website. We do not accept money or advertising from candidates,
           campaigns, parties, or political action committees.
-          {tips ? " Optional tips go to " + LEGAL.legalName + " to support the site, not to any candidate, party, or committee." : ""}
+          {tips
+            ? " Optional support arranged through a quote request goes to " +
+              LEGAL.legalName +
+              " to support the site, not to any candidate, party, or committee."
+            : ""}
         </p>
 
         {tips && (
           <>
-            <h2>Tips</h2>
+            <h2>Quote requests and support</h2>
             <p>
-              You may choose to leave a voluntary tip through the “Keep this map
-              free” link. A tip is a payment to {LEGAL.legalName} to help cover
-              the cost of running the site. It is not a political contribution,
-              not a charitable donation, and not tax-deductible. A tip does not
-              buy any product, service, account, or influence over what we
-              publish, and the site is the same whether or not you tip. Payments
-              are processed by Stripe, Inc. under Stripe’s own terms. If you tip
-              by mistake or in the wrong amount, use the{" "}
-              <Link href="/contact">contact form</Link> within 30 days and we
-              will review the request and refund it where appropriate. Refunds
-              are otherwise not guaranteed, except where the law requires.
+              You may request a quote through the “Keep this map free” link or the{" "}
+              <Link href="/quote">quote form</Link> to support the site or for other
+              paid offers described here (such as election-night sponsorship). A
+              quote request is not a purchase. No payment is taken on this site.{" "}
+              {LEGAL.legalName} replies by email with a quoted price and, if you
+              accept, handles payment manually by invoice. Support is not a
+              political contribution, not a charitable donation, and not
+              tax-deductible. It does not buy any product, service, account, or
+              influence over what we publish, and the site is the same whether or
+              not you request a quote. Questions about an invoice go through the{" "}
+              <Link href="/contact">contact form</Link>.
             </p>
           </>
         )}

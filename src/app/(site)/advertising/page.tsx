@@ -58,15 +58,15 @@ export default function AdvertisingPage() {
           candidates, campaigns, parties, or political action committees. {SITE.name} does not solicit
           campaign contributions.
           {tips
-            ? ` Optional tips, if you choose to leave one, are paid to ${LEGAL.legalName} through Stripe. A tip is not a political contribution and not an advertisement.`
+            ? ` Optional support, if you choose to offer it, is arranged by quote request to ${LEGAL.legalName}. No payment is taken on this site. Support is not a political contribution and not an advertisement.`
             : ""}
         </p>
         <p>
           A separate sponsorship is offered to non-political businesses only: one exclusive banner
           from 3 November 2026 at 00:00 Eastern Time through 6 November 2026 at 23:59 Eastern Time.
-          The terms, the review, and a full refund if the ad is not approved are on the{" "}
+          Guide price from $1,000; quoted on request. The terms and the review are on the{" "}
           <Link href="/advertise">advertise</Link> page. An approved ad is labelled Sponsored.
-          Traffic is not guaranteed.
+          Traffic is not guaranteed. No payment is taken on this site.
         </p>
 
         <h2>No endorsements of candidates</h2>

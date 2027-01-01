@@ -2,13 +2,14 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
-import { SPONSOR_CHECKOUT_URL } from "@/data/sponsor";
+import { QuoteForm } from "@/components/QuoteForm";
+import { QUOTE_WANTS } from "@/data/quote";
 import { SITE } from "@/data/site";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Advertise on election night",
-  description: `One exclusive banner on ${SITE.name}, 3–6 November 2026, for $1,000. Non-political businesses only. Ads are reviewed. Traffic is not guaranteed.`,
+  description: `Request a quote for one exclusive banner on ${SITE.name}, 3–6 November 2026. Non-political businesses only. Guide price from $1,000; quoted on request. No payment is taken on this site.`,
   path: "/advertise",
   // 4 Nov 2026: time-limited sponsorship offer; keep out of search.
   index: false,
@@ -27,7 +28,7 @@ export default function AdvertisePage() {
       <PageHeader
         eyebrow="Sponsorship"
         title="Advertise on election night"
-        lede={`One exclusive banner across ${SITE.name}, from 3 November 2026 at 00:00 Eastern Time (ET) through 6 November 2026 at 23:59 Eastern Time (ET). The price is $1,000.`}
+        lede={`One exclusive banner across ${SITE.name}, from 3 November 2026 at 00:00 Eastern Time (ET) through 6 November 2026 at 23:59 Eastern Time (ET). Guide price from $1,000; quoted on request. No payment is taken on this site.`}
       />
       <div className="prose-legal">
         <p>The banner is reviewed before it runs and labelled Sponsored. Traffic is not guaranteed.</p>
@@ -42,6 +43,7 @@ export default function AdvertisePage() {
           <li>Starts 3 November 2026 at 00:00 ET.</li>
           <li>Ends 6 November 2026 at 23:59 ET.</li>
           <li>One exclusive sponsor.</li>
+          <li>Guide price from $1,000; final price quoted on request.</li>
         </ul>
 
         <h2>Who can advertise</h2>
@@ -51,10 +53,11 @@ export default function AdvertisePage() {
           ballot-measure committees, or issue advocacy.
         </p>
 
-        <h2>Review and refund</h2>
+        <h2>Review</h2>
         <p>
-          Ads are reviewed before they run. An approved ad is labelled Sponsored. If the ad is not
-          approved, you receive a full refund.
+          Ads are reviewed before they run. An approved ad is labelled Sponsored. A quote request
+          does not skip review. If the ad is not approved after you accept a quote, we do not invoice
+          you for the slot.
         </p>
 
         <h2>Traffic</h2>
@@ -63,23 +66,19 @@ export default function AdvertisePage() {
           or a click count. The placement named above is the placement.
         </p>
 
-        <h2>Pay $1,000</h2>
+        <h2>Request a quote</h2>
         <p>
-          The button opens Stripe checkout for $1,000. Payment does not skip review. Send the
-          business name, the link, one line of copy, and an optional image through the{" "}
-          <Link href="/contact">contact form</Link>. If the ad is not approved, the refund is the
-          full $1,000.
+          Submit the form below. We reply by email with a quoted price and handle payment manually
+          by invoice. No payment is taken on this site. Include the business name, the link, one
+          line of copy, and an optional image note in the details field.
         </p>
-        <p>
-          <a className="sponsor-pay" href={SPONSOR_CHECKOUT_URL} rel="noopener noreferrer" target="_blank">
-            Pay $1,000
-          </a>
-        </p>
+        <QuoteForm defaultWant={QUOTE_WANTS.sponsorship} />
 
         <h2>Contact</h2>
         <p>
-          Questions about this slot go through the <Link href="/contact">contact form</Link>. See
-          also the <Link href="/advertising">advertising disclosure</Link>.
+          Questions about this slot that are not quote requests go through the{" "}
+          <Link href="/contact">contact form</Link>. See also the{" "}
+          <Link href="/advertising">advertising disclosure</Link>.
         </p>
       </div>
     </div>

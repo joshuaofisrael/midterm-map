@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { CookieChoicesButton } from "@/components/GoogleAnalytics";
 import { MAP_THE_GENERAL_URL } from "@/components/MapTheGeneral";
-import { STRIPE_TIP_URL, tipJarEnabled } from "@/data/monetization";
+import { QUOTE_WANTS, quoteHref } from "@/data/quote";
+import { tipJarEnabled } from "@/data/monetization";
 import { FOOTER_LEGAL_LINKS, LEGAL_NAV, PRIMARY_NAV, SITE } from "@/data/site";
 import { STARTER_STATES } from "@/data/states";
 
@@ -93,11 +94,11 @@ export function SiteFooter() {
           {tipJarEnabled() && (
             <p className="mt-1 text-xs leading-5 text-white/70">
               Keep this map free:{" "}
-              <a className="underline" href={STRIPE_TIP_URL} target="_blank" rel="noopener">
-                leave a tip
-              </a>{" "}
-              (paid through Stripe to support this site; not a political contribution, not
-              tax-deductible).
+              <Link className="underline" href={quoteHref(QUOTE_WANTS.tip)}>
+                request a quote
+              </Link>{" "}
+              to support this site (quoted on request; no payment on this site; not a political
+              contribution, not tax-deductible).
             </p>
           )}
           <p className="mt-2 text-xs leading-5 text-white/80">
