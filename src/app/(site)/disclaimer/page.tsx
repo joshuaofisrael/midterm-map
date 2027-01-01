@@ -102,8 +102,12 @@ export default function DisclaimerPage() {
         <p>
           Solid / Likely / Lean / Tossup placements appear only when a named
           outlet (for example Cook Political Report, Inside Elections, or
-          Sabato’s Crystal Ball) has published a rating we can link. They are
-          not a Map the Midterms forecast and not a guarantee of outcomes.
+          Sabato’s Crystal Ball) has published a rating we can link. We state
+          that rating as a fact with the outlet’s name, date, and a link. They
+          are not a Map the Midterms forecast and not a guarantee of outcomes.
+          We do not copy a source’s distinctive written analysis. Race calls and
+          vote counts come from official state election results (or a named
+          outlet restated as fact), with credit, a link, and a timestamp.
         </p>
 
         <h2>Poll tables show cited surveys only</h2>

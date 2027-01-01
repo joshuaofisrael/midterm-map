@@ -35,7 +35,7 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "2026 midterm election results and key races",
   description:
-    "2026 midterm election results for Senate, House and governor races, with AP-called winners and links to official state returns. Unofficial until certified.",
+    "2026 midterm election results for Senate, House and governor races, with official state results and links to Secretary of State returns. Unofficial until certified.",
   path: "/results",
 });
 
@@ -50,7 +50,7 @@ function resultsHubJsonLd() {
     name: "2026 midterm election results and key races",
     url: absoluteUrl("/results"),
     description:
-      "2026 midterm election results for Senate, House and governor races, with AP-called winners and links to official state returns. Unofficial until certified.",
+      "2026 midterm election results for Senate, House and governor races, with official state results and links to Secretary of State returns. Unofficial until certified.",
     inLanguage: "en-US",
     ...(modified ? { dateModified: modified } : {}),
     isPartOf: { "@type": "WebSite", name: SITE.name, url: absoluteUrl("/") },
@@ -87,7 +87,7 @@ export default function ResultsPage() {
       <PageHeader
         eyebrow="Results"
         title="2026 midterm election results and key races"
-        lede={`Unofficial and AP-called 2026 midterm results for Senate, House and governor races. ${SITE.name} does not call races itself and does not certify outcomes. A winner label appears only when an attributed source or the official state file marks that candidate.`}
+        lede={`Unofficial 2026 midterm results for Senate, House and governor races from official state election offices. ${SITE.name} projects a winner only under published rules, otherwise shows too early to call, and does not certify outcomes.`}
       >
         <Byline />
         <InfoNote />
@@ -95,8 +95,8 @@ export default function ResultsPage() {
       <div className="rounded-xl border border-line bg-paper-card p-5 text-sm leading-6">
         <h2 className="font-serif text-xl font-semibold">Who won the 2026 elections</h2>
         <p className="mt-2">
-          The evergreen winners index lists every 2026 Senate, House and governor race called by the
-          Associated Press, with each candidate’s votes and share.{" "}
+          The evergreen winners index lists every 2026 Senate, House and governor race with official
+          state results (or a transparent site projection), with each candidate’s votes and share.{" "}
           <Link className="font-medium text-navy underline" href="/results/2026/">
             Open who won the 2026 elections
           </Link>

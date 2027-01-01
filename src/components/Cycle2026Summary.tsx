@@ -1,10 +1,13 @@
+import { LegalHoldNotice } from "@/components/LegalHoldNotice";
 import { CERT_DEADLINES_2026, CERTIFIED_2026, longDate } from "@/data/certification2026";
 import { racesForState as guidesForState } from "@/data/races";
 import { resultShellForRace } from "@/data/results";
 import { getState } from "@/data/states";
 import {
+  AP_RESULTS_HELD,
   etDate,
   racesForState as winnerRacesForState,
+  sourceAttribution,
   statusLine,
   winnerOf,
 } from "@/data/winners2026";
@@ -53,27 +56,81 @@ export function Cycle2026Summary({ code }: { code: string }) {
           <p>Certification is done by election officials in {state.name}. This site does not certify results.</p>
         </div>
       ) : null}
+      {AP_RESULTS_HELD && winners.length > 0 ? (
+        <LegalHoldNotice title="Associated Press race calls on hold for this state">
+          <p>
+            Copied AP race calls and vote tables for the races below are withheld pending rights review.
+            Official state links and any certification recorded from an official source remain.
+          </p>
+        </LegalHoldNotice>
+      ) : null}
       {winners.map((race) => {
         const win = winnerOf(race);
         const cert = CERTIFIED_2026[race.state];
         const deadline = CERT_DEADLINES_2026[race.state];
+        if (AP_RESULTS_HELD) {
+          return (
+            <article key={race.slug} className="space-y-2">
+              <h3 className="font-serif text-lg font-semibold">{race.label}</h3>
+              <p>
+                Official results:{" "}
+                <a className="font-medium text-navy underline" href={race.official.href} rel="noopener noreferrer">
+                  {race.official.label}
+                </a>
+                . This site does not certify outcomes.
+              </p>
+              <p>
+                <strong>Certification:</strong>{" "}
+                {cert ? (
+                  <>
+                    {race.stateName} certified its 2026 general-election results on {longDate(cert.date)} (
+                    <a className="text-navy underline" href={cert.href} rel="noopener noreferrer">
+                      {cert.label}
+                    </a>
+                    ).
+                  </>
+                ) : (
+                  <>
+                    Map the Midterms has not recorded a state certification for this race from an official
+                    election-office source yet.
+                    {deadline ? (
+                      <>
+                        {" "}
+                        A published certification date on record is {longDate(deadline.date)} (
+                        <a className="text-navy underline" href={deadline.href} rel="noopener noreferrer">
+                          {deadline.label}
+                        </a>
+                        ).
+                      </>
+                    ) : null}
+                  </>
+                )}
+              </p>
+            </article>
+          );
+        }
         return (
           <article key={race.slug} className="space-y-2">
             <h3 className="font-serif text-lg font-semibold">{race.label}</h3>
             {win ? (
               <p>
-                <strong>{win.name}</strong> ({win.party}) won the 2026 {race.label} election with {win.pct}% of the vote,
-                according to the Associated Press
-                {race.calledAt ? `, which called the race on ${etDate(race.calledAt)}` : ""}.
+                <strong>{win.name}</strong> ({win.party}){" "}
+                {race.callMethod === "projected" ? "is the projected winner of" : "won"} the 2026 {race.label} election
+                with {win.pct}% of the vote
+                {race.callMethod === "projected"
+                  ? " under Map the Midterms projection rules"
+                  : race.callMethod === "attributed" && race.attributedOutlet
+                    ? `, according to ${race.attributedOutlet} (restated fact)`
+                    : " per official state results"}
+                {race.calledAt ? ` (as of ${etDate(race.calledAt)})` : ""}.
                 {race.flipped ? " The seat changed party." : ""}
               </p>
             ) : (
               <p>
                 <strong>{statusLine(race)}.</strong>{" "}
                 {race.status === "runoff"
-                  ? "The Associated Press reports that no candidate won outright and the race goes to a runoff."
-                  : "The Associated Press has not called this race."}{" "}
-                Map the Midterms does not name a winner until AP calls the race.
+                  ? "Official returns show no candidate won outright and the race goes to a runoff."
+                  : "This site does not project a winner until its published rules are met."}
               </p>
             )}
             <div className="overflow-x-auto">
@@ -133,12 +190,17 @@ export function Cycle2026Summary({ code }: { code: string }) {
               )}
             </p>
             <p>
-              Sources: race call and vote counts from the Associated Press, via the Guardian&apos;s published AP results
-              data. Official results:{" "}
-              <a className="text-navy underline" href={race.official.href} rel="noopener noreferrer">
-                {race.official.label}
-              </a>
-              .
+              {(() => {
+                const src = sourceAttribution(race);
+                return (
+                  <>
+                    <a className="text-navy underline" href={src.href} rel="noopener noreferrer">
+                      {src.label}
+                    </a>
+                    {src.fetchedAt ? <> · updated {etDate(src.fetchedAt)}</> : null}.
+                  </>
+                );
+              })()}
             </p>
           </article>
         );

@@ -9,6 +9,7 @@ import { LivePanel } from "@/components/LivePanel";
 import { OfficialNotice } from "@/components/OfficialNotice";
 import { PageHeader } from "@/components/PageHeader";
 import { RaceCard } from "@/components/RaceCard";
+import { RatingBoard } from "@/components/RatingBoard";
 import { RACES_HUB_FAQS } from "@/data/racesFaqs";
 import { RACES, racesByChamber } from "@/data/races";
 import { SITE } from "@/data/site";
@@ -57,6 +58,8 @@ export default function RacesPage() {
       <ContentTrust updated={contentUpdatedLabel("/races")} pagePath="/races" />
       <OfficialNotice compact />
       <LivePanel raceSlugs={RACES.map((race) => race.slug)} />
+      {/* /polls/ redirects here; keep the ratings hold notice on this hub. */}
+      <RatingBoard />
       {GROUPS.map((group) => (
         <section key={group.key}>
           <h2 className="font-serif text-2xl font-semibold">{group.title}</h2>

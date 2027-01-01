@@ -1,10 +1,24 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ApResultsHeld } from "@/components/ApResultsHeld";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { EmailSignup } from "@/components/EmailSignup";
 import { JsonLd } from "@/components/JsonLd";
 import { getState } from "@/data/states";
-import { RACES_2026, getRace, nextWinner, winnerOf, winnerTitle, winnerDescription, etDate, statusLine } from "@/data/winners2026";
+import {
+  AP_RESULTS_HELD,
+  OPEN_ELECTIONS_NOTE,
+  PROJECTION_RULE,
+  RACES_2026,
+  getRace,
+  nextWinner,
+  sourceAttribution,
+  winnerOf,
+  winnerTitle,
+  winnerDescription,
+  etDate,
+  statusLine,
+} from "@/data/winners2026";
 import { CERTIFIED_2026, CERT_DEADLINES_2026, longDate } from "@/data/certification2026";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/metadata";
 import { repDistrictPath, repState } from "@/data/representatives2026";
@@ -18,6 +32,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const w = getRace((await params).slug);
   if (!w) return {};
+  if (AP_RESULTS_HELD) {
+    return pageMetadata({
+      title: `${w.label} 2026 results`,
+      description: `Official ${w.stateName} election-office results link for the 2026 ${w.label} race. Third-party race calls are on hold pending rights review.`,
+      path: `/results/2026/${w.slug}`,
+      index: true,
+    });
+  }
   return pageMetadata({ title: winnerTitle(w), description: winnerDescription(w), path: `/results/2026/${w.slug}`, index: true });
 }
 
@@ -49,23 +71,39 @@ export default async function WinnerPage({ params }: { params: Promise<{ slug: s
           { label: w.label },
         ]}
       />
+      {AP_RESULTS_HELD ? (
+        <>
+          <header>
+            <h1 className="font-serif text-3xl font-semibold">{w.label} 2026 results</h1>
+          </header>
+          <ApResultsHeld race={w} />
+        </>
+      ) : (
+        <>
       <header>
         <h1 className="font-serif text-3xl font-semibold">{winnerTitle(w)}</h1>
         {win ? (
           <p className="mt-3 text-lg leading-7">
-            <strong>{win.name}</strong> ({win.party}) won the 2026 {w.label} election with {win.pct}% of the vote, according
-            to the Associated Press, which called the race on {etDate(w.calledAt!)}.
+            <strong>{win.name}</strong> ({win.party}){" "}
+            {w.callMethod === "projected" ? "is the projected winner of" : "won"} the 2026 {w.label} election with{" "}
+            {win.pct}% of the vote
+            {w.callMethod === "projected"
+              ? " under Map the Midterms projection rules"
+              : w.callMethod === "attributed" && w.attributedOutlet
+                ? `, according to ${w.attributedOutlet} (restated fact)`
+                : " per official state results"}
+            {w.calledAt ? ` (as of ${etDate(w.calledAt)})` : ""}.
             {w.flipped ? " The seat changed party." : ""}
           </p>
         ) : (
           <p className="mt-3 text-lg leading-7">
             <strong>{statusLine(w)}.</strong>{" "}
             {w.status === "runoff"
-              ? "The Associated Press reports that no candidate won outright and the race goes to a runoff."
-              : "The Associated Press has not called this race. Votes are still being counted."}{" "}
-            Map the Midterms does not name a winner until AP calls the race. Follow the count at the{" "}
+              ? "Official returns show no candidate won outright and the race goes to a runoff."
+              : "Votes are still being counted. This site does not project a winner until its published rules are met."}{" "}
+            Follow the count at the{" "}
             <a className="font-medium text-navy underline" href={w.official.href} rel="noopener noreferrer">
-              {w.official.label}
+              {w.official.label.replace(/^Source:\s*/i, "")}
             </a>
             .
           </p>
@@ -120,14 +158,35 @@ export default async function WinnerPage({ params }: { params: Promise<{ slug: s
       <section className="text-sm leading-6">
         <h2 className="font-serif text-xl font-semibold">Sources</h2>
         <ul className="mt-2 list-disc pl-5">
-          <li>Race call and vote counts: The Associated Press, via the Guardian&apos;s published AP results data.</li>
           <li>
-            Official results:{" "}
-            <a className="text-navy underline" href={w.official.href} rel="noopener noreferrer">{w.official.label}</a>.
-            Certified results are published by the {w.stateName} state election office.
+            {(() => {
+              const src = sourceAttribution(w);
+              return (
+                <>
+                  <a className="text-navy underline" href={src.href} rel="noopener noreferrer">
+                    {src.label}
+                  </a>
+                  {src.fetchedAt ? <> · updated {etDate(src.fetchedAt)}</> : null}
+                  {w.sourceMode === "manual" ? " (manual entry from the official page)" : " (official feed adapter)"}
+                </>
+              );
+            })()}
           </li>
+          <li>
+            Race calls: {w.callMethod === "projected"
+              ? `site projection — ${PROJECTION_RULE}`
+              : w.callMethod === "attributed" && w.attributedOutlet
+                ? `restated fact attributed to ${w.attributedOutlet}`
+                : w.status === "called"
+                  ? "winner from official state results / canvass"
+                  : "too early to call under site rules"}
+            . Guardian/AP commercial feed ingest remains held.
+          </li>
+          <li>{OPEN_ELECTIONS_NOTE}</li>
         </ul>
       </section>
+        </>
+      )}
       <nav className="rounded-xl border border-line p-4 text-sm">
         <p>
           {hasHub ? (

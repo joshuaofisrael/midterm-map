@@ -31,4 +31,7 @@ test("consent.js loads GA only after a grant", () => {
   const js = readFileSync("public/consent.js", "utf8");
   assert.match(js, /mtm-analytics-consent/);
   assert.doesNotMatch(js, /adsbygoogle/);
+  assert.match(js, /globalPrivacyControl/);
+  assert.match(js, /page_location/);
+  assert.match(js, /location\.pathname/);
 });

@@ -1,0 +1,10 @@
+{
+  "csv": "contest name,choice name,party name,total votes,percent of votes,registered voters,ballots cast,num Area total,num Area rptg,over votes,under votes\n\"United States Senator (Vote For 1)\",\"Ada Example\",\"DEM\",10,20.00,100,50,99,99,0,0\n\"United States Senator (Vote For 1)\",\"Ben Example\",\"REP\",40,80.00,100,50,99,99,0,0\n",
+  "settings": {
+    "settings": {
+      "winners": {
+        "1000": { "winnerlist": "2|Ben Example" }
+      }
+    }
+  }
+}

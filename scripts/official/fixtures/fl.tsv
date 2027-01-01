@@ -1,0 +1,3 @@
+ElectionDate	PartyCode	PartyName	RaceCode	RaceName	CountyCode	CountyName	Juris1num	Juris2num	Precincts	PrecinctsReporting	CanNameLast	CanNameFirst	CanNameMiddle	CanVotes
+11/03/2026	DEM	Democratic Party	USS	United States Senator	ALA	Alachua			10	10	Example	Ada		5
+11/03/2026	REP	Republican Party	USS	United States Senator	ALA	Alachua			10	10	Example	Ben		95

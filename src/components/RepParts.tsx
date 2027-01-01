@@ -70,7 +70,11 @@ export function RepSources() {
           {REP_SOURCES.house.updated}. Official finder:{" "}
           <a className={a} href={HOUSE_FIND_URL} rel="noopener noreferrer">house.gov Find Your Representative</a>.
         </li>
-        <li>2026 winners: Associated Press race calls, via the Guardian&apos;s published AP results data. Unofficial until each state certifies.</li>
+        <li>
+          2026 winners: official state Secretary of State / board of elections results (automated
+          adapters where enabled; otherwise manual entry), with site projections only under published
+          rules. Unofficial until each state certifies. Guardian/AP commercial feed ingest remains held.
+        </li>
         <li>
           District boundaries: U.S. Census Bureau 120th Congress districts. Alabama, California, Florida, Louisiana, North
           Carolina, Ohio, Tennessee, Texas and Utah drew new lines for 2026.

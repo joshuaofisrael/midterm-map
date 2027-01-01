@@ -472,8 +472,11 @@ export default function PrivacyPage() {
           and we do not share it for targeted advertising. The site does not show ads and does not use
           advertising cookies, so there is no ad-network sale or share to opt out of. The{" "}
           <CookieChoicesButton /> link controls Google Analytics only. A browser privacy signal such as
-          Global Privacy Control is separate from the analytics choice stored in this browser. We will
-          not treat you differently for exercising a privacy right.
+          Global Privacy Control (GPC) is treated as Reject for Google Analytics on load: the Google
+          tag is not fetched and analytics storage stays denied until you later choose Accept through
+          Cookie choices. Real geo-IP cannot be simulated in browser tests; GPC is read from the
+          browser signal where available. We will not treat you differently for exercising a privacy
+          right.
         </p>
 
         <h2>How to make a privacy request</h2>

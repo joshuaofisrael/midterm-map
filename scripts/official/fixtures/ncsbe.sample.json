@@ -1,0 +1,22 @@
+[
+  {
+    "cnm": "US SENATE (VOTE FOR 1)",
+    "vfr": "1",
+    "bnm": "Ada Example",
+    "pty": "DEM",
+    "vct": "10",
+    "pct": "0.2000",
+    "prt": "4",
+    "ptl": "4"
+  },
+  {
+    "cnm": "US SENATE (VOTE FOR 1)",
+    "vfr": "1",
+    "bnm": "Ben Example",
+    "pty": "REP",
+    "vct": "40",
+    "pct": "0.8000",
+    "prt": "4",
+    "ptl": "4"
+  }
+]

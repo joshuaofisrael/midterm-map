@@ -1,0 +1,18 @@
+{
+  "note": "Example only — rename to AZ.json to enable. Values are fictional.",
+  "races": [
+    {
+      "siteSlug": "az-senate-2026",
+      "office": "senate",
+      "district": null,
+      "title": "U.S. Senate",
+      "precinctsReporting": null,
+      "precinctsTotal": null,
+      "certified": false,
+      "candidates": [
+        { "name": "Example Democrat", "partyLabel": "DEM", "votes": 0, "percentText": null, "winner": false },
+        { "name": "Example Republican", "partyLabel": "REP", "votes": 0, "percentText": null, "winner": false }
+      ]
+    }
+  ]
+}
