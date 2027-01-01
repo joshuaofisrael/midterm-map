@@ -4,10 +4,12 @@
  * Every component reads from here and renders nothing when its value is empty,
  * so a feature turns on only when its id or URL is filled in below.
  * Rules: strictly nonpartisan, no campaign or PAC money, free tools only.
+ * Paid offers (tips, sponsorship, and similar) are quote requests only; no
+ * payment is taken on this site.
  */
 
-/** Stripe Payment Link, one-time pay-what-you-want tip. */
-export const STRIPE_TIP_URL: string = "https://buy.stripe.com/6oUbJ29Us0RP3tt2rSb3q37";
+/** When true, the support quote CTA (“Keep this map free”) is shown. */
+export const SUPPORT_QUOTE_ENABLED = true;
 
 export type EmailSignupConfig = {
   /** Provider display name, e.g. "Kit", "Buttondown", "MailerLite". Empty until configured. */
@@ -52,7 +54,10 @@ export const AFFILIATE: AffiliateConfig = {
   bookshopId: "",
 };
 
-export const tipJarEnabled = (): boolean => STRIPE_TIP_URL.trim().length > 0;
+/** @deprecated Prefer supportQuoteEnabled; kept for existing call sites. */
+export const tipJarEnabled = (): boolean => SUPPORT_QUOTE_ENABLED;
+
+export const supportQuoteEnabled = (): boolean => SUPPORT_QUOTE_ENABLED;
 export const emailSignupEnabled = (): boolean => EMAIL_SIGNUP.action.trim().length > 0;
 export const affiliateEnabled = (): boolean =>
   AFFILIATE.amazonTag.trim().length > 0 || AFFILIATE.bookshopId.trim().length > 0;

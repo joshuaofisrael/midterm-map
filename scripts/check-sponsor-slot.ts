@@ -8,7 +8,6 @@ import path from "node:path";
 import { STARTER_STATES } from "../src/data/states.ts";
 import {
   activeSponsor,
-  SPONSOR_CHECKOUT_URL,
   SPONSOR_COLORS,
   SPONSOR_SLOT_COPY,
   SPONSOR_SLOT_MIN_HEIGHT,
@@ -71,7 +70,7 @@ function assertPlacement(rel: string, html: string) {
     if (!el.includes(">Advertise here<")) errors.push(`${rel}: missing Advertise here`);
     if (!el.includes(SPONSOR_SLOT_COPY)) errors.push(`${rel}: missing booking copy`);
     if (!el.includes('href="/advertise/"')) errors.push(`${rel}: booking link is not /advertise/`);
-    if (!el.includes(">Book this slot<")) errors.push(`${rel}: missing Book this slot`);
+    if (!el.includes(">Request a quote<")) errors.push(`${rel}: missing Request a quote`);
     if (!el.includes(`border:2px solid ${SPONSOR_COLORS.border}`)) errors.push(`${rel}: missing emerald border`);
     if (!el.includes(`background:${SPONSOR_COLORS.background}`)) errors.push(`${rel}: missing emerald background`);
     if (!el.includes(`background:${SPONSOR_COLORS.button}`)) errors.push(`${rel}: missing emerald button`);
@@ -98,10 +97,13 @@ function assertPlacement(rel: string, html: string) {
 function assertAdvertisePage(html: string) {
   const body = visible(html);
   if (body.includes("data-sponsor-slot")) errors.push("advertise/index.html: booking slot should not repeat here");
-  if (!body.includes(SPONSOR_CHECKOUT_URL)) errors.push("advertise/index.html: missing checkout URL");
-  if (!body.includes(">Pay $1,000<")) errors.push("advertise/index.html: missing Pay $1,000");
+  if (/buy\.stripe\.com|js\.stripe\.com/i.test(body)) errors.push("advertise/index.html: Stripe checkout must not appear");
+  if (!body.includes("Request a quote")) errors.push("advertise/index.html: missing Request a quote");
+  if (!/quoted on request/i.test(body)) errors.push("advertise/index.html: missing quoted on request");
+  if (!/No payment is taken on this site/i.test(body)) {
+    errors.push("advertise/index.html: missing no-payment line");
+  }
   if (!body.includes("Traffic is not guaranteed")) errors.push("advertise/index.html: missing traffic line");
-  if (!/full refund/i.test(body)) errors.push("advertise/index.html: missing full refund");
   if (!body.includes("00:00") || !body.includes("23:59")) errors.push("advertise/index.html: missing ET window");
   if (!/Non-political businesses only/i.test(body)) errors.push("advertise/index.html: missing non-political rule");
   if (!/candidates/i.test(body) || !/PACs/i.test(body) || !/ballot-measure/i.test(body)) {
@@ -110,6 +112,9 @@ function assertAdvertisePage(html: string) {
   if (!/issue advocacy/i.test(body)) errors.push("advertise/index.html: missing issue advocacy exclusion");
   if (!body.includes("Sponsored")) errors.push("advertise/index.html: missing Sponsored label");
   if (!body.includes('href="/contact/"')) errors.push("advertise/index.html: missing contact form link");
+  if (!body.includes("formsubmit.co/4497ee41a1200e746e967998473d21da")) {
+    errors.push("advertise/index.html: missing quote FormSubmit action");
+  }
   if (/noindex/i.test(html)) errors.push("advertise/index.html: noindex is set");
   if (/Joshua|LLC|Ventures/i.test(body)) errors.push("advertise/index.html: names the operator");
 }

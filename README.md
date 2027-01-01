@@ -107,7 +107,7 @@ export const ELECTION_NIGHT_SPONSOR = {
 };
 ```
 
-The row then reads “Sponsored by Example Co” and links to `url` with `rel="sponsored noopener"`. The “Pay $1,000” button on `/advertise/` uses `SPONSOR_CHECKOUT_URL` in the same file.
+The row then reads “Sponsored by Example Co” and links to `url` with `rel="sponsored noopener"`. The open slot and `/advertise/` use a FormSubmit quote request (guide price from $1,000; quoted on request). No payment is taken on this site.
 
 Starter states: AZ, GA, MI, NC, NV, OH, PA, WI, TX, FL, CA, NY, MN, ME, IA, AK, KS.
 

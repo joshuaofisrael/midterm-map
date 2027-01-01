@@ -29,7 +29,6 @@ const GOOGLE_PARTNER_SITES = "https://policies.google.com/technologies/partner-s
 const GOOGLE_PRIVACY = "https://policies.google.com/privacy";
 const GOOGLE_OPTOUT = "https://tools.google.com/dlpage/gaoptout";
 const GOOGLE_ADS_DPT = "https://business.safety.google/adsprocessorterms/";
-const STRIPE_PRIVACY = "https://stripe.com/privacy";
 const GITHUB_PRIVACY = "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement";
 
 export default function PrivacyPage() {
@@ -64,7 +63,7 @@ export default function PrivacyPage() {
           It offers an optional “Get election-night updates” form.
           {affiliates ? " Some pages contain disclosed affiliate links." : " It has no affiliate links."}
           {tips
-            ? " Readers can leave an optional tip, which is processed by Stripe on Stripe’s own payment page."
+            ? " Readers can request a quote to support the site or for other paid offers; no payment is taken on this site."
             : " It takes no payments."}
         </p>
 
@@ -84,8 +83,8 @@ export default function PrivacyPage() {
           </li>
           {tips && (
             <li>
-              Tips: payment details are collected by Stripe on its own Payment Link page; we receive
-              the tip record described below.
+              Quote requests: name, email, what you want, and notes you submit on the quote form
+              (delivered by FormSubmit); we reply by email with a price quote.
             </li>
           )}
           <li>
@@ -140,8 +139,8 @@ export default function PrivacyPage() {
           </li>
           {tips && (
             <li>
-              If you leave a tip, Stripe processes the payment on its own page. We never see your
-              full card number.
+              If you request a quote, FormSubmit emails your request to us. No payment is taken on
+              this site.
             </li>
           )}
           <li>
@@ -324,21 +323,21 @@ export default function PrivacyPage() {
 
         {tips && (
           <>
-            <h2>Tips through Stripe</h2>
+            <h2 id="quote-form">Quote requests (FormSubmit)</h2>
             <p>
-              The “Keep this map free” button opens a payment page hosted by Stripe, Inc.
-              (buy.stripe.com), not by this website. Tips are voluntary and are paid to{" "}
-              {LEGAL.legalName}. They are not political contributions and are not tax-deductible.
-              Stripe collects the payment details needed to process the tip and prevent fraud, such
-              as your card or other payment method, email address, and billing country and postal
-              code. We do not see or store your full card number. Stripe gives us the tip amount and
-              date, the email address and any name you enter, your billing country and postal code,
-              and limited card details such as the card brand and last four digits. We use this only
-              to process and record the tip, issue refunds, answer your questions, prevent fraud, and
-              keep the business and tax records the law requires. Leaving a tip does not add you to
-              any mailing list. Stripe processes this information under its own{" "}
-              <a href={STRIPE_PRIVACY} rel="noopener noreferrer">privacy policy</a> and may use
-              cookies on its payment page.
+              The “Keep this map free” button and the <Link href="/quote">quote form</Link> open an
+              on-site form that posts to{" "}
+              <a href={FORMSUBMIT_URL} rel="noopener noreferrer">FormSubmit</a> (formsubmit.co). A
+              quote request is not a purchase. No payment is taken on this site. FormSubmit emails
+              your name, email address, what you want, details or notes, and your acknowledgement
+              that the submission is a quote request to {LEGAL.legalName}. We use that information
+              only to reply with a price quote, to arrange payment manually by invoice if you
+              accept, to answer follow-up questions, and to keep ordinary business and tax records.
+              Submitting a quote request does not add you to a mailing list. FormSubmit may show a
+              spam check (captcha) and processes submissions under its own{" "}
+              <a href={FORMSUBMIT_PRIVACY} rel="noopener noreferrer">privacy policy</a>. Support
+              arranged this way is voluntary, is paid to {LEGAL.legalName}, is not a political
+              contribution, and is not tax-deductible.
             </p>
           </>
         )}
@@ -417,7 +416,12 @@ export default function PrivacyPage() {
           <li>To understand aggregate use of pages through Cloudflare Web Analytics</li>
           <li>To measure visits and page use through Google Analytics, if you accept analytics cookies</li>
           <li>To respond to messages you send</li>
-          {tips && <li>To process, record, and if needed refund tips, and to keep required tax and accounting records</li>}
+          {tips && (
+            <li>
+              To reply to quote requests, arrange accepted quotes by invoice, and keep required tax
+              and accounting records
+            </li>
+          )}
           <li>To send election updates to an email address you submitted for that purpose</li>
           <li>To comply with law or protect our rights where required</li>
         </ul>
@@ -432,12 +436,14 @@ export default function PrivacyPage() {
         <p>
           We keep emails for as long as needed to respond and for ordinary business records, and we
           delete them when they are no longer needed.
-          {tips ? " We keep tip records for as long as tax and accounting rules require (generally up to seven years)." : ""}
+          {tips
+            ? " We keep quote-request and invoice records for as long as tax and accounting rules require (generally up to seven years)."
+            : ""}
           {" "}
           We keep an election-update email address only while we may send those updates, and we
           remove it when you ask.{" "}
           Google keeps Google Analytics data under the retention setting in our Google Analytics
-          account (no longer than 14 months for user-level data). Cloudflare and GitHub keep analytics and security logs, and Stripe keeps payment records,
+          account (no longer than 14 months for user-level data). Cloudflare and GitHub keep analytics and security logs
           under their own retention practices; we do not hold copies of Cloudflare’s or GitHub’s logs.
         </p>
 
@@ -451,14 +457,15 @@ export default function PrivacyPage() {
           clicking Accept, and you can withdraw it at any time through the Cookie choices link. The
           site does not show ads and does not use advertising cookies, so there is no separate
           consent for advertising cookies. Advertising storage stays denied.
-          {tips ? " For tips, the legal basis is processing needed to take your payment and to meet tax and accounting obligations." : ""}
+          {tips
+            ? " For quote requests, the legal basis is our legitimate interest in answering your request and, if you accept a quote, processing needed to invoice you and to meet tax and accounting obligations."
+            : ""}
           {" "}
           For election-night updates, the legal basis is your consent, which you can withdraw by
           asking us to remove your email address. Information is processed in the United States by
-          us and by our service providers (Cloudflare, GitHub, FormSubmit for contact form messages
-          and election-night update sign-ups, Google for analytics and email we
-          receive
-          {tips ? ", Stripe for tips" : ""}). Subject to the conditions in
+          us and by our service providers (Cloudflare, GitHub, FormSubmit for contact form and quote
+          form messages and election-night update sign-ups, Google for analytics and email we
+          receive). Subject to the conditions in
           those laws, you may ask to access, correct, delete, or restrict our use of your personal
           information, object to our use of it, or receive a copy of it. You may also complain to
           your local data-protection authority, such as the UK Information Commissioner’s Office.
@@ -482,12 +489,12 @@ export default function PrivacyPage() {
           <Link href="/contact">contact form</Link> and put “Privacy request” and “deletion” in the
           message, with enough detail for us to find the message or record. Use the same form for
           any other privacy request and tell us what you are asking for. Because we do not have accounts, we usually hold no
-          personal information about visitors other than emails and contact form messages they have sent us
-          {tips ? ", records of tips" : ""}
+          personal information about visitors other than emails and contact or quote form messages they have sent us
+          {tips ? ", records of quotes and invoices" : ""}
           , and email addresses submitted for election-night updates. We may need to
           confirm that a request comes from the person the information is about, and we will
           respond within the time the applicable law requires. Requests about Cloudflare’s,
-          GitHub’s, Google’s, or Stripe’s own records may need to go to those companies.
+          GitHub’s, Google’s, or FormSubmit’s own records may need to go to those companies.
         </p>
 
         <h2>Children</h2>

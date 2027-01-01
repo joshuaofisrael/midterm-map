@@ -84,12 +84,12 @@ export default function AboutPage() {
         <h2>How the site is funded</h2>
         <p>
           {tipJarEnabled()
-            ? "Readers who find this site useful can leave an optional tip through Stripe (“Keep this map free”). Tips are not political contributions and are not tax-deductible. "
+            ? "Readers who find this site useful can request a quote to support it (“Keep this map free”). Support is quoted by email; no payment is taken on this site. It is not a political contribution and is not tax-deductible. "
             : ""}
           The site does not show ads and does not use advertising cookies. In the future we may add affiliate links, for example to civics and
           election books; any page with affiliate links will say so directly
           above them. We take no money or advertising from candidates,
-          campaigns, parties, or PACs, and tips or commissions do not affect
+          campaigns, parties, or PACs, and support or commissions do not affect
           what we cover or how we describe it.
         </p>
 

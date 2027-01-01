@@ -65,8 +65,9 @@ These are the race guides. The 2026 calls are on [the race guides hub](https://m
 ## About and policies
 
 - [About](https://mapthemidterms.com/about/): What this site covers and what it is not.
-- [Disclaimer](https://mapthemidterms.com/disclaimer/): Accuracy and official sources, no professional relationship, not affiliated with any government or election office, nonpartisan, and tip and affiliate (FTC) disclosures.
+- [Disclaimer](https://mapthemidterms.com/disclaimer/): Accuracy and official sources, no professional relationship, not affiliated with any government or election office, nonpartisan, and support-quote and affiliate (FTC) disclosures.
 - [Privacy](https://mapthemidterms.com/privacy/): What data the site collects. The data controller is named on that page.
 - [Terms](https://mapthemidterms.com/terms/): Terms of use. The operator is named on that page.
 - [Editorial and corrections policy](https://mapthemidterms.com/editorial-policy/): How the site chooses sources, handles results after Election Day, and corrects mistakes.
 - [Contact](https://mapthemidterms.com/contact/): Contact form. The operator is named on that page.
+- [Request a quote](https://mapthemidterms.com/quote/): Quote request form for support or sponsorship. No payment is taken on this site; the operator replies by email with a price.

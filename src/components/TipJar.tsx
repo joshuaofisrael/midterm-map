@@ -1,9 +1,11 @@
-import { STRIPE_TIP_URL, tipJarEnabled } from "@/data/monetization";
+import Link from "next/link";
+import { QUOTE_WANTS, quoteHref } from "@/data/quote";
+import { tipJarEnabled } from "@/data/monetization";
 
 export const TIP_SMALL_PRINT =
-  "Tips are paid through Stripe to support this site. They are not political contributions and are not tax-deductible. Map the Midterms is not affiliated with any campaign, party or PAC.";
+  "Support is arranged by quote request. No payment is taken on this site. It is not a political contribution and is not tax-deductible. Map the Midterms is not affiliated with any campaign, party or PAC.";
 
-/** "Keep this map free" tip jar. Renders nothing until STRIPE_TIP_URL is set. */
+/** Support CTA: opens the quote request form. Renders nothing when disabled. */
 export function TipJar() {
   if (!tipJarEnabled()) return null;
   return (
@@ -16,17 +18,16 @@ export function TipJar() {
         Keep this map free
       </h2>
       <p className="mt-1 text-ink-muted">
-        Map the Midterms is free and independent. If it helped you, you can leave a tip.
+        Map the Midterms is free and independent. If it helped you, you can request a quote to
+        support the site. We reply by email with a price; no payment is taken here.
       </p>
       <p className="mt-3">
-        <a
-          href={STRIPE_TIP_URL}
-          target="_blank"
-          rel="noopener"
+        <Link
+          href={quoteHref(QUOTE_WANTS.tip)}
           className="inline-block rounded-md bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-navy-deep"
         >
-          Leave a tip
-        </a>
+          Request a quote
+        </Link>
       </p>
       <p className="mt-3 text-xs leading-5 text-ink-muted">{TIP_SMALL_PRINT}</p>
     </aside>

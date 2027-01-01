@@ -6,7 +6,6 @@ import { fileURLToPath } from "node:url";
 import {
   activeSponsor,
   ELECTION_NIGHT_SPONSOR,
-  SPONSOR_CHECKOUT_URL,
   SPONSOR_COLORS,
   SPONSOR_SLOT_COPY,
   SPONSOR_SLOT_MIN_HEIGHT,
@@ -68,16 +67,14 @@ test("emerald colors meet WCAG AA on the slot", () => {
   assert.equal(SPONSOR_COLORS.buttonText, "#ffffff");
 });
 
-test("booking copy, checkout URL, and slot markup match the offer", () => {
+test("booking copy, quote CTA, and slot markup match the offer", () => {
   assert.equal(
     SPONSOR_SLOT_COPY,
-    "Your ad here on election night: one exclusive sponsor, 3–6 Nov 2026, $1,000.",
+    "Your ad here on election night: one exclusive sponsor, 3–6 Nov 2026, from $1,000 (quoted on request).",
   );
-  assert.equal(SPONSOR_CHECKOUT_URL, "https://buy.stripe.com/bJe14o4A8dEBe870jKb3r1U");
-
   const slot = readFileSync(path.join(root, "src/components/SponsorSlot.tsx"), "utf8");
   assert.match(slot, /Advertise here/);
-  assert.match(slot, /Book this slot/);
+  assert.match(slot, /Request a quote/);
   assert.match(slot, /href="\/advertise\/"/);
   assert.match(slot, /Sponsored by \{sponsor\.name\}/);
   assert.match(slot, /rel="sponsored noopener"/);
@@ -88,10 +85,11 @@ test("booking copy, checkout URL, and slot markup match the offer", () => {
   assert.equal(SPONSOR_SLOT_MIN_HEIGHT >= 72, true);
 
   const page = readFileSync(path.join(root, "src/app/(site)/advertise/page.tsx"), "utf8");
-  assert.match(page, /Pay \$1,000/);
-  assert.match(page, /SPONSOR_CHECKOUT_URL/);
+  assert.match(page, /Request a quote/);
+  assert.match(page, /QuoteForm/);
+  assert.match(page, /quoted on request/);
+  assert.match(page, /No payment is taken on this site/);
   assert.match(page, /Traffic is not guaranteed/);
-  assert.match(page, /full refund/);
   assert.match(page, /00:00 Eastern Time \(ET\)/);
   assert.match(page, /23:59 Eastern Time \(ET\)/);
   assert.match(page, /Non-political businesses only/);
@@ -99,6 +97,7 @@ test("booking copy, checkout URL, and slot markup match the offer", () => {
   assert.match(page, /ballot-measure committees, or issue advocacy/);
   assert.match(page, /labelled Sponsored/);
   assert.match(page, /href="\/contact"/);
+  assert.doesNotMatch(page, /buy\.stripe\.com|Stripe|Pay \$1,000/);
   assert.doesNotMatch(page, /noindex/);
   assert.doesNotMatch(page, /Joshua|LLC|Ventures/);
 
